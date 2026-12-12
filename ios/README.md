@@ -49,6 +49,13 @@ IBIS_REGTEST=1 IBIS_SIMULATOR="iPhone 17" bash Tools/Verify.sh
 
 The simulator suite creates an isolated storage directory and Keychain service for each test. It uses public test vectors, never a personal wallet. Avoid publishing test screenshots or logs from runs using private data.
 
+The regular suite checks Tor startup offline and uses a loopback proxy to verify onion routing. To check the live providers from macOS, run either of the following optional tests. They stop at certificate review without sending wallet addresses or accepting certificates. The Bull Bitcoin test connects directly first, which exposes the Mac’s public IP address to Bull Bitcoin, then connects through Tor. The SethForPrivacy test always uses Tor. Provider outages can cause a timeout.
+
+```sh
+IBIS_TEST_ELECTRUM_PROVIDERS=1 swift test --filter testLiveBullBitcoinDirectAndOverTor
+IBIS_TEST_ELECTRUM_PROVIDERS=1 swift test --filter testLiveSethForPrivacyOverTor
+```
+
 ## Source map
 
 * `Core/Bitcoin` contains seed and descriptor handling, BDK wallet state, coin selection, payment requests, signing, fee replacement, and QR transport.

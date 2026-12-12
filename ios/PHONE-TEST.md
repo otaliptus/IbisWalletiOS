@@ -4,7 +4,15 @@ The app starts offline. Start with **Tools → Decoder** and a public example su
 
 For a wired preview on a Mac, connect the unlocked phone and open [QuickTime Player](https://support.apple.com/en-gb/guide/quicktime-player/qtp356b55534/mac). Choose **File → New Movie Recording**, open the menu beside Record and select the iPhone under **Camera**. Leave recording off. Tap on the phone and close the preview before entering credentials or approving payments. [Xcode UI tests](https://developer.apple.com/documentation/xcuiautomation) can exercise an isolated test app over the cable without screen sharing.
 
-The following are optional mainnet checks. The build is under test. Skip them if you cannot afford to lose the test amount or cannot independently recover the receiving wallet. Use a fresh account and keep existing recovery words, pairing links, credentials and payment approvals off any shared screen. Never pay an example from the storyboard. See [Bitcoin wallet precautions](https://bitcoin.org/en/secure-your-wallet).
+## Bitcoin server checks without funds
+
+1. Open **Server Settings → Bitcoin** and use the pencil beside **SethForPrivacy (Tor)**. Tap **Test connection**. Cancel while Tor connects, then try again. A new TLS certificate should prompt for review. An unreachable server should return an error and leave the editor usable.
+2. Dismiss the editor and repeat with **Bull Bitcoin**. Test it with **Use Tor** enabled. Only try a direct connection if you want the provider to see your IP address. Restore your original setting afterward.
+3. Switch back to SethForPrivacy. The app should stay open through every switch. Testing a saved server should leave any existing wallet connection intact. There is no need to approve a new certificate, start a wallet sync or make a payment.
+
+## Optional mainnet checks
+
+The build is under test. Skip these checks if you cannot afford to lose the test amount or cannot independently recover the receiving wallet. Use a fresh account and keep existing recovery words, pairing links, credentials and payment approvals off any shared screen. Never pay an example from the storyboard. See [Bitcoin wallet precautions](https://bitcoin.org/en/secure-your-wallet).
 
 ## Lightning receipt
 
