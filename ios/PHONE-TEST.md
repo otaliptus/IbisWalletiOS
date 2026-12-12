@@ -1,4 +1,8 @@
-# First test on an iPhone
+# Testing on an iPhone
+
+[Device setup](README.md#physical-device) · [Network setup](Docs/Networks.md) · [Verification record](PARITY.md)
+
+## Offline check
 
 The app starts offline. Start with **Tools → Decoder** and a public example such as `user@example.org`. Check that it displays a Lightning address, then edit the input and make sure the old result disappears. This step needs no wallet or funds.
 
@@ -10,13 +14,21 @@ For a wired preview on a Mac, connect the unlocked phone and open [QuickTime Pla
 2. Dismiss the editor and repeat with **Bull Bitcoin**. Test it with **Use Tor** enabled. Only try a direct connection if you want the provider to see your IP address. Restore your original setting afterward.
 3. Switch back to SethForPrivacy. The app should stay open through every switch. Testing a saved server should leave any existing wallet connection intact. There is no need to approve a new certificate, start a wallet sync or make a payment.
 
+## Rehearse a payment locally
+
+Before using any funds, run this test from the iOS directory on the Mac with `bitcoind` and `bitcoin-cli` on PATH. It creates a private test chain and exercises both sides of the signing workflow. You can complete this check without a phone or a funded account.
+
+```sh
+IBIS_REGTEST=1 swift test --filter BitcoinCoreTests.testWatchOnlyRoundTripWithOfflineSigner
+```
+
 ## Optional mainnet checks
 
 The build is under test. Skip these checks if you cannot afford to lose the test amount or cannot independently recover the receiving wallet. Use a fresh account and keep existing recovery words, pairing links, credentials and payment approvals off any shared screen. Never pay an example from the storyboard. See [Bitcoin wallet precautions](https://bitcoin.org/en/secure-your-wallet).
 
 ## Lightning receipt
 
-Use a second wallet you control as the payer. Start with **100 sats** if the receiver accepts it. This is a suggested test budget, independent of provider minimums. Skip the payment if the provider requires more or the fees are unclear. There is no need to send 10,000 sats to check the flow.
+Use a second wallet you control as the payer. Start with **100 sats** if the receiver accepts it. This is a suggested test budget, independent of provider minimums. Skip the payment if the provider requires more or the fees are unclear. Check the destination account and unit before creating the invoice.
 
 | Receiver | Where to create the request |
 | --- | --- |
@@ -41,7 +53,3 @@ This separate test keeps the signing key on a trusted external signer. A watch-o
 6. After confirmation and sync, expect a zero balance in the watch-only account and the exact return amount in the funding wallet. Keep the signer and backups until the funds are accounted for. [Bitcoin payments are irreversible](https://bitcoin.org/en/you-need-to-know).
 
 The [automated round trip](Tests/BitcoinCoreTests.swift) uses an isolated Bitcoin Core regtest node with networking disabled. It checks the public-key import, address match, 5,000-sat funding output, wallet reopen, Max, saved draft, offline signing, signed PSBT return, Bitcoin Core acceptance and confirmed receipt. It exercises no live provider.
-
-```sh
-IBIS_REGTEST=1 swift test --filter BitcoinCoreTests.testWatchOnlyRoundTripWithOfflineSigner
-```

@@ -1,10 +1,22 @@
 # iOS verification record
 
-Use disposable wallets for testing. The checks here use public examples, synthetic balances, local services and a private Bitcoin chain. No production transactions or live service enrollments were made. See [Build and test instructions](README.md#build) for repeatable commands.
+[Reproduce the tests](README.md#verification) · [Android comparisons](#android-comparisons) · [Platform differences](#platform-differences) · [Outstanding checks](#what-still-needs-a-device-or-a-provider)
+
+This record distinguishes tests of wallet logic from activity on a physical device or a public service. The automated transaction tests use public examples, synthetic balances, local services and a private Bitcoin chain. The optional live server checks stop at certificate review.
 
 ## Local results
 
-On December 12, 2026, 283 Swift tests including Bitcoin Core regtest and 2 Rust tests passed. The two optional provider tests were run separately and are covered under [Network](#network). Earlier simulator runs passed 28 iOS model and SDK tests and 40 distinct UI tests across iPhone 17 and iPhone SE simulators.
+Results from December 12, 2026. A check in one environment does not establish that the same behavior has been verified on a live provider.
+
+| Environment | Observed result | Scope |
+| --- | --- | --- |
+| [Swift and Bitcoin Core](README.md#bitcoin-core-regtest) | 283 passed, no failures | Includes the watch-only round trip on a private chain. Two opt-in live tests were excluded from this run. |
+| [Rust Payjoin adapter](PayjoinKit/README.md) | 2 passed | Local protocol checks. The Swift suite separately exercises the cross-language exchange. |
+| [Simulator](README.md#ios-model-and-interface-tests) | 28 model and SDK tests and 40 distinct UI tests passed across runs | Includes targeted reruns on iPhone 17 and iPhone SE. |
+| [iPhone 13](PHONE-TEST.md) | Installed and launched, including an in-place update | A local signing profile omitted NFC. |
+| [Public Electrum endpoints](#network) | Bull Bitcoin reached review. SethForPrivacy timed out. | Certificate probes on macOS, with no wallet history queries. |
+
+### Device observations
 
 An iPhone 13 installed and launched development-signed Release build 25 over USB. Xcode later confirmed an in-place update to version 1.0, build 26 and verified that the updated process was running. Both local builds used the same separate development identifier and a provisioning profile without NFC. The standard project still includes NFC.
 
@@ -12,9 +24,11 @@ On that phone, the recorded walkthrough went from Welcome to No Wallet, then **O
 
 The [5,000-sat watch-only round trip](PHONE-TEST.md#on-chain-watch-only-round-trip) passed on a private Bitcoin chain. Live Lightning settlement and physical NFC remain unverified.
 
-The original iPhone 17 run at `f4cb3a8` passed 37 of 38 UI tests. The keyboard obscured **Combine** when pasting a signed transaction. The console log captured all results. Xcode could not write the full result bundle for that run. Adding **Done** to both transaction fields in `d226334` fixed the paste flow on both phones.
+### Simulator observations
 
-The corrected iPhone 17 build at `42763de` passed all 28 model and SDK tests and nine focused UI tests. Those UI tests covered deletion and cancellation, generation, donation, decoding, offline signing, pasting into an open review, manual broadcast to a local server and expanding 20 used addresses to 25. The same nine UI cases passed on iPhone SE across separate runs. An independent Core Image check decoded the donation QR from a simulator screenshot and matched the full payment URI against Android’s `AboutScreen.kt`.
+The original iPhone 17 run passed 37 of 38 UI tests. The keyboard obscured **Combine** when pasting a signed transaction. The console log captured all results. Xcode could not write the full result bundle for that run. Adding **Done** to both transaction fields fixed the paste flow on both phones.
+
+The corrected iPhone 17 build passed all 28 model and SDK tests and nine focused UI tests. Those UI tests covered deletion and cancellation, generation, donation, decoding, offline signing, pasting into an open review, manual broadcast to a local server and expanding 20 used addresses to 25. The same nine UI cases passed on iPhone SE across separate runs. An independent Core Image check decoded the donation QR from a simulator screenshot and matched the full payment URI against Android’s `AboutScreen.kt`.
 
 * The payment test reads the full Base64 export, changes the switch and compares the result with the compact PSBT. It then signs, broadcasts locally, relaunches and verifies the spent and change addresses.
 * The simulator checks that cancelling both a derivation change and wallet deletion leaves the receiving address intact after relaunch. Multisig import still offers image import without a camera.
@@ -52,7 +66,7 @@ The first column opens the relevant storyboard page. The last column links to th
 * Core NFC handles compatible tags. Android phone-to-phone card emulation is absent from this build. Apple has a separate [HCE entitlement and eligibility process](https://developer.apple.com/support/hce-transactions-in-apps/).
 * iOS can suspend the app between foreground sessions. Local notifications and refreshes depend on execution time granted by the system. The app switcher has a privacy cover. A user can still capture the foreground screen.
 * PSBT exports include previous transactions by default so a fresh Ibis signer can sign without synchronizing. Turn off **Include previous transactions** for a compact export when the receiving signer supports it.
-* The arm64 Release build targets iPhone and iPad on iOS 18 or later. Its version is 1.0, build 25. It includes the primary and calculator icons, six fonts, nine localizations and the application privacy manifest. The device build is unsigned. A physical install requires an Apple development team and provisioning. No provider credentials are bundled in this checkout.
+* The arm64 Release build targets iPhone and iPad on iOS 18 or later. The checked-in project specifies version 1.0, build 25. Build 26 was a separate local signing override. It includes the primary and calculator icons, six fonts, nine localizations and the application privacy manifest. The generic device build from the verification script is unsigned. A physical install requires an Apple development team and provisioning. No provider credentials are bundled in this checkout.
 
 ## Android comparisons
 
