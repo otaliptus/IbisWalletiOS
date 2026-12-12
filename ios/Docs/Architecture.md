@@ -47,6 +47,8 @@ A lost response can leave the result of a submission unknown. Keep that state di
 
 ## Where data lives
 
+The [vault writer](../Core/Storage/Vault.swift) encrypts the profile before writing it atomically. On iOS it requests complete file protection. [DeviceKeychain](../Core/Storage/AccessControl.swift) stores the access policy locally with synchronization disabled. The vault directory and separate provider directories are marked for exclusion from device backups. The app’s **Backup / Restore** feature uses its own portable format.
+
 | Data | Owner | Portability |
 | --- | --- | --- |
 | Wallet records and settings | [Vault](../Core/Storage/Vault.swift), [access controls](../Core/Storage/AccessControl.swift) | The device session is local. The [Android backup codec](../Core/Storage/WalletBackup.swift) exports a selected subset. |

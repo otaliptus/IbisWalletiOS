@@ -16,7 +16,7 @@ This repository contains the SwiftUI port of [Ibis Wallet for Android](https://g
 
 These simulator captures use test data. Follow the [screen guide](#explore-the-interface) to see the rest of the app.
 
-[Run the app](#run-the-app) · [Move from Android](ios/Docs/Android-migration.md) · [Use the wallet](ios/Docs/Wallet-guide.md) · [Connect services](ios/Docs/Networks.md) · [Build and test](ios/README.md) · [Verification record](ios/PARITY.md)
+[Run the app](#run-the-app) · [Move from Android](ios/Docs/Android-migration.md) · [Use the wallet](ios/Docs/Wallet-guide.md) · [Connect services](ios/Docs/Networks.md) · [Privacy](ios/Docs/Networks.md#what-a-service-can-see) · [Build and test](ios/README.md) · [Verification record](ios/PARITY.md)
 
 ## Run the app
 
@@ -32,11 +32,11 @@ open ios/IbisWallet.xcodeproj
 2. Choose a language and continue to **No Wallet**. Open **Options → Tools → Decoder** and enter `user@example.org`. You should see a Lightning address and its LNURL endpoint. This exercise runs offline.
 3. To explore wallet screens, choose **Generate Wallet** with disposable data, or import a public test descriptor under **Import Wallet**. Inspect **Receive** before connecting to a server. Screenshots, sample addresses and test keys in this repository are public examples.
 
-For device signing, NFC, package resolution and troubleshooting, see the [build guide](ios/README.md#build). If you only want to inspect the interface, you can skip Xcode.
+For device signing, NFC, package resolution and troubleshooting, see the [build guide](ios/README.md#build). The app’s update checker follows the upstream project. [Update this source build](ios/README.md#updating-a-source-build) through Git and Xcode.
 
 ## Explore the interface
 
-After cloning, open the interactive storyboard in a browser. The HTML, images and search index are local. GitHub displays the HTML source when you browse it online.
+To explore without Xcode, open the interactive storyboard in a browser after cloning. The HTML, images and search index are local. GitHub displays the HTML source when you browse it online.
 
 ```sh
 open ios/Storyboard/index.html
@@ -46,12 +46,14 @@ The guide covers **149 screens and states in 13 chapters**. Press **/** to searc
 
 ## What you can do
 
+The interface supports English, Spanish, Brazilian Portuguese, Russian, French, German, Japanese, Simplified Chinese and Indonesian.
+
 | Task | Where to start | How it works |
 | --- | --- | --- |
 | Manage keys and accounts | **Generate Wallet**, **Import Wallet** | Create a BIP39 wallet, import an Electrum seed or private key, or follow a public key, descriptor or single address. Inspect fingerprints and derivation paths before saving. |
-| Spend Bitcoin | **UTXOs → Send** | Choose or freeze outputs, pay multiple recipients, review fees and change, and manage pending payments with fee replacement or a child transaction. |
+| Spend Bitcoin | **UTXOs → Send** | Choose or freeze unspent outputs, pay multiple recipients, review fees and change, and [manage pending payments](ios/Docs/Wallet-guide.md#a-payment-is-still-pending). |
 | Sign on another device | **Send → Review** | Export a partially signed Bitcoin transaction (PSBT). Return it by QR, Files, paste or compatible NFC tags. Multisig progress reflects the input with the fewest signatures. |
-| Negotiate a Payjoin | **Settings → Transactions → Enable Payjoin** | Send or receive a BIP 77 payment. Review the receiver’s proposed changes. A required Payjoin disables the standard-payment fallback. |
+| Negotiate a Payjoin | **Settings → Transactions → Enable Payjoin** | [Send or receive a BIP 77 payment](ios/Docs/Networks.md#payjoin). Review the receiver’s proposed changes. A required Payjoin disables the sender’s standard-payment fallback. |
 | Use silent payments | **Receive → Silent Payments** | Generate a reusable BIP 352 address. Read the [scanning privacy trade-off](ios/Docs/Networks.md#silent-payments) before approving a scanner. |
 | Preserve wallet context | **Manage Wallets**, **Backup / Restore** | Search address history, export BIP 329 labels, preview Android backups and restore selected wallets or labels. |
 | Control access | **Security** | Configure app and wallet locks, biometric access, spending confirmation and a separate duress profile. [Review erase and recovery behavior](ios/Docs/Wallet-guide.md#locks-and-local-data) first. |
@@ -84,6 +86,8 @@ The [verification record](ios/PARITY.md) separates local tests, simulator covera
 - **Private Bitcoin chain** — watch-only funding and offline signing, fee replacements, cancellations, multisig, and Payjoin proposals and fallback transactions. These checks use a separate Bitcoin Core process with peer connections disabled.
 - **On-device testing** — a development-signed build launched on an iPhone 13. The local profile omitted NFC. Hardware signing, live provider recovery and background behavior need further device testing.
 - **Bitcoin servers** — Bull Bitcoin reached certificate review directly and over Tor. SethForPrivacy timed out in the last live checks. See [network results](ios/PARITY.md#network) before interpreting a connection failure.
+
+Two [platform differences](ios/PARITY.md#platform-differences) matter when comparing the apps. The standard iOS build uses Core NFC for compatible tags and lacks Android’s phone-to-phone card emulation. iOS can also suspend the app between sessions. Reopen it to check pending payments and time-sensitive recovery operations.
 
 ## Working on the port
 

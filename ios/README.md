@@ -102,6 +102,12 @@ IBIS_TEST_ELECTRUM_PROVIDERS=1 swift test --filter testLiveSethForPrivacyOverTor
 
 [Follow a payment through the code](Docs/Architecture.md) for the main call paths and persistence rules.
 
+### Updating a source build
+
+The in-app [release checker](Core/Networking/AppRelease.swift) reads the upstream `aeonBTC/IbisWallet` release feed. A commit or release published only in `IbisWalletiOS` will not trigger its update notice. To update a clone, check `git status`, keep any local changes safe, pull the intended branch with `git pull --ff-only` and rebuild in Xcode. For an in-place device update, retain the same signing identity and bundle identifier. Keep independent recovery backups.
+
+### Directory layout
+
 * `Core/Bitcoin` contains seed and descriptor handling, BDK wallet state, coin selection, payment requests, signing, fee replacement, and QR transport.
 * `Core/Payjoin` contains BIP 77 session handling, input selection and local checks on both sides of the transaction. [PayjoinKit](PayjoinKit/README.md) contains the Rust adapter and instructions for rebuilding the XCFramework and running the offline mailbox test.
 * `Core/Lightning` contains invoice validation, Nostr Wallet Connect, Core Lightning and LND clients.

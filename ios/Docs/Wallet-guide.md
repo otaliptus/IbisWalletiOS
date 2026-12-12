@@ -4,6 +4,8 @@
 
 This guide follows the English controls. On a first launch, choose your language and continue to **No Wallet**. Open the menu at the top left for setup, servers, security and tools. Inside a wallet, the bottom tabs switch between **Receive**, **Balance** and **Send**. The account name selects the wallet. The network row selects which balance you are looking at.
 
+[Wallet setup](#choose-a-wallet) · [Receiving](#receive-and-find-a-payment) · [Spending](#spend-and-review) · [External signing](#offline-and-multisig-signing) · [Pending transactions](#a-payment-is-still-pending) · [Locks and data](#locks-and-local-data)
+
 > Use disposable test data in this development build. Leave recording and screen sharing off during setup, backup, unlock and signing. The app switcher cover does not hide a foreground screen recording.
 
 ## Choose a wallet
@@ -19,11 +21,13 @@ This guide follows the English controls. On a first launch, choose your language
 
 ### Generate or import
 
-Before saving a generated wallet, check the **Master fingerprint** and record the recovery words. **SeedQR** encodes the words alone. **Copy seed phrase** expires after one minute. **Regenerate** clears the backup checkmark. The same dice rolls reproduce the same words, so return to the previous step to enter new rolls. If you set a passphrase, record it separately.
+Before saving a generated wallet, check the **Master fingerprint** and record the recovery words. A passphrase affects the fingerprint. **SeedQR** encodes only the words, so record the passphrase separately. The clipboard copy from **Copy seed phrase** expires after one minute.
+
+**Regenerate** clears the backup checkmark. The same dice rolls reproduce the same words. If you supplied dice rolls, return to the previous step to enter a new sequence.
 
 **Import Wallet** accepts typed input, a file in Files, a QR scan or a photo. When importing a hardware wallet, select the intended script type first. Some exports contain multiple accounts. Check the master fingerprint, account path and first receive address on the signer. For a multisig wallet also check every cosigner and the signing threshold. Keep seed and private key material out of cloud folders and photo libraries.
 
-A master fingerprint includes the effect of the passphrase. A SeedQR includes the words only. If the restored fingerprint or first address differs, check the passphrase, script type, account number and derivation path before connecting.
+If the restored fingerprint or first address differs, check the passphrase, script type, account number and derivation path before connecting.
 
 ### Multisig
 
@@ -62,7 +66,11 @@ When an external payment link opens Ibis, review the destination and network bef
 
 The Send form keeps recipients and amounts in memory across tab changes. Changing between BTC and sats converts complete entries. Changing the Spark asset clears the amount and Max for every recipient. Locking Ibis or opening another wallet clears the forms. Leaving a review discards its quote.
 
-**Settings** includes QR density and brightness, swipe actions, and a change-first spending preference. The wallet applies manual coin control before automatic input selection. For automatic spending, change-first selection falls back to the full set of eligible inputs if change cannot cover a payment. Review all inputs before signing.
+### How coin selection works
+
+Each unspent transaction output (UTXO) is a coin you can select. You can spend several together. If the selected inputs exceed the recipient amount and fee, the review usually includes an output returning the difference to your wallet as change.
+
+**Settings → Transactions** includes a change-first spending preference. Manual coin selection takes priority. For automatic spending, Ibis tries change first and falls back to the full set of eligible inputs if needed. Review all inputs before signing.
 
 Search history with terms from the date, transaction ID, address or label, for example `April 14 26 coffee`. In the coin picker, search by outpoint, label, amount or status. **Select all** adds the visible eligible outputs. Selected totals are shown separately for each asset. Freezing an output prevents a new transaction from using it. A transaction already signed elsewhere can still spend it.
 
@@ -83,19 +91,21 @@ In an open review, choose **Paste Signed Transaction**, enter the signed PSBT in
 
 Files can open Bitcoin `.psbt`, `.txn` and `.rawtx` documents and Liquid `.pset` documents in Ibis. The app checks the bytes, including text encoded as hex or Base64, and asks which review to open. Cancel to leave the current network and draft unchanged. Opening the broadcast review still requires a separate broadcast confirmation.
 
-For offline signing, open **Send → Sign PSBT** on the signing wallet. Check the inputs, outputs and fee, confirm that you reviewed them and export the result to the coordinator. This screen never broadcasts. **Tools → Broadcast Transaction** accepts a signed PSBT or raw transaction and requires a separate review and confirmation.
+For example, if one input has all three required signatures and another has two, the review shows **2 / 3**. A second copy of the same signature cannot advance that count. **Tools → Broadcast Transaction** accepts a signed PSBT or raw transaction and requires a separate review and confirmation.
 
-A **2 / 3** display means two signatures have been collected toward a three-signature requirement for the least-signed input. A second copy of the same signature cannot advance that count. For a reproducible rehearsal with no public funds, see the [private-chain round trip](../PHONE-TEST.md#on-chain-watch-only-round-trip).
+You can [rehearse the full round trip locally](../PHONE-TEST.md#rehearse-a-payment-locally) with Bitcoin Core and disposable keys.
 
 ### A payment is still pending
 
-Open a pending Bitcoin payment to **Speed up** confirmation. RBF prepares a replacement with a higher fee. **Cancel transaction** offers a return to your wallet or a custom destination. The original can still confirm before the replacement. For an incoming payment, CPFP uses the parent’s fee and size when pricing the child. If the parent fee is unknown, the estimate credits it with zero. Review any extra inputs required to cover the fee.
+| Goal | How Ibis handles it |
+| --- | --- |
+| Speed up an eligible outgoing transaction | **Speed up** prepares a replacement with a higher fee using replace-by-fee (RBF). |
+| Try to cancel an outgoing payment | **Cancel transaction** offers a replacement paying your wallet or a custom destination. The original can still confirm first. |
+| Speed up a spendable incoming payment | Child pays for parent (CPFP) spends an output from the pending transaction. The estimate uses the parent’s fee and size. If that fee is unknown, Ibis counts it as zero. Check any extra inputs needed to cover the child fee. |
 
 ## Locks and local data
 
-- **App lock** controls opening the profile. A wallet can have an additional lock. **Spending confirmation** protects actions that authorize spending.
-- **Duress PIN** opens a separately configured profile. Test your normal unlock path with disposable data before enabling it.
-- **Wipe PIN** destroys local profiles. Keep it distinct from every unlock code and avoid testing destructive actions on a wallet you depend on.
+**App lock** controls opening the profile. A wallet can have an additional lock. **Spending confirmation** protects actions that authorize spending. Check the owner unlock path with a disposable wallet before trying advanced controls.
 
 In **Security**, enable **Randomize PIN pad** to shuffle the digits on unlock and confirmation screens. Positions stay fixed while you enter a PIN. The calculator keeps its usual layout.
 
@@ -103,7 +113,8 @@ In **Security**, enable **Randomize PIN pad** to shuffle the digits on unlock an
 
 **Security → Duress PIN** prepares a separate Bitcoin wallet when a primary wallet exists and either an app PIN or biometrics is enabled. Generate or import the separate wallet and back it up independently. With duress and biometrics enabled, press **C** on the lock screen PIN pad to request biometric unlock. Removing the duress PIN deletes the separate profile. Keep at least one owner unlock method while the duress PIN is active.
 
-The optional wipe PIN requires an app PIN and erases local profiles when entered on the lock screen or followed by **=** in calculator mode. This also applies to the last operand in a calculation. Calculator guesses do not count toward automatic erasure.
+> [!WARNING]
+> The optional **Wipe PIN** requires an app PIN. It erases local profiles when entered on the lock screen or followed by **=** in calculator mode. This also applies to the last operand in a calculation. Calculator guesses do not count toward automatic erasure.
 
 ### Wallet maintenance
 

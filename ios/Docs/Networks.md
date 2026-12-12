@@ -4,6 +4,16 @@
 
 The selected wallet determines which tabs are available. For a BIP39 wallet, open **Layer 2 Options** to enable Liquid, Spark or Ark. **Networks for all wallets** controls visibility across the app. Hiding a network keeps its wallet settings and stored state. A remote Lightning node is a separate wallet.
 
+[Servers](#bitcoin-and-liquid-servers) · [Payjoin](#payjoin) · [Silent payments](#silent-payments) · [Lightning nodes](#lightning-nodes) · [Ark](#ark) · [Spark](#spark) · [Liquid](#liquid-and-sideswap) · [Troubleshooting](#when-a-connection-fails)
+
+<p>
+  <img src="../Storyboard/images/test-node-home.png" width="29%" alt="Remote Lightning account and channel controls">
+  <img src="../Storyboard/images/test-ark-home.png" width="29%" alt="Ark balance and recovery controls">
+  <img src="../Storyboard/images/test-spark-home.png" width="29%" alt="Spark balance and Bitcoin deposit controls">
+</p>
+
+These are three separate accounts that can receive Lightning payments. Check the selected tab before creating an invoice. For example, the **Bitcoin** tab on a remote node shows the node’s on-chain wallet when the node supports that feature.
+
 ## Bitcoin and Liquid servers
 
 1. Open **Server Settings** and select **Bitcoin** or **Liquid**. Use the pencil to inspect a saved endpoint.
@@ -13,17 +23,34 @@ The selected wallet determines which tabs are available. For a BIP39 wallet, ope
 
 **Server Settings** keeps fee estimates, prices, and explorers optional. Choose a price provider and a supported currency to display approximate BTC values. Historical prices use a bulk download. Dates before the provider’s coverage use its earliest quote. Enabling automatic server switching may expose the wallet’s script history to additional saved servers. An attempt that requires Tor or TLS cannot fall back to a server without that protection.
 
-**Tor scope.** The wallet and server tests share a Tor process. Closing a probe leaves other active users connected. The last disconnect disables Tor networking. This describes Ibis’s Electrum route. Review each service separately. For example, an onion Esplora endpoint for Ark does not put the Ark service provider connection through Tor.
+The wallet and server tests share a Tor process. Closing a test leaves active wallet connections intact. The last disconnect disables Tor networking. Review each service separately. For example, an onion Esplora endpoint for Ark does not put the Ark service provider connection through Tor.
+
+### What a service can see
+
+| Action | Data involved | Control |
+| --- | --- | --- |
+| Test an Electrum server | The server sees a connection and potentially a version and chain-tip request. | Use the editor to test one endpoint without starting sync. |
+| Sync a wallet | The server can associate requests for wallet scripts with the same connection. | Choose a server you trust. Check **Switch servers automatically** before enabling failover. |
+| Open an explorer | The explorer receives the address or transaction identifier in the URL. | Inspect the URL in the confirmation dialog. **Copy link** and **Cancel** leave the page unopened. |
+| Enable silent payment scanning | The chosen scanner receives the scan key and public spend key. | Read [the scanner disclosure](#silent-payments) before approving an endpoint. |
+| Share a payment request | An embedded label is visible to the party receiving it. | Leave **Embed in QR** or **Embed in invoice** off for a local note. |
+
+Tor changes how the app reaches a service. The service still sees the information needed to answer a request, such as a transaction ID in an explorer link.
 
 ## Payjoin
 
 Payjoin lets a receiver contribute an input to a Bitcoin payment. Both participants review the transaction. Ibis implements the sender and receiver paths with the [BIP 77 adapter](../PayjoinKit/README.md).
 
-1. Choose a supported locally signing Bitcoin account, unlock it and connect. Enable **Settings → Transactions → Enable Payjoin**. Set **Use Tor for Payjoin** before starting the session.
-2. **Receive** — choose **Receive → Payjoin**, enter the request details and share the generated payment request. Review the proposed contribution when it arrives.
-3. **Send** — open a Bitcoin request that advertises Payjoin. Check the recipient, amount and original fee. The original signed transaction goes to the receiver, who can broadcast it. Review the negotiated proposal separately before approving it.
-4. **Resume** — reconnect after relaunch and open **Payjoin sessions**. The session keeps its original route. Outstanding sessions reserve inputs. Cancelling cannot recall transaction data already shared.
-5. **Fallback** — a request that requires Payjoin disallows a standard fallback. For an optional request, check the original transaction and the current broadcast state before deciding whether to submit it.
+Use a Bitcoin account that can sign locally with a seed, private key or private extended key. Unlock it, connect and turn on **Settings → Transactions → Enable Payjoin**. Set **Use Tor for Payjoin** before starting. An onion endpoint or the global Tor setting still requires Tor. Existing sessions keep their original route.
+
+| Role | Actions | What you authorize |
+| --- | --- | --- |
+| Receiver | Choose **Receive → Payjoin → Create request**. Share the request, valid for 30 minutes. | You need an eligible coin to contribute. Review that input and the fee before choosing **Sign contribution**. |
+| Sender | Open a Bitcoin request that advertises Payjoin. Review the recipient, amount and original fee. Select **Start Payjoin**. | **Sign and share** delivers a signed original transaction to the receiver, who can broadcast it. Review the negotiated proposal separately before approving it. |
+
+**If interrupted**, reconnect and open **Settings → Transactions → Payjoin sessions**. Turning Payjoin off pauses polling. Reserved coins stay unavailable until their session is resolved. Cancelling cannot recall transaction data already shared.
+
+**If negotiation fails**, check the original transaction and current broadcast state. Ibis disables the sender’s standard fallback when the request requires Payjoin. An optional request can offer a separate fallback confirmation.
 
 The [local exchange test](../Tests/BitcoinWalletTests.swift) uses two Bitcoin wallets and a mailbox on the Mac. It exercises negotiation without contacting public directories. Live directory and relay interoperability is a separate check.
 
@@ -37,17 +64,19 @@ The optional **Birthday height** is a Bitcoin block height. Zero and heights bey
 
 ## Lightning nodes
 
-Choose **Import Wallet → Lightning node** and select the protocol used by your existing account. LND uses its REST interface, Core Lightning uses CLN REST, and Nostr Wallet Connect (NWC) uses an authorized connection and a relay. Keep connection strings, credentials and pairing QR codes private.
+Choose **Import Wallet → Lightning node** and select the connection type used by your existing account. Keep connection strings, credentials and pairing QR codes private.
+
+| Account | What the setup screen expects |
+| --- | --- |
+| LND | The REST endpoint and a macaroon for the intended account. |
+| Core Lightning | The CLN REST endpoint and a rune for the required operations. |
+| Nostr Wallet Connect (NWC) | An authorized NWC URI. Ibis requires NIP-44 support and limits this connection to Lightning payments. |
+
+For LND and Core Lightning, a blank certificate field uses system trust when TLS is enabled. The optional certificate field accepts PEM or base64 DER. Plain HTTP is restricted to loopback and onion services. Check the displayed account identity before using the connection.
 
 The node’s permissions determine which balance, payment, channel and withdrawal controls work. For a first check, inspect the account identity and balance. A Lightning invoice made under **Ark** or **Spark** belongs to that service instead. It will appear in that service’s history.
 
 ## Ark
-
-<p>
-  <img src="../Storyboard/images/test-ark-home.png" width="27%" alt="Ark balance and recovery controls">
-  <img src="../Storyboard/images/test-spark-home.png" width="27%" alt="Spark balance and Bitcoin deposit controls">
-  <img src="../Storyboard/images/test-node-home.png" width="27%" alt="Remote Lightning account and channel controls">
-</p>
 
 Choose **Open Ark → Connect**. The Ark balance represents virtual transaction outputs (VTXOs). Use **Receive → Lightning** here to request an invoice for the Ark account. Reconnect and verify the corresponding receipt under Ark. An invoice by itself does not establish settlement.
 
@@ -81,7 +110,9 @@ Ark and Spark send multi-recipient payments in order. If Ark stops, **Retry rema
 
 ## Notifications and background operation
 
-Incoming payment alerts are optional local notifications. They hide amounts and wallet details and start after the first successful sync. The background setting requests time to finish one sync when the app leaves the foreground. iOS may suspend it, so open and reconnect periodically to check for payments, expiring sessions and provider recovery deadlines. **About → App updates** can check GitHub for iOS releases. It does not install updates.
+Incoming payment alerts are optional local notifications. They hide amounts and wallet details and start after the first successful sync. The background setting requests time to finish one sync when the app leaves the foreground. iOS may suspend it, so reopen and reconnect to check for payments, expiring sessions and provider recovery deadlines.
+
+**About → App updates** queries [the upstream release feed](https://github.com/aeonBTC/IbisWallet/releases) for iOS-tagged releases or releases containing an IPA. It skips drafts and prereleases. The [current implementation](../Core/Networking/AppRelease.swift) does not check the separate IbisWalletiOS repository or install updates. For this source build, check the repository and rebuild in Xcode.
 
 ## When a connection fails
 
