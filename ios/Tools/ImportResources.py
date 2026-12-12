@@ -60,11 +60,15 @@ def icons():
 
         key = "{http://schemas.android.com/apk/res/android}"
         color = vector("background").get(key + "fillColor")
-        path = vector("foreground").get(key + "pathData")
-        rect = "-9 -18 118 118" if not suffix else "-120 -120 752 752"
+        foreground = vector("foreground")
+        path = foreground.get(key + "pathData")
+        # Android defaults to nonzero winding. Even-odd would punch a hole in the Ibis mark.
+        fill_rule = "evenodd" if foreground.get(key + "fillType") == "evenOdd" else "nonzero"
+        # Frame the original vector to match the square Android store icon in fastlane.
+        rect = "0.375 -8.375 99.625 99.625" if not suffix else "-120 -120 752 752"
         xml = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="{rect}">
         <rect x="-500" y="-500" width="1500" height="1500" fill="{color}"/>
-        <path d="{path}" fill="white" fill-rule="evenodd"/></svg>"""
+        <path d="{path}" fill="white" fill-rule="{fill_rule}"/></svg>"""
         folder = assets / (name + ".appiconset")
         folder.mkdir(exist_ok=True)
         image = {"filename": name + ".png", "idiom": "universal", "platform": "ios", "size": "1024x1024"}
