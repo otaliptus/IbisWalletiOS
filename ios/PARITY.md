@@ -6,7 +6,7 @@ Use disposable wallets for testing. The checks here use public examples, synthet
 
 On December 12, 2026, 283 Swift tests including Bitcoin Core regtest and 2 Rust tests passed. The two optional provider tests were run separately and are covered under [Network](#network). Earlier simulator runs passed 28 iOS model and SDK tests and 40 distinct UI tests across iPhone 17 and iPhone SE simulators.
 
-An iPhone 13 installed and launched development-signed Release build 25 over USB. Xcode later confirmed an in-place update to version 1.0, build 26. Both local builds used the same separate development identifier and a provisioning profile without NFC. The standard project still includes NFC.
+An iPhone 13 installed and launched development-signed Release build 25 over USB. Xcode later confirmed an in-place update to version 1.0, build 26 and verified that the updated process was running. Both local builds used the same separate development identifier and a provisioning profile without NFC. The standard project still includes NFC.
 
 On that phone, the recorded walkthrough went from Welcome to No Wallet, then **Options → Tools → Decoder**. The keyboard dismissed with **Done**. Decoding `user@example.org` displayed Lightning, the original address and `https://example.org/.well-known/lnurlp/user`. No wallet or live payment was needed for this check. Recordings stay local and outside source control.
 
@@ -232,7 +232,9 @@ Physical iPhone and signer exchange. Phone-to-phone HCE needs separate Apple ent
 
 Three build 25 crash reports traced to Tor reading startup arguments. Build 26 keeps the argument buffer alive through native cleanup and shares one Tor instance across wallet connections and editor tests. The last disconnect disables networking. Ten optimized Mac launches and 40 offline pauses completed successfully. A loopback test checks that the onion hostname reaches the SOCKS proxy.
 
-The optional live checks stop at certificate review and do not load a wallet. Bull Bitcoin reached review directly and over Tor on macOS. The [SethForPrivacy onion endpoint](https://sethforprivacy.com/about/) timed out twice. An independent TLS client also failed to complete that handshake through Tor. These results cover connection setup only. See [iPhone checks](PHONE-TEST.md#bitcoin-server-checks-without-funds) for the device retest.
+The optional live checks stop at certificate review and do not load a wallet. Bull Bitcoin reached review directly and over Tor in both macOS runs. The [SethForPrivacy onion endpoint](https://sethforprivacy.com/about/) timed out on three attempts without crashing the app. An independent TLS client also failed to complete that handshake through Tor. These results cover connection setup only. See [iPhone checks](PHONE-TEST.md#bitcoin-server-checks-without-funds) for the device retest.
+
+The bundled Tor 0.4.8.21 client bootstrapped successfully but logged a warning about newer recommended relay protocols. Check support for them when updating the pinned Tor package.
 
 Electrum connection, single-address sync, Tor/HTTP clients, loopback subscription and server plan tests. Android and iOS use batches of 50 over Tor and 500 on a direct full scan. Quick sync tests cover the 60-second limit, reduced batch sizes on timeout, a minimum of 25 and one retry for temporary read errors.
 
