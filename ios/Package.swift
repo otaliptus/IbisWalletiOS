@@ -30,6 +30,7 @@ let package = Package(
                 .product(name: "libsecp256k1", package: "swift-secp256k1"),
                 .product(name: "libcrypto", package: "swift-openssl"),
                 .product(name: "Tor", package: "swift-tor"),
+                .product(name: "libtor", package: "swift-tor"),
                 .product(name: "URKit", package: "URKit"),
                 .product(name: "ZIPFoundation", package: "ZIPFoundation"),
             ],

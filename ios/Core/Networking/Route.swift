@@ -1,6 +1,5 @@
 import Foundation
 import Network
-import Tor
 
 struct Route: Equatable, Sendable {
     let proxy: String?
@@ -48,35 +47,28 @@ struct Route: Equatable, Sendable {
 
 /// A Tor request never falls back to the device's direct connection.
 actor OnionRouter {
-    private var client: TorClient?
-    private var bootstrap: Task<Route, Error>?
+    private var lease: UUID?
 
     func route(tor: Bool) async throws -> Route {
         guard tor else { return .direct }
-        if let bootstrap { return try await bootstrap.value }
-        let client = TorClient()
-        self.client = client
-        let start = Task<Route, Error> {
-            try await client.start()
-            try await client.waitUntilBootstrapped(timeout: .seconds(120))
-            try Task.checkCancellation()
-            guard let endpoint = await client.socksEndpoint else { throw WalletError.network }
-            return Route(proxy: "\(endpoint.host):\(endpoint.port)")
-        }
-        bootstrap = start
-        do { return try await start.value }
+        try Task.checkCancellation()
+        let id = lease ?? UUID()
+        lease = id
+        let route: Route
+        do { route = try await TorPool.shared.route(for: id) }
         catch {
-            if self.client === client { await stop() }
+            if lease == id { await stop() }
             throw WalletError.network
         }
+        guard lease == id else { throw CancellationError() }
+        try Task.checkCancellation()
+        return route
     }
 
     func stop() async {
-        let old = client
-        bootstrap?.cancel()
-        bootstrap = nil
-        client = nil
-        await old?.stop()
+        guard let id = lease else { return }
+        lease = nil
+        await TorPool.shared.release(id)
     }
 }
 
