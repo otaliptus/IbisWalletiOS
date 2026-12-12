@@ -1,0 +1,10 @@
+[package]
+name = "ibis-liquid-fixture"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+elements = "=0.25.3"
+rand_chacha = "0.3"
+rand = "0.8"

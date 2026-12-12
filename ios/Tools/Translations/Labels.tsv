@@ -1,0 +1,574 @@
+en	es	pt-BR	ru	fr	de	ja	zh-Hans	id
+1 attempt	1 intento	1 tentativa	1 попытка	1 tentative	1 Versuch	1回	1 次尝试	1 percobaan
+10 attempts	10 intentos	10 tentativas	10 попыток	10 tentatives	10 Versuche	10回	10 次尝试	10 percobaan
+3 attempts	3 intentos	3 tentativas	3 попытки	3 tentatives	3 Versuche	3回	3 次尝试	3 percobaan
+5 attempts	5 intentos	5 tentativas	5 попыток	5 tentatives	5 Versuche	5回	5 次尝试	5 percobaan
+API connection	Conexión a la API	Conexão com a API	Подключение к API	Connexion à l’API	API-Verbindung	API 接続	API 连接	Koneksi API
+API key	Clave de API	Chave de API	Ключ API	Clé d’API	API-Schlüssel	API キー	API 密钥	Kunci API
+Abandoned	Abandonados	Abandonados	Прекращено	Abandonnés	Aufgegeben	復旧を断念	已放弃	Ditinggalkan
+About 102 Bitcoin confirmations	Unas 102 confirmaciones de Bitcoin	Cerca de 102 confirmações de Bitcoin	Около 102 подтверждений Bitcoin	Environ 102 confirmations Bitcoin	Etwa 102 Bitcoin-Bestätigungen	Bitcoin で約102承認	约 102 次比特币确认	Sekitar 102 konfirmasi Bitcoin
+About 2 Bitcoin confirmations	Unas 2 confirmaciones de Bitcoin	Cerca de 2 confirmações de Bitcoin	Около 2 подтверждений Bitcoin	Environ 2 confirmations Bitcoin	Etwa 2 Bitcoin-Bestätigungen	Bitcoin で約2承認	约 2 次比特币确认	Sekitar 2 konfirmasi Bitcoin
+About 2 Liquid confirmations	Unas 2 confirmaciones de Liquid	Cerca de 2 confirmações da Liquid	Около 2 подтверждений Liquid	Environ 2 confirmations Liquid	Etwa 2 Liquid-Bestätigungen	Liquid で約2承認	约 2 次 Liquid 确认	Sekitar 2 konfirmasi Liquid
+About 20–30 minutes	Unos 20–30 minutos	Cerca de 20 a 30 minutos	Около 20–30 минут	Environ 20 à 30 minutes	Etwa 20–30 Minuten	約20〜30分	约 20–30 分钟	Sekitar 20–30 menit
+Add cosigner	Añadir cofirmante	Adicionar cossignatário	Добавить подписанта	Ajouter un cosignataire	Mitunterzeichner hinzufügen	共同署名者を追加	添加共同签名人	Tambahkan penanda tangan
+Add label	Añadir etiqueta	Adicionar etiqueta	Добавить метку	Ajouter une étiquette	Label hinzufügen	ラベルを追加	添加标签	Tambahkan label
+Address or invoice	Dirección o factura	Endereço ou fatura	Адрес или счёт	Adresse ou facture	Adresse oder Rechnung	アドレスまたは請求書	地址或发票	Alamat atau tagihan
+Advance exits	Continuar salidas	Prosseguir com as saídas	Продолжить вывод	Poursuivre les sorties	Ausstiege fortsetzen	退出処理を進める	继续退出流程	Lanjutkan proses keluar
+Advance pending exits?	¿Continuar las salidas pendientes?	Continuar as saídas pendentes?	Продолжить ожидающие выводы?	Poursuivre les sorties en attente ?	Ausstehende Ausstiege fortsetzen?	保留中の退出処理を進めますか？	继续待处理的退出流程？	Lanjutkan proses keluar yang tertunda?
+All	Todo	Tudo	Все	Tout	Alle	すべて	全部	Semua
+All spendable funds	Todos los fondos disponibles	Todos os fundos disponíveis	Все доступные средства	Tous les fonds disponibles	Alle verfügbaren Mittel	使用可能な全額	全部可用资金	Semua dana yang dapat digunakan
+Allow automatic refresh?	¿Permitir la renovación automática?	Permitir renovação automática?	Разрешить автоматическое продление?	Autoriser le renouvellement automatique ?	Automatische Erneuerung erlauben?	自動更新を許可しますか？	允许自动续期？	Izinkan perpanjangan otomatis?
+Allow exit	Permitir salida	Permitir saída	Разрешить вывод	Autoriser la sortie	Ausstieg erlauben	退出を許可	允许退出	Izinkan keluar
+Allow failed payment to exit?	¿Permitir la salida del pago fallido?	Permitir saída do pagamento que falhou?	Разрешить вывод средств неудавшегося платежа?	Autoriser la sortie des fonds du paiement échoué ?	Ausstieg für fehlgeschlagene Zahlung erlauben?	失敗した支払いの退出を許可しますか？	允许退出失败付款中的资金？	Izinkan dana dari pembayaran gagal dikeluarkan?
+Already spent	Ya gastado	Já gasto	Уже потрачено	Déjà dépensé	Bereits ausgegeben	使用済み	已花费	Sudah dibelanjakan
+Amount below minimum	El importe es inferior al mínimo	Valor abaixo do mínimo	Сумма ниже минимальной	Montant inférieur au minimum	Betrag unter dem Mindestbetrag	金額が最低額を下回っています	金额低于最低限额	Jumlah di bawah batas minimum
+Amount in minor units	Importe en unidades mínimas	Valor em unidades mínimas	Сумма в минимальных единицах	Montant en unités mineures	Betrag in kleinsten Einheiten	最小通貨単位の金額	金额（最小货币单位）	Jumlah dalam satuan terkecil
+Animated QR codes	Códigos QR animados	Códigos QR animados	Анимированные QR-коды	Codes QR animés	Animierte QR-Codes	アニメーション QR コード	动态二维码	Kode QR animasi
+App PIN	PIN de la aplicación	PIN do aplicativo	PIN приложения	Code PIN de l’app	App-PIN	アプリの PIN	应用 PIN 码	PIN aplikasi
+App updates	Actualizaciones de la aplicación	Atualizações do aplicativo	Обновления приложения	Mises à jour de l’app	App-Updates	アプリの更新	应用更新	Pembaruan aplikasi
+Appearance	Apariencia	Aparência	Внешний вид	Apparence	Darstellung	外観	外观	Tampilan
+Apply freeze and unfreeze changes	Aplicar cambios de congelación y descongelación	Aplicar alterações de congelamento e descongelamento	Применить изменения заморозки и разморозки	Appliquer les gels et dégels	Sperrungen und Freigaben übernehmen	凍結と解除の変更を適用	应用冻结和解冻更改	Terapkan pembekuan dan pencairan
+Approve and connect	Aprobar y conectar	Aprovar e conectar	Подтвердить и подключиться	Approuver et se connecter	Bestätigen und verbinden	承認して接続	批准并连接	Setujui dan hubungkan
+Approved server	Servidor autorizado	Servidor autorizado	Одобренный сервер	Serveur autorisé	Zugelassener Server	承認済みサーバー	已授权的服务器	Server yang disetujui
+Ark boarding	Depósito en Ark	Depósito na Ark	Ввод в Ark	Dépôt sur Ark	Ark-Einzahlung	Ark への入金	存入 Ark	Setoran ke Ark
+Ark database	Base de datos de Ark	Banco de dados da Ark	База данных Ark	Base de données Ark	Ark-Datenbank	Ark データベース	Ark 数据库	Basis data Ark
+Ark deposit balance	Saldo de depósitos en Ark	Saldo de depósitos na Ark	Баланс депозитов Ark	Solde des dépôts Ark	Ark-Einzahlungsguthaben	Ark 入金残高	Ark 存款余额	Saldo setoran Ark
+Ark fee	Comisión de Ark	Taxa da Ark	Комиссия Ark	Frais Ark	Ark-Gebühr	Ark 手数料	Ark 手续费	Biaya Ark
+Ark server	Servidor de Ark	Servidor da Ark	Сервер Ark	Serveur Ark	Ark-Server	Ark サーバー	Ark 服务器	Server Ark
+Asset	Activo	Ativo	Актив	Actif	Vermögenswert	資産	资产	Aset
+Authentication failed.	Error de autenticación.	Falha na autenticação.	Ошибка аутентификации.	Échec de l’authentification.	Authentifizierung fehlgeschlagen.	認証に失敗しました。	身份验证失败。	Autentikasi gagal.
+Automatic	Automático	Automático	Автоматически	Automatique	Automatisch	自動	自动	Otomatis
+Automatic database backups	Copias automáticas de la base de datos	Backups automáticos do banco de dados	Автокопирование базы данных	Sauvegardes automatiques de la base	Automatische Datenbanksicherung	データベースの自動バックアップ	自动备份数据库	Pencadangan basis data otomatis
+Automatic fee rate	Tarifa automática	Taxa automática	Автоматическая ставка комиссии	Taux de frais automatique	Automatischer Gebührensatz	自動手数料率	自动费率	Tarif biaya otomatis
+Automatic refresh	Renovación automática	Renovação automática	Автопродление	Renouvellement automatique	Automatische Erneuerung	自動更新	自动续期	Perpanjangan otomatis
+Available at backup	Disponible al hacer la copia	Disponível no backup	Доступно на момент копирования	Disponible lors de la sauvegarde	Bei Sicherung verfügbar	バックアップ時の利用可能額	备份时可用余额	Tersedia saat pencadangan
+Available for fees	Disponible para comisiones	Disponível para taxas	Доступно для комиссий	Disponible pour les frais	Für Gebühren verfügbar	手数料に使える残高	可用于支付手续费	Tersedia untuk biaya
+Available version	Versión disponible	Versão disponível	Доступная версия	Version disponible	Verfügbare Version	利用可能なバージョン	可用版本	Versi tersedia
+Awaiting confirmation	En espera de confirmación	Aguardando confirmação	Ожидание подтверждения	En attente de confirmation	Warten auf Bestätigung	承認待ち	等待确认	Menunggu konfirmasi
+Awaiting funding	En espera de fondos	Aguardando fundos	Ожидание пополнения	En attente de fonds	Warten auf Einzahlung	入金待ち	等待入金	Menunggu pendanaan
+Awaiting signatures	En espera de firmas	Aguardando assinaturas	Ожидание подписей	En attente de signatures	Warten auf Signaturen	署名待ち	等待签名	Menunggu tanda tangan
+BIP 329 or CSV	BIP 329 o CSV	BIP 329 ou CSV	BIP 329 или CSV	BIP 329 ou CSV	BIP 329 oder CSV	BIP 329 または CSV	BIP 329 或 CSV	BIP 329 atau CSV
+Back up now	Hacer copia ahora	Fazer backup agora	Создать копию	Sauvegarder maintenant	Jetzt sichern	今すぐバックアップ	立即备份	Cadangkan sekarang
+Backup failed	Error al hacer la copia	Falha no backup	Ошибка резервного копирования	Échec de la sauvegarde	Sicherung fehlgeschlagen	バックアップに失敗	备份失败	Pencadangan gagal
+Backup folder	Carpeta de copias	Pasta de backups	Папка резервных копий	Dossier de sauvegarde	Sicherungsordner	バックアップフォルダ	备份文件夹	Folder cadangan
+Backup restored	Copia restaurada	Backup restaurado	Копия восстановлена	Sauvegarde restaurée	Sicherung wiederhergestellt	バックアップを復元しました	已恢复备份	Cadangan dipulihkan
+Biometrics	Biometría	Biometria	Биометрия	Biométrie	Biometrie	生体認証	生物识别	Biometrik
+Bitcoin deposit	Depósito de bitcoin	Depósito de bitcoin	Депозит Bitcoin	Dépôt de bitcoins	Bitcoin-Einzahlung	Bitcoin 入金	比特币存款	Setoran Bitcoin
+Bitcoin deposits	Depósitos de bitcoin	Depósitos de bitcoin	Депозиты Bitcoin	Dépôts de bitcoins	Bitcoin-Einzahlungen	Bitcoin 入金一覧	比特币存款	Setoran Bitcoin
+Bitcoin destination	Destino de Bitcoin	Destino Bitcoin	Адрес назначения Bitcoin	Destination Bitcoin	Bitcoin-Ziel	Bitcoin 送金先	比特币收款地址	Tujuan Bitcoin
+Bitcoin fee	Comisión de Bitcoin	Taxa de Bitcoin	Комиссия Bitcoin	Frais Bitcoin	Bitcoin-Gebühr	Bitcoin 手数料	比特币手续费	Biaya Bitcoin
+Bitcoin funding	Fondos de Bitcoin	Fundos em bitcoin	Пополнение в Bitcoin	Financement en bitcoins	Bitcoin-Finanzierung	Bitcoin 資金	比特币入金	Pendanaan Bitcoin
+Bitcoin transfers	Transferencias de bitcoin	Transferências de bitcoin	Переводы Bitcoin	Transferts de bitcoins	Bitcoin-Transfers	Bitcoin 送受金	比特币转账	Transfer Bitcoin
+Bitcoin wallet	Billetera de Bitcoin	Carteira Bitcoin	Кошелёк Bitcoin	Portefeuille Bitcoin	Bitcoin-Wallet	Bitcoin ウォレット	比特币钱包	Dompet Bitcoin
+Bitcoin withdrawal	Retiro de bitcoin	Saque de bitcoin	Вывод Bitcoin	Retrait de bitcoins	Bitcoin-Auszahlung	Bitcoin 出金	提取比特币	Penarikan Bitcoin
+Bitcoin withdrawal speed	Velocidad de retiro de bitcoin	Velocidade do saque de bitcoin	Скорость вывода Bitcoin	Vitesse de retrait Bitcoin	Tempo der Bitcoin-Auszahlung	Bitcoin 出金速度	比特币提现速度	Kecepatan penarikan Bitcoin
+Block	Bloque	Bloco	Блок	Bloc	Block	ブロック	区块	Blok
+Block explorer URL	URL del explorador de bloques	URL do explorador de blocos	URL обозревателя блоков	URL de l’explorateur de blocs	URL des Blockexplorers	ブロックエクスプローラーの URL	区块浏览器网址	URL penjelajah blok
+Board Bitcoin	Depositar bitcoin en Ark	Depositar bitcoin na Ark	Внести Bitcoin в Ark	Déposer des bitcoins sur Ark	Bitcoin in Ark einzahlen	Bitcoin を Ark に入金	将比特币存入 Ark	Setor Bitcoin ke Ark
+Breez API key	Clave de API de Breez	Chave de API da Breez	Ключ API Breez	Clé d’API Breez	Breez-API-Schlüssel	Breez API キー	Breez API 密钥	Kunci API Breez
+Brightness	Brillo	Brilho	Яркость	Luminosité	Helligkeit	明るさ	亮度	Kecerahan
+Broadcast claim?	¿Difundir la reclamación?	Transmitir o resgate?	Отправить транзакцию получения?	Diffuser la demande de retrait ?	Einlösung senden?	受け取り取引を送信しますか？	广播领取交易？	Siarkan transaksi klaim?
+Broadcast original transaction	Difundir transacción original	Transmitir transação original	Отправить исходную транзакцию	Diffuser la transaction initiale	Ursprüngliche Transaktion senden	元の取引を送信	广播原始交易	Siarkan transaksi asli
+Broadcast transaction?	¿Difundir la transacción?	Transmitir a transação?	Отправить транзакцию в сеть?	Diffuser la transaction ?	Transaktion senden?	取引を送信しますか？	广播交易？	Siarkan transaksi?
+Build and sign	Crear y firmar	Criar e assinar	Создать и подписать	Créer et signer	Erstellen und signieren	作成して署名	构建并签名	Buat dan tanda tangani
+Built	Creado	Criado	Создано	Créé	Erstellt	作成済み	已构建	Dibuat
+CLTV delta	Diferencia de CLTV	Diferença de CLTV	Разница CLTV	Écart CLTV	CLTV-Differenz	CLTV 差分	CLTV 差值	Selisih CLTV
+Calculate	Calcular	Calcular	Рассчитать	Calculer	Berechnen	計算	计算	Hitung
+Calculator PIN	PIN de la calculadora	PIN da calculadora	PIN калькулятора	Code PIN de la calculatrice	Taschenrechner-PIN	電卓の PIN	计算器 PIN 码	PIN kalkulator
+Camera unavailable	Cámara no disponible	Câmera indisponível	Камера недоступна	Caméra indisponible	Kamera nicht verfügbar	カメラを使用できません	相机不可用	Kamera tidak tersedia
+Cancel invoice	Cancelar factura	Cancelar fatura	Отменить счёт	Annuler la facture	Rechnung stornieren	請求書を取り消す	取消发票	Batalkan tagihan
+Cancel invoice?	¿Cancelar factura?	Cancelar fatura?	Отменить счёт?	Annuler la facture ?	Rechnung stornieren?	請求書を取り消しますか？	取消发票？	Batalkan tagihan?
+Cancel round	Cancelar ronda	Cancelar rodada	Отменить раунд	Annuler le tour	Runde abbrechen	ラウンドを取り消す	取消本轮	Batalkan putaran
+Cancel this round?	¿Cancelar esta ronda?	Cancelar esta rodada?	Отменить этот раунд?	Annuler ce tour ?	Diese Runde abbrechen?	このラウンドを取り消しますか？	取消本轮？	Batalkan putaran ini?
+Cancelled	Cancelado	Cancelado	Отменено	Annulé	Abgebrochen	キャンセル済み	已取消	Dibatalkan
+Change derivation path?	¿Cambiar la ruta de derivación?	Alterar o caminho de derivação?	Изменить путь деривации?	Modifier le chemin de dérivation ?	Ableitungspfad ändern?	導出パスを変更しますか？	更改派生路径？	Ubah jalur derivasi?
+Change folder	Cambiar carpeta	Alterar pasta	Сменить папку	Changer de dossier	Ordner ändern	フォルダを変更	更改文件夹	Ubah folder
+Channels and peers	Canales y pares	Canais e pares	Каналы и пиры	Canaux et pairs	Kanäle und Peers	チャネルとピア	通道和对等节点	Kanal dan peer
+Check exit	Verificar salida	Verificar saída	Проверить вывод	Vérifier la sortie	Ausstieg prüfen	退出を確認	检查退出状态	Periksa proses keluar
+Check funding status	Verificar estado del depósito	Verificar status do depósito	Проверить статус пополнения	Vérifier le financement	Einzahlungsstatus prüfen	入金状況を確認	检查入金状态	Periksa status pendanaan
+Check now	Buscar ahora	Verificar agora	Проверить сейчас	Vérifier maintenant	Jetzt prüfen	今すぐ確認	立即检查	Periksa sekarang
+Check the address and network.	Verifica la dirección y la red.	Confira o endereço e a rede.	Проверьте адрес и сеть.	Vérifiez l’adresse et le réseau.	Prüfe Adresse und Netzwerk.	アドレスとネットワークを確認してください。	请检查地址和网络。	Periksa alamat dan jaringan.
+Check the host and port.	Verifica el servidor y el puerto.	Confira o host e a porta.	Проверьте хост и порт.	Vérifiez l’hôte et le port.	Prüfe Host und Port.	ホストとポートを確認してください。	请检查主机和端口。	Periksa host dan porta.
+Checked	Verificado	Verificado	Проверено	Vérifié	Geprüft	確認済み	已检查	Sudah diperiksa
+Checking	Verificando	Verificando	Проверка	Vérification	Wird geprüft	確認中	检查中	Memeriksa
+Checking original transaction	Verificando la transacción original	Verificando a transação original	Проверка исходной транзакции	Vérification de la transaction initiale	Ursprüngliche Transaktion wird geprüft	元の取引を確認中	正在检查原始交易	Memeriksa transaksi asli
+Checksum Helper	Asistente de suma de verificación	Assistente de soma de verificação	Помощник контрольной суммы	Assistant de somme de contrôle	Prüfsummenhilfe	チェックサム補助	校验和助手	Asisten checksum
+Checksum verified	Suma de verificación correcta	Soma de verificação correta	Контрольная сумма верна	Somme de contrôle vérifiée	Prüfsumme bestätigt	チェックサムを確認しました	校验和验证通过	Checksum terverifikasi
+Choose file	Elegir archivo	Escolher arquivo	Выбрать файл	Choisir un fichier	Datei auswählen	ファイルを選択	选择文件	Pilih berkas
+Claim declined	Reclamación rechazada	Resgate recusado	Запрос на получение отклонён	Demande de retrait refusée	Einlösung abgelehnt	受け取りを拒否されました	领取被拒绝	Klaim ditolak
+Claim deposit?	¿Reclamar el depósito?	Resgatar depósito?	Получить депозит?	Récupérer le dépôt ?	Einzahlung einlösen?	入金を受け取りますか？	领取存款？	Klaim setoran?
+Claim height	Altura de reclamación	Altura de resgate	Высота получения	Hauteur de retrait	Blockhöhe der Einlösung	受け取りブロック高	领取区块高度	Tinggi blok klaim
+Claim submitted	Reclamación enviada	Resgate enviado	Запрос на получение отправлен	Demande de retrait envoyée	Einlösung übermittelt	受け取りを申請しました	已提交领取请求	Klaim diajukan
+Claimable	Listo para reclamar	Disponível para resgate	Доступно для получения	Disponible au retrait	Einlösbar	受け取り可能	可领取	Dapat diklaim
+Claimed	Reclamado	Resgatado	Получено	Récupéré	Eingelöst	受け取り済み	已领取	Sudah diklaim
+Clear clipboard when minimized	Vaciar el portapapeles al minimizar	Limpar área de transferência ao minimizar	Очищать буфер при сворачивании	Vider le presse-papiers à la réduction	Zwischenablage beim Minimieren leeren	バックグラウンド移行時にクリップボードを消去	切到后台时清空剪贴板	Hapus papan klip saat diminimalkan
+Clear selection	Borrar selección	Limpar seleção	Снять выделение	Effacer la sélection	Auswahl aufheben	選択を解除	清除选择	Hapus pilihan
+Close channel?	¿Cerrar canal?	Fechar canal?	Закрыть канал?	Fermer le canal ?	Kanal schließen?	チャネルを閉じますか？	关闭通道？	Tutup kanal?
+Closing address (optional)	Dirección de cierre (opcional)	Endereço de fechamento (opcional)	Адрес закрытия (необязательно)	Adresse de clôture (facultatif)	Schließadresse (optional)	閉鎖先アドレス（任意）	关闭地址（可选）	Alamat penutupan (opsional)
+Combine	Combinar	Combinar	Объединить	Combiner	Zusammenführen	結合	合并	Gabungkan
+Comment	Comentario	Comentário	Комментарий	Commentaire	Kommentar	コメント	备注	Komentar
+Complete	Completo	Completo	Завершено	Terminé	Abgeschlossen	完了	完成	Selesai
+Completed	Completado	Concluído	Завершено	Terminé	Abgeschlossen	完了済み	已完成	Selesai
+Confidential address	Dirección confidencial	Endereço confidencial	Конфиденциальный адрес	Adresse confidentielle	Vertrauliche Adresse	秘匿アドレス	机密地址	Alamat rahasia
+Configuration	Configuración	Configuração	Конфигурация	Configuration	Konfiguration	設定	配置	Konfigurasi
+Confirm fee bump	Confirmar aumento de comisión	Confirmar aumento da taxa	Подтвердить повышение комиссии	Confirmer la hausse des frais	Gebührenerhöhung bestätigen	手数料の引き上げを確認	确认提高手续费	Konfirmasi kenaikan biaya
+Confirm payment	Confirmar pago	Confirmar pagamento	Подтвердить платёж	Confirmer le paiement	Zahlung bestätigen	支払いを確認	确认付款	Konfirmasi pembayaran
+Confirm spending with biometrics	Confirmar gastos con biometría	Confirmar gastos com biometria	Подтверждать расходы биометрией	Confirmer les dépenses par biométrie	Ausgaben biometrisch bestätigen	支払いを生体認証で承認	通过生物识别确认支出	Konfirmasi pengeluaran dengan biometrik
+Confirm transfer	Confirmar transferencia	Confirmar transferência	Подтвердить перевод	Confirmer le transfert	Transfer bestätigen	送金を確認	确认转账	Konfirmasi transfer
+Confirm withdrawal	Confirmar retiro	Confirmar saque	Подтвердить вывод	Confirmer le retrait	Auszahlung bestätigen	出金を確認	确认提现	Konfirmasi penarikan
+Confirmation speed	Velocidad de confirmación	Velocidade de confirmação	Скорость подтверждения	Vitesse de confirmation	Bestätigungstempo	承認速度	确认速度	Kecepatan konfirmasi
+Confirmations	Confirmaciones	Confirmações	Подтверждения	Confirmations	Bestätigungen	承認数	确认次数	Konfirmasi
+Confirmed only	Solo confirmados	Somente confirmados	Только подтверждённые	Confirmés uniquement	Nur bestätigte	承認済みのみ	仅已确认	Hanya yang terkonfirmasi
+Connect peer	Conectar par	Conectar par	Подключить пир	Connecter un pair	Peer verbinden	ピアに接続	连接对等节点	Hubungkan peer
+Connect this network to continue.	Conecta esta red para continuar.	Conecte-se a esta rede para continuar.	Подключитесь к этой сети, чтобы продолжить.	Connectez-vous à ce réseau pour continuer.	Verbinde dich mit diesem Netzwerk, um fortzufahren.	このネットワークに接続してください。	请连接此网络以继续。	Hubungkan jaringan ini untuk melanjutkan.
+Connect to a server first.	Conéctate primero a un servidor.	Conecte-se primeiro a um servidor.	Сначала подключитесь к серверу.	Connectez-vous d’abord à un serveur.	Verbinde dich zuerst mit einem Server.	まずサーバーに接続してください。	请先连接服务器。	Hubungkan ke server terlebih dahulu.
+Connect your node to continue.	Conecta tu nodo para continuar.	Conecte seu nó para continuar.	Подключите узел, чтобы продолжить.	Connectez votre nœud pour continuer.	Verbinde deinen Knoten, um fortzufahren.	ノードに接続してください。	请连接你的节点以继续。	Hubungkan node Anda untuk melanjutkan.
+Connecting to Tor	Conectando a Tor	Conectando ao Tor	Подключение к Tor	Connexion à Tor	Tor-Verbindung wird hergestellt	Tor に接続中	正在连接 Tor	Menghubungkan ke Tor
+Connection	Conexión	Conexão	Подключение	Connexion	Verbindung	接続	连接	Koneksi
+Connection URL	URL de conexión	URL de conexão	URL подключения	URL de connexion	Verbindungs-URL	接続 URL	连接网址	URL koneksi
+Connection settings	Ajustes de conexión	Configurações de conexão	Настройки подключения	Paramètres de connexion	Verbindungseinstellungen	接続設定	连接设置	Pengaturan koneksi
+Cooperative	Cooperativa	Cooperativa	Совместный	Coopérative	Kooperativ	協調型	协作式	Kooperatif
+Copy link	Copiar enlace	Copiar link	Копировать ссылку	Copier le lien	Link kopieren	リンクをコピー	复制链接	Salin tautan
+Cosigner	Cofirmante	Cossignatário	Подписант	Cosignataire	Mitunterzeichner	共同署名者	共同签名人	Penanda tangan
+Cosigner derivation path	Ruta de derivación del cofirmante	Caminho de derivação do cossignatário	Путь деривации подписанта	Chemin de dérivation du cosignataire	Ableitungspfad des Mitunterzeichners	共同署名者の導出パス	共同签名人的派生路径	Jalur derivasi penanda tangan
+Could not read the NFC tag.	No se pudo leer la etiqueta NFC.	Não foi possível ler a etiqueta NFC.	Не удалось прочитать NFC-метку.	Lecture du tag NFC impossible.	NFC-Tag konnte nicht gelesen werden.	NFC タグを読み取れませんでした。	无法读取 NFC 标签。	Tag NFC tidak dapat dibaca.
+Could not sign with this wallet.	No se pudo firmar con esta billetera.	Não foi possível assinar com esta carteira.	Не удалось подписать этим кошельком.	Impossible de signer avec ce portefeuille.	Signieren mit dieser Wallet fehlgeschlagen.	このウォレットで署名できませんでした。	无法使用此钱包签名。	Tidak dapat menandatangani dengan dompet ini.
+Could not verify the transaction.	No se pudo verificar la transacción.	Não foi possível verificar a transação.	Не удалось проверить транзакцию.	Impossible de vérifier la transaction.	Transaktion konnte nicht geprüft werden.	取引を検証できませんでした。	无法验证交易。	Transaksi tidak dapat diverifikasi.
+Create	Crear	Criar	Создать	Créer	Erstellen	作成	创建	Buat
+Create request	Crear solicitud	Criar solicitação	Создать запрос	Créer une demande	Anfrage erstellen	リクエストを作成	创建请求	Buat permintaan
+Created	Creado	Criado	Создано	Créé	Erstellt	作成日時	创建时间	Dibuat
+Credited	Acreditado	Creditado	Зачислено	Crédité	Gutgeschrieben	入金済み	已到账	Telah dikreditkan
+Currency	Moneda	Moeda	Валюта	Devise	Währung	通貨	货币	Mata uang
+Current automatic fee limit	Límite de comisión automático actual	Limite atual de taxa automática	Текущий лимит автоматической комиссии	Plafond automatique actuel des frais	Aktuelles automatisches Gebührenlimit	現在の自動手数料上限	当前自动手续费上限	Batas biaya otomatis saat ini
+Custom destination	Destino personalizado	Destino personalizado	Другой адрес назначения	Destination personnalisée	Eigenes Ziel	送金先を指定	自定义收款地址	Tujuan khusus
+Custom fee server	Servidor de comisiones personalizado	Servidor de taxas personalizado	Свой сервер комиссий	Serveur de frais personnalisé	Eigener Gebührenserver	手数料サーバーを指定	自定义费率服务器	Server biaya khusus
+Data too large for a QR code	Demasiados datos para un código QR	Dados demais para um código QR	Слишком много данных для QR-кода	Trop de données pour un code QR	Zu viele Daten für einen QR-Code	QR コードに収まりません	数据量超出二维码容量	Data terlalu besar untuk kode QR
+Data too large for this format	Demasiados datos para este formato	Dados demais para este formato	Слишком много данных для этого формата	Trop de données pour ce format	Zu viele Daten für dieses Format	この形式の上限を超えています	数据量超出此格式的上限	Data terlalu besar untuk format ini
+Database backup	Copia de la base de datos	Backup do banco de dados	Копия базы данных	Sauvegarde de la base	Datenbanksicherung	データベースのバックアップ	数据库备份	Cadangan basis data
+Date range	Intervalo de fechas	Intervalo de datas	Диапазон дат	Plage de dates	Zeitraum	期間	日期范围	Rentang tanggal
+Declining proposal	Rechazando propuesta	Recusando proposta	Отклонение предложения	Refus de la proposition	Vorschlag wird abgelehnt	提案を拒否中	正在拒绝提案	Menolak usulan
+Default	Predeterminado	Padrão	По умолчанию	Par défaut	Standard	デフォルト	默认	Bawaan
+Delegated	Delegado	Delegado	Делегировано	Délégué	Delegiert	委任済み	已委托	Didelegasikan
+Delete from history	Eliminar del historial	Excluir do histórico	Удалить из истории	Supprimer de l’historique	Aus Verlauf löschen	履歴から削除	从历史记录中删除	Hapus dari riwayat
+Delete from history?	¿Eliminar del historial?	Excluir do histórico?	Удалить из истории?	Supprimer de l’historique ?	Aus Verlauf löschen?	履歴から削除しますか？	从历史记录中删除？	Hapus dari riwayat?
+Delete label?	¿Eliminar etiqueta?	Excluir etiqueta?	Удалить метку?	Supprimer l’étiquette ?	Label löschen?	ラベルを削除しますか？	删除标签？	Hapus label?
+Delete transaction history	Eliminar historial de transacciones	Excluir histórico de transações	Удалить историю транзакций	Supprimer l’historique des transactions	Transaktionsverlauf löschen	取引履歴を削除	删除交易历史记录	Hapus riwayat transaksi
+Delete transaction history?	¿Eliminar el historial de transacciones?	Excluir histórico de transações?	Удалить историю транзакций?	Supprimer l’historique des transactions ?	Transaktionsverlauf löschen?	取引履歴を削除しますか？	删除交易历史记录？	Hapus riwayat transaksi?
+Delete wallet?	¿Eliminar billetera?	Excluir carteira?	Удалить кошелёк?	Supprimer le portefeuille ?	Wallet löschen?	ウォレットを削除しますか？	删除钱包？	Hapus dompet?
+Density	Densidad	Densidade	Плотность	Densité	Dichte	密度	密度	Kepadatan
+Deposit too small	Depósito demasiado pequeño	Depósito muito pequeno	Слишком малый депозит	Dépôt trop faible	Einzahlung zu gering	入金額が少なすぎます	存款金额过低	Setoran terlalu kecil
+Deposit unavailable	Depósito no disponible	Depósito indisponível	Депозит недоступен	Dépôt indisponible	Einzahlung nicht verfügbar	入金を利用できません	存款不可用	Setoran tidak tersedia
+Description hash	Hash de la descripción	Hash da descrição	Хеш описания	Empreinte de la description	Hash der Beschreibung	説明のハッシュ	描述哈希	Hash deskripsi
+Details	Detalles	Detalhes	Подробности	Détails	Details	詳細	详情	Rincian
+Dice rolls	Tiradas de dados	Rolagens de dados	Броски кубика	Lancers de dés	Würfe	サイコロの出目	掷骰结果	Hasil lemparan dadu
+Direct	Directa	Direta	Напрямую	Directe	Direkt	直接	直连	Langsung
+Direction	Dirección de transferencia	Direção da transferência	Направление	Sens	Richtung	送金方向	方向	Arah
+Directories	Directorios	Diretórios	Каталоги	Répertoires	Verzeichnisse	ディレクトリ	目录	Direktori
+Directories and relays	Directorios y relés	Diretórios e relés	Каталоги и ретрансляторы	Répertoires et relais	Verzeichnisse und Relays	ディレクトリとリレー	目录和中继	Direktori dan relai
+Disable network?	¿Desactivar red?	Desativar rede?	Отключить сеть?	Désactiver le réseau ?	Netzwerk deaktivieren?	ネットワークを無効にしますか？	停用网络？	Nonaktifkan jaringan?
+Disable scanning	Desactivar escaneo	Desativar varredura	Отключить сканирование	Désactiver l’analyse	Scan deaktivieren	スキャンを無効化	停用扫描	Nonaktifkan pemindaian
+Discard draft	Descartar borrador	Descartar rascunho	Удалить черновик	Supprimer le brouillon	Entwurf verwerfen	下書きを破棄	丢弃草稿	Buang draf
+Discard local exit plan?	¿Descartar el plan local de salida?	Descartar plano de saída local?	Удалить локальный план вывода?	Supprimer le plan de sortie local ?	Lokalen Ausstiegsplan verwerfen?	端末の退出計画を破棄しますか？	丢弃本地退出计划？	Buang rencana keluar lokal?
+Discard local plan	Descartar plan local	Descartar plano local	Удалить локальный план	Supprimer le plan local	Lokalen Plan verwerfen	端末の計画を破棄	丢弃本地计划	Buang rencana lokal
+Discard local retry	Descartar reintento local	Descartar nova tentativa local	Удалить данные повтора	Supprimer la relance locale	Lokalen Wiederholungsversuch verwerfen	端末の再送データを破棄	丢弃本地重试数据	Buang data percobaan ulang lokal
+Discard local retry?	¿Descartar reintento local?	Descartar nova tentativa local?	Удалить данные повтора?	Supprimer la relance locale ?	Lokalen Wiederholungsversuch verwerfen?	端末の再送データを破棄しますか？	丢弃本地重试数据？	Buang data percobaan ulang lokal?
+Discard signed claim?	¿Descartar la reclamación firmada?	Descartar resgate assinado?	Удалить подписанную транзакцию получения?	Supprimer la demande de retrait signée ?	Signierte Einlösung verwerfen?	署名済みの受け取り取引を破棄しますか？	丢弃已签名的领取交易？	Buang transaksi klaim yang sudah ditandatangani?
+Disconnect peer	Desconectar par	Desconectar par	Отключить пир	Déconnecter le pair	Peer trennen	ピアを切断	断开对等节点	Putuskan koneksi peer
+Disconnect peer?	¿Desconectar par?	Desconectar par?	Отключить пир?	Déconnecter le pair ?	Peer trennen?	ピアを切断しますか？	断开对等节点？	Putuskan koneksi peer?
+Dismiss order	Ocultar orden	Dispensar ordem	Скрыть заявку	Masquer l’ordre	Auftrag ausblenden	注文を非表示	隐藏订单	Sembunyikan pesanan
+Dismiss order?	¿Ocultar orden?	Dispensar ordem?	Скрыть заявку?	Masquer l’ordre ?	Auftrag ausblenden?	注文を非表示にしますか？	隐藏订单？	Sembunyikan pesanan?
+Dismiss update	Omitir actualización	Ignorar atualização	Пропустить обновление	Ignorer la mise à jour	Update ausblenden	更新をスキップ	忽略更新	Abaikan pembaruan
+Dismissed	Oculto	Dispensado	Скрыто	Masqué	Ausgeblendet	非表示	已隐藏	Disembunyikan
+Duress PIN	PIN de coacción	PIN de coação	PIN при принуждении	Code PIN sous contrainte	Notfall-PIN	強要時の PIN	胁迫 PIN 码	PIN saat dipaksa
+Edit connection	Editar conexión	Editar conexão	Изменить подключение	Modifier la connexion	Verbindung bearbeiten	接続を編集	编辑连接	Edit koneksi
+Emergency access	Acceso de emergencia	Acesso de emergência	Экстренный доступ	Accès d’urgence	Notfallzugriff	緊急アクセス	紧急访问	Akses darurat
+Enable Payjoin	Activar Payjoin	Ativar Payjoin	Включить Payjoin	Activer Payjoin	Payjoin aktivieren	Payjoin を有効化	启用 Payjoin	Aktifkan Payjoin
+Enable Payjoin in Settings	Activa Payjoin en Ajustes	Ative o Payjoin nas configurações	Включите Payjoin в настройках	Activez Payjoin dans les réglages	Payjoin in den Einstellungen aktivieren	設定で Payjoin を有効にしてください	在设置中启用 Payjoin	Aktifkan Payjoin di Pengaturan
+Enable biometrics	Activar biometría	Ativar biometria	Включить биометрию	Activer la biométrie	Biometrie aktivieren	生体認証を有効化	启用生物识别	Aktifkan biometrik
+Enable scanning	Activar escaneo	Ativar varredura	Включить сканирование	Activer l’analyse	Scan aktivieren	スキャンを有効化	启用扫描	Aktifkan pemindaian
+Enabled	Activado	Ativado	Включено	Activé	Aktiviert	有効	已启用	Aktif
+Encrypt backup	Cifrar copia de seguridad	Criptografar backup	Зашифровать резервную копию	Chiffrer la sauvegarde	Sicherung verschlüsseln	バックアップを暗号化	加密备份	Enkripsi cadangan
+Enter PIN	Introduce el PIN	Digite o PIN	Введите PIN	Saisir le code PIN	PIN eingeben	PIN を入力	输入 PIN 码	Masukkan PIN
+Enter a valid amount.	Introduce un importe válido.	Digite um valor válido.	Введите корректную сумму.	Saisissez un montant valide.	Gib einen gültigen Betrag ein.	有効な金額を入力してください。	请输入有效金额。	Masukkan jumlah yang valid.
+Enter a wallet name.	Introduce un nombre de billetera.	Digite um nome para a carteira.	Введите название кошелька.	Donnez un nom au portefeuille.	Gib einen Wallet-Namen ein.	ウォレット名を入力してください。	请输入钱包名称。	Masukkan nama dompet.
+Esplora URL	URL de Esplora	URL do Esplora	URL Esplora	URL d’Esplora	Esplora-URL	Esplora の URL	Esplora 网址	URL Esplora
+Estimate exit fee	Estimar comisión de salida	Estimar taxa de saída	Оценить комиссию вывода	Estimer les frais de sortie	Ausstiegsgebühr schätzen	退出手数料を見積もる	估算退出手续费	Perkirakan biaya keluar
+Estimated credit	Abono estimado	Crédito estimado	Ожидаемое зачисление	Crédit estimé	Geschätzte Gutschrift	受取見込み額	预计到账	Perkiraan dana masuk
+Exit allowed	Salida permitida	Saída permitida	Вывод разрешён	Sortie autorisée	Ausstieg erlaubt	退出可能	允许退出	Diizinkan keluar
+Exit cancelled	Salida cancelada	Saída cancelada	Вывод отменён	Sortie annulée	Ausstieg abgebrochen	退出をキャンセルしました	已取消退出	Proses keluar dibatalkan
+Exit depth	Profundidad de salida	Profundidade da saída	Глубина вывода	Profondeur de sortie	Ausstiegstiefe	退出の深さ	退出深度	Kedalaman keluar
+Exit estimate	Estimación de salida	Estimativa de saída	Оценка вывода	Estimation de sortie	Ausstiegsschätzung	退出の見積もり	退出估算	Perkiraan keluar
+Exit progress updated	Progreso de salida actualizado	Progresso da saída atualizado	Статус вывода обновлён	État de la sortie mis à jour	Ausstiegsstatus aktualisiert	退出の進捗を更新しました	已更新退出进度	Progres keluar diperbarui
+Exit started	Salida iniciada	Saída iniciada	Вывод начат	Sortie lancée	Ausstieg gestartet	退出を開始しました	已开始退出	Proses keluar dimulai
+Exited	Salida completada	Saída concluída	Выведено	Sortie effectuée	Ausgestiegen	退出済み	已退出	Sudah keluar
+Exits	Salidas	Saídas	Выводы	Sorties	Ausstiege	退出	退出记录	Proses keluar
+Expected amount	Importe esperado	Valor esperado	Ожидаемая сумма	Montant attendu	Erwarteter Betrag	予定金額	预计金额	Jumlah yang diharapkan
+Expired	Vencido	Expirado	Срок истёк	Expiré	Abgelaufen	期限切れ	已过期	Kedaluwarsa
+Expires in	Vence en	Expira em	Истекает через	Expire dans	Läuft ab in	残り時間	剩余时间	Kedaluwarsa dalam
+Expiring soon	Próximo a vencer	Expira em breve	Скоро истекает	Expire bientôt	Läuft bald ab	まもなく期限切れ	即将过期	Segera kedaluwarsa
+Expiry	Vencimiento	Validade	Срок действия	Expiration	Ablauf	有効期限	到期时间	Masa berlaku
+Expiry block	Bloque de vencimiento	Bloco de expiração	Блок истечения срока	Bloc d’expiration	Ablaufblock	有効期限のブロック	到期区块	Blok kedaluwarsa
+Export PSBT	Exportar PSBT	Exportar PSBT	Экспорт PSBT	Exporter la PSBT	PSBT exportieren	PSBT を書き出す	导出 PSBT	Ekspor PSBT
+Export VTXOs	Exportar VTXO	Exportar VTXOs	Экспорт VTXO	Exporter les VTXO	VTXOs exportieren	VTXO を書き出す	导出 VTXO	Ekspor VTXO
+Export backup	Exportar copia de seguridad	Exportar backup	Экспорт резервной копии	Exporter la sauvegarde	Sicherung exportieren	バックアップを書き出す	导出备份	Ekspor cadangan
+Export backup?	¿Exportar copia de seguridad?	Exportar backup?	Экспортировать резервную копию?	Exporter la sauvegarde ?	Sicherung exportieren?	バックアップを書き出しますか？	导出备份？	Ekspor cadangan?
+Export encrypted database	Exportar base de datos cifrada	Exportar banco de dados criptografado	Экспорт зашифрованной базы	Exporter la base chiffrée	Verschlüsselte Datenbank exportieren	暗号化データベースを書き出す	导出加密数据库	Ekspor basis data terenkripsi
+Export exit state	Exportar estado de salida	Exportar estado de saída	Экспорт состояния вывода	Exporter l’état de sortie	Ausstiegsstatus exportieren	退出状態を書き出す	导出退出状态	Ekspor status keluar
+Export signed transaction	Exportar transacción firmada	Exportar transação assinada	Экспорт подписанной транзакции	Exporter la transaction signée	Signierte Transaktion exportieren	署名済み取引を書き出す	导出已签名交易	Ekspor transaksi bertanda tangan
+Export signed transactions	Exportar transacciones firmadas	Exportar transações assinadas	Экспорт подписанных транзакций	Exporter les transactions signées	Signierte Transaktionen exportieren	署名済み取引をまとめて書き出す	导出所有已签名交易	Ekspor semua transaksi bertanda tangan
+Extended key	Clave extendida	Chave estendida	Расширенный ключ	Clé étendue	Erweiterter Schlüssel	拡張鍵	扩展密钥	Kunci tambahan
+External signer	Firmante externo	Assinante externo	Внешнее устройство подписи	Signataire externe	Externes Signiergerät	外部署名デバイス	外部签名设备	Penanda tangan eksternal
+Failed Lightning payments	Pagos Lightning fallidos	Pagamentos Lightning com falha	Неудачные платежи Lightning	Paiements Lightning échoués	Fehlgeschlagene Lightning-Zahlungen	失敗した Lightning 支払い	失败的闪电网络付款	Pembayaran Lightning yang gagal
+Fallback broadcast	Difusión de respaldo	Transmissão de contingência	Резервная отправка	Diffusion de secours	Ersatzübertragung	代替取引の送信	广播备用交易	Siaran cadangan
+Fan out	Distribución	Distribuição	Разделение	Répartition	Aufteilung	分割	拆分	Distribusi
+Fee budget (sats)	Presupuesto de comisiones (sats)	Orçamento de taxas (sats)	Бюджет комиссий (сат.)	Budget de frais (sats)	Gebührenbudget (Sats)	手数料上限（sats）	手续费预算（聪）	Anggaran biaya (sat)
+Fee bump requested	Aumento de comisión solicitado	Aumento de taxa solicitado	Запрошено повышение комиссии	Hausse des frais demandée	Gebührenerhöhung angefordert	手数料の引き上げを依頼しました	已请求提高手续费	Kenaikan biaya diminta
+Fee estimates unavailable.	Estimación de comisiones no disponible.	Estimativa de taxas indisponível.	Оценка комиссий недоступна.	Estimation des frais indisponible.	Gebührenschätzung nicht verfügbar.	手数料を見積もれません。	无法估算手续费。	Perkiraan biaya tidak tersedia.
+Fee rate (sat/vB)	Tarifa (sat/vB)	Taxa (sat/vB)	Ставка комиссии (сат/vB)	Taux de frais (sat/vB)	Gebührensatz (sat/vB)	手数料率（sat/vB）	费率（聪/vB）	Tarif biaya (sat/vB)
+Fee source	Fuente de comisiones	Fonte das taxas	Источник комиссий	Source des frais	Gebührenquelle	手数料の取得元	费率来源	Sumber biaya
+Fiat	Moneda fiduciaria	Moeda fiduciária	Фиатная валюта	Monnaie fiduciaire	Fiatwährung	法定通貨	法币	Mata uang fiat
+Fingerprint and xpub	Huella digital y xpub	Impressão digital e xpub	Отпечаток и xpub	Empreinte et xpub	Fingerabdruck und xpub	フィンガープリントと xpub	指纹和 xpub	Sidik jari dan xpub
+First 11 or 23 words	Primeras 11 o 23 palabras	Primeiras 11 ou 23 palavras	Первые 11 или 23 слова	11 ou 23 premiers mots	Erste 11 oder 23 Wörter	最初の11語または23語	前 11 或 23 个词	11 atau 23 kata pertama
+Force close channel?	¿Forzar cierre del canal?	Forçar fechamento do canal?	Принудительно закрыть канал?	Forcer la fermeture du canal ?	Schließung des Kanals erzwingen?	チャネルを強制的に閉じますか？	强制关闭通道？	Tutup paksa kanal?
+Force disconnect	Forzar desconexión	Forçar desconexão	Отключить принудительно	Forcer la déconnexion	Trennung erzwingen	強制切断	强制断开	Putuskan paksa
+Forget folder	Olvidar carpeta	Esquecer pasta	Забыть папку	Oublier le dossier	Ordner vergessen	フォルダ設定を解除	忘记文件夹	Lupakan folder
+Format	Formato	Formato	Формат	Format	Format	形式	格式	Format
+Fund Spark	Depositar en Spark	Depositar na Spark	Пополнить Spark	Alimenter Spark	Spark aufladen	Spark に入金	向 Spark 入金	Setor ke Spark
+Fund this swap?	¿Enviar fondos para este intercambio?	Enviar fundos para esta troca?	Перевести средства для обмена?	Financer cet échange ?	Diesen Tausch finanzieren?	この交換に入金しますか？	为此兑换转入资金？	Danai pertukaran ini?
+Funding	Depósito	Depósito	Пополнение	Financement	Einzahlung	入金	入金	Pendanaan
+Funding network fee	Comisión de red del depósito	Taxa de rede do depósito	Комиссия сети за пополнение	Frais réseau du dépôt	Netzwerkgebühr der Einzahlung	入金時のネットワーク手数料	入金网络手续费	Biaya jaringan untuk setoran
+Funding submitted	Depósito enviado	Depósito enviado	Пополнение отправлено	Dépôt envoyé	Einzahlung gesendet	入金を送信しました	已提交入金	Setoran diajukan
+Funding transaction	Transacción de depósito	Transação de depósito	Транзакция пополнения	Transaction de dépôt	Einzahlungstransaktion	入金取引	入金交易	Transaksi pendanaan
+Gap limit	Límite de direcciones sin usar	Limite de endereços não usados	Лимит неиспользованных адресов	Limite d’adresses inutilisées	Limit ungenutzter Adressen	未使用アドレス上限	未使用地址上限	Batas alamat yang belum dipakai
+Generate 24 words	Generar 24 palabras	Gerar 24 palavras	Создать 24 слова	Générer 24 mots	24 Wörter erzeugen	24語を生成	生成 24 个词	Buat 24 kata
+Get claim quote	Cotizar reclamación	Obter cotação de resgate	Оценить стоимость получения	Estimer le coût du retrait	Einlösungskosten abrufen	受け取り費用を見積もる	获取领取报价	Dapatkan estimasi klaim
+Get rates and limits	Consultar tarifas y límites	Consultar taxas e limites	Узнать тарифы и лимиты	Obtenir les taux et limites	Kurse und Limits abrufen	レートと制限を取得	获取费率和限额	Lihat tarif dan batas
+High fee	Comisión alta	Taxa alta	Высокая комиссия	Frais élevés	Hohe Gebühr	高い手数料	手续费较高	Biaya tinggi
+Historical prices unavailable.	Precios históricos no disponibles.	Preços históricos indisponíveis.	История цен недоступна.	Historique des cours indisponible.	Historische Kurse nicht verfügbar.	過去の価格を取得できません。	无法获取历史价格。	Harga historis tidak tersedia.
+Historical transaction values	Valor histórico de las transacciones	Valores históricos das transações	Стоимость на дату транзакции	Valeur au moment de la transaction	Wert zum Transaktionszeitpunkt	取引時点の評価額	交易时的价值	Nilai transaksi saat terjadi
+Host and port	Servidor y puerto	Host e porta	Хост и порт	Hôte et port	Host und Port	ホストとポート	主机和端口	Host dan porta
+Hot wallet balance	Saldo de la billetera en línea	Saldo da carteira online	Баланс горячего кошелька	Solde du portefeuille en ligne	Hot-Wallet-Guthaben	ホットウォレット残高	热钱包余额	Saldo dompet daring
+I saved the recovery phrase	He guardado la frase de recuperación	Salvei a frase de recuperação	Я сохранил фразу восстановления	J’ai enregistré la phrase de récupération	Ich habe die Wiederherstellungsphrase gesichert	復元フレーズを保存しました	我已保存助记词	Saya sudah menyimpan frasa pemulihan
+I verified the configuration	He verificado la configuración	Verifiquei a configuração	Я проверил конфигурацию	J’ai vérifié la configuration	Ich habe die Konfiguration geprüft	設定を確認しました	我已核对配置	Saya sudah memeriksa konfigurasi
+Identity public key	Clave pública de identidad	Chave pública de identidade	Открытый ключ идентификации	Clé publique d’identité	Öffentlicher Identitätsschlüssel	識別用公開鍵	身份公钥	Kunci publik identitas
+Immediate	Inmediato	Imediato	Сразу	Immédiat	Sofort	即時	立即	Segera
+Import VTXOs	Importar VTXO	Importar VTXOs	Импорт VTXO	Importer les VTXO	VTXOs importieren	VTXO を読み込む	导入 VTXO	Impor VTXO
+Import exit state	Importar estado de salida	Importar estado de saída	Импорт состояния вывода	Importer l’état de sortie	Ausstiegsstatus importieren	退出状態を読み込む	导入退出状态	Impor status keluar
+Import file	Importar archivo	Importar arquivo	Импорт файла	Importer un fichier	Datei importieren	ファイルを読み込む	导入文件	Impor berkas
+Import image	Importar imagen	Importar imagem	Импорт изображения	Importer une image	Bild importieren	画像を読み込む	导入图片	Impor gambar
+Import signed PSET	Importar PSET firmada	Importar PSET assinada	Импорт подписанной PSET	Importer la PSET signée	Signierte PSET importieren	署名済み PSET を読み込む	导入已签名的 PSET	Impor PSET bertanda tangan
+Import signed transaction	Importar transacción firmada	Importar transação assinada	Импорт подписанной транзакции	Importer la transaction signée	Signierte Transaktion importieren	署名済み取引を読み込む	导入已签名交易	Impor transaksi bertanda tangan
+Import type	Tipo de importación	Tipo de importação	Тип импорта	Type d’importation	Importtyp	インポートの種類	导入类型	Jenis impor
+Imported	Importado	Importado	Импортировано	Importé	Importiert	読み込み済み	已导入	Diimpor
+In progress	En curso	Em andamento	Выполняется	En cours	In Bearbeitung	処理中	进行中	Sedang berlangsung
+In use	En uso	Em uso	Используется	Utilisé	In Verwendung	使用中	使用中	Sedang digunakan
+Include previous transactions	Incluir transacciones anteriores	Incluir transações anteriores	Включить предыдущие транзакции	Inclure les transactions précédentes	Vorherige Transaktionen einschließen	前のトランザクションを含める	包含之前的交易	Sertakan transaksi sebelumnya
+Index	Índice	Índice	Индекс	Indice	Index	インデックス	索引	Indeks
+Inputs from this wallet	Entradas de esta cartera	Entradas desta carteira	Входы этого кошелька	Entrées de ce portefeuille	Eingänge dieser Wallet	このウォレットの入力	此钱包的输入	Input dari dompet ini
+Installed version	Versión instalada	Versão instalada	Установленная версия	Version installée	Installierte Version	インストール済みのバージョン	已安装版本	Versi terpasang
+Insufficient amount	Importe insuficiente	Valor insuficiente	Недостаточная сумма	Montant insuffisant	Betrag zu gering	金額不足	金额不足	Jumlah tidak cukup
+InsufficientAmount	Importe insuficiente	Valor insuficiente	Недостаточная сумма	Montant insuffisant	Betrag zu gering	金額不足	金额不足	Jumlah tidak cukup
+Invalid QR code	Código QR no válido	Código QR inválido	Неверный QR-код	Code QR non valide	Ungültiger QR-Code	無効な QR コード	二维码无效	Kode QR tidak valid
+Invalid or unsupported file.	Archivo no válido o incompatible.	Arquivo inválido ou incompatível.	Файл повреждён или не поддерживается.	Fichier non valide ou non pris en charge.	Ungültige oder nicht unterstützte Datei.	無効または未対応のファイルです。	文件无效或不受支持。	Berkas tidak valid atau tidak didukung.
+Invalid signature	Firma no válida	Assinatura inválida	Неверная подпись	Signature non valide	Ungültige Signatur	無効な署名	签名无效	Tanda tangan tidak valid
+Invoice	Factura	Fatura	Счёт	Facture	Rechnung	請求書	发票	Tagihan
+Invoice expired	Factura vencida	Fatura expirada	Срок счёта истёк	Facture expirée	Rechnung abgelaufen	請求書の期限切れ	发票已过期	Tagihan kedaluwarsa
+Issuer	Emisor	Emissor	Эмитент	Émetteur	Aussteller	発行者	签发方	Penerbit
+Issuer public key	Clave pública del emisor	Chave pública do emissor	Открытый ключ эмитента	Clé publique de l’émetteur	Öffentlicher Schlüssel des Ausstellers	発行者の公開鍵	签发方公钥	Kunci publik penerbit
+Keep	Conservar	Manter	Оставить	Conserver	Behalten	保持	保留	Simpan
+Key material	Datos de claves	Dados das chaves	Данные ключей	Données des clés	Schlüsseldaten	鍵情報	密钥信息	Data kunci
+Keychain	Rama de direcciones	Ramo de endereços	Ветка адресов	Branche d’adresses	Adresszweig	アドレスの分岐	地址分支	Cabang alamat
+Label name	Nombre de etiqueta	Nome da etiqueta	Название метки	Nom de l’étiquette	Labelname	ラベル名	标签名称	Nama label
+Labeled addresses	Direcciones etiquetadas	Endereços com etiqueta	Адреса с метками	Adresses étiquetées	Adressen mit Label	ラベル付きアドレス	带标签的地址	Alamat berlabel
+Labels and outputs	Etiquetas y salidas	Etiquetas e saídas	Метки и выходы	Étiquettes et sorties	Labels und Ausgänge	ラベルと出力	标签和输出	Label dan keluaran
+Language	Idioma	Idioma	Язык	Langue	Sprache	言語	语言	Bahasa
+Last backup	Última copia	Último backup	Последняя копия	Dernière sauvegarde	Letzte Sicherung	前回のバックアップ	上次备份	Cadangan terakhir
+Last scanned block	Último bloque escaneado	Último bloco verificado	Последний проверенный блок	Dernier bloc analysé	Letzter geprüfter Block	最後にスキャンしたブロック	上次扫描的区块	Blok terakhir yang dipindai
+Lightning Node	Nodo Lightning	Nó Lightning	Узел Lightning	Nœud Lightning	Lightning-Knoten	Lightning ノード	闪电网络节点	Node Lightning
+Lightning invoice	Factura Lightning	Fatura Lightning	Счёт Lightning	Facture Lightning	Lightning-Rechnung	Lightning 請求書	闪电网络发票	Tagihan Lightning
+Lightning node	Nodo Lightning	Nó Lightning	Узел Lightning	Nœud Lightning	Lightning-Knoten	Lightning ノード	闪电网络节点	Node Lightning
+Loading	Cargando	Carregando	Загрузка	Chargement	Wird geladen	読み込み中	加载中	Memuat
+Local balance	Saldo local	Saldo local	Локальный баланс	Solde local	Lokales Guthaben	ローカル残高	本地余额	Saldo lokal
+Local signers	Firmantes locales	Signatários locais	Локальные подписанты	Signataires locaux	Lokale Unterzeichner	端末内の署名者	本地签名人	Penanda tangan lokal
+Lock timing	Tiempo hasta el bloqueo	Tempo para bloquear	Время до блокировки	Délai de verrouillage	Sperrzeitpunkt	ロックまでの時間	锁定时间	Waktu penguncian
+Lock wallet	Bloquear billetera	Bloquear carteira	Заблокировать кошелёк	Verrouiller le portefeuille	Wallet sperren	ウォレットをロック	锁定钱包	Kunci dompet
+Manage channel	Gestionar canal	Gerenciar canal	Управление каналом	Gérer le canal	Kanal verwalten	チャネルを管理	管理通道	Kelola kanal
+Maximum fee	Comisión máxima	Taxa máxima	Максимальная комиссия	Frais maximums	Maximale Gebühr	手数料上限	最高手续费	Biaya maksimum
+Maximum fee (%)	Comisión máxima (%)	Taxa máxima (%)	Максимальная комиссия (%)	Frais maximums (%)	Maximale Gebühr (%)	手数料上限（%）	最高手续费 (%)	Biaya maksimum (%)
+Maximum quantity	Cantidad máxima	Quantidade máxima	Максимальное количество	Quantité maximale	Maximale Menge	最大数量	最大数量	Kuantitas maksimum
+Method	Método	Método	Метод	Méthode	Methode	方法	方式	Metode
+Minimum	Mínimo	Mínimo	Минимум	Minimum	Minimum	最小額	最小值	Minimum
+Minimum deposit	Depósito mínimo	Depósito mínimo	Минимальный депозит	Dépôt minimum	Mindesteinzahlung	最低入金額	最低存款额	Setoran minimum
+Missing	Falta	Ausente	Отсутствует	Manquant	Fehlt	不足	缺失	Tidak ada
+Move down	Mover abajo	Mover para baixo	Переместить вниз	Descendre	Nach unten	下へ移動	下移	Pindahkan ke bawah
+Move up	Mover arriba	Mover para cima	Переместить вверх	Monter	Nach oben	上へ移動	上移	Pindahkan ke atas
+My address	Mi dirección	Meu endereço	Мой адрес	Mon adresse	Meine Adresse	自分のアドレス	我的地址	Alamat saya
+NFC tag read	Etiqueta NFC leída	Etiqueta NFC lida	NFC-метка прочитана	Tag NFC lu	NFC-Tag gelesen	NFC タグを読み取りました	已读取 NFC 标签	Tag NFC dibaca
+NFC tag written	Etiqueta NFC escrita	Etiqueta NFC gravada	NFC-метка записана	Tag NFC écrit	NFC-Tag beschrieben	NFC タグに書き込みました	已写入 NFC 标签	Tag NFC ditulis
+Networks for all wallets	Redes para todas las carteras	Redes para todas as carteiras	Сети для всех кошельков	Réseaux pour tous les portefeuilles	Netzwerke für alle Wallets	すべてのウォレットのネットワーク	所有钱包的网络	Jaringan untuk semua dompet
+New PIN	Nuevo PIN	Novo PIN	Новый PIN	Nouveau code PIN	Neue PIN	新しい PIN	新 PIN 码	PIN baru
+New address	Nueva dirección	Novo endereço	Новый адрес	Nouvelle adresse	Neue Adresse	新しいアドレス	新地址	Alamat baru
+New request	Nueva solicitud	Nova solicitação	Новый запрос	Nouvelle demande	Neue Anfrage	新しいリクエスト	新请求	Permintaan baru
+Next frame	Siguiente fotograma	Próximo quadro	Следующий кадр	Image suivante	Nächstes Bild	次のフレーム	下一帧	Bingkai berikutnya
+Next refresh	Próxima renovación	Próxima renovação	Следующее продление	Prochain renouvellement	Nächste Erneuerung	次回の更新	下次续期	Perpanjangan berikutnya
+No	No	Não	Нет	Non	Nein	いいえ	否	Tidak
+No VTXOs	Sin VTXO	Sem VTXOs	Нет VTXO	Aucun VTXO	Keine VTXOs	VTXO なし	暂无 VTXO	Tidak ada VTXO
+No addresses yet.	Aún no hay direcciones.	Ainda não há endereços.	Пока нет адресов.	Aucune adresse pour l’instant.	Noch keine Adressen.	アドレスはまだありません。	暂无地址。	Belum ada alamat.
+No fixed amount	Sin importe fijo	Sem valor fixo	Без фиксированной суммы	Sans montant fixe	Kein fester Betrag	固定額なし	无固定金额	Tidak ada jumlah tetap
+No labels	Sin etiquetas	Sem etiquetas	Нет меток	Aucune étiquette	Keine Labels	ラベルなし	无标签	Tidak ada label
+No newer iOS release found.	No hay versiones nuevas para iOS.	Nenhuma versão mais recente para iOS.	Новых версий для iOS нет.	Aucune version iOS plus récente.	Keine neuere iOS-Version gefunden.	新しい iOS 版はありません。	未找到更新的 iOS 版本。	Tidak ditemukan versi iOS yang lebih baru.
+No peers	Sin pares	Sem pares	Нет пиров	Aucun pair	Keine Peers	ピアなし	没有对等节点	Tidak ada peer
+No pending deposits	Sin depósitos pendientes	Sem depósitos pendentes	Нет ожидающих депозитов	Aucun dépôt en attente	Keine ausstehenden Einzahlungen	保留中の入金なし	没有待处理的存款	Tidak ada setoran tertunda
+No transactions	Sin transacciones	Sem transações	Нет транзакций	Aucune transaction	Keine Transaktionen	取引なし	暂无交易	Tidak ada transaksi
+Node	Nodo	Nó	Узел	Nœud	Knoten	ノード	节点	Node
+Node default	Predeterminado del nodo	Padrão do nó	По умолчанию на узле	Valeur par défaut du nœud	Knotenstandard	ノードのデフォルト	节点默认值	Bawaan node
+Node is still syncing.	El nodo aún se está sincronizando.	O nó ainda está sincronizando.	Узел ещё синхронизируется.	Le nœud se synchronise encore.	Der Knoten synchronisiert noch.	ノードはまだ同期中です。	节点仍在同步。	Node masih menyinkronkan data.
+Node wallet	Billetera del nodo	Carteira do nó	Кошелёк узла	Portefeuille du nœud	Knoten-Wallet	ノードのウォレット	节点钱包	Dompet node
+OHTTP relays	Relés OHTTP	Relés OHTTP	Ретрансляторы OHTTP	Relais OHTTP	OHTTP-Relays	OHTTP リレー	OHTTP 中继	Relai OHTTP
+Offboard	Retirar a Bitcoin	Sacar para Bitcoin	Вывести в Bitcoin	Retirer vers Bitcoin	In Bitcoin auszahlen	Bitcoin に出金	转出到比特币	Tarik ke Bitcoin
+Offboard all	Retirar todo a Bitcoin	Sacar tudo para Bitcoin	Вывести всё в Bitcoin	Tout retirer vers Bitcoin	Alles in Bitcoin auszahlen	すべて Bitcoin に出金	全部转出到比特币	Tarik semua ke Bitcoin
+Offboard selected	Retirar selección a Bitcoin	Sacar seleção para Bitcoin	Вывести выбранное в Bitcoin	Retirer la sélection vers Bitcoin	Auswahl in Bitcoin auszahlen	選択した分を Bitcoin に出金	将所选项转出到比特币	Tarik pilihan ke Bitcoin
+Offer	Oferta	Oferta	Предложение	Offre	Angebot	オファー	要约	Penawaran
+Offline	Sin conexión	Offline	Не в сети	Hors ligne	Offline	オフライン	离线	Luring
+On device lock	Al bloquear el dispositivo	Ao bloquear o dispositivo	При блокировке устройства	Au verrouillage de l’appareil	Bei Gerätesperre	端末のロック時	设备锁定时	Saat perangkat dikunci
+One-time address	Dirección de un solo uso	Endereço de uso único	Одноразовый адрес	Adresse à usage unique	Einmaladresse	使い捨てアドレス	一次性地址	Alamat sekali pakai
+Onion addresses always use Tor.	Las direcciones onion siempre usan Tor.	Endereços onion sempre usam Tor.	Адреса onion всегда используют Tor.	Les adresses onion utilisent toujours Tor.	Onion-Adressen nutzen immer Tor.	onion アドレスには必ず Tor を使用します。	洋葱地址始终使用 Tor。	Alamat onion selalu menggunakan Tor.
+Open Ark	Abrir Ark	Abrir Ark	Открыть Ark	Ouvrir Ark	Ark öffnen	Ark を開く	打开 Ark	Buka Ark
+Open Liquid	Abrir Liquid	Abrir Liquid	Открыть Liquid	Ouvrir Liquid	Liquid öffnen	Liquid を開く	打开 Liquid	Buka Liquid
+Open Spark	Abrir Spark	Abrir Spark	Открыть Spark	Ouvrir Spark	Spark öffnen	Spark を開く	打开 Spark	Buka Spark
+Open channel?	¿Abrir canal?	Abrir canal?	Открыть канал?	Ouvrir un canal ?	Kanal öffnen?	チャネルを開きますか？	打开通道？	Buka kanal?
+Open explorer?	¿Abrir explorador?	Abrir explorador?	Открыть обозреватель?	Ouvrir l’explorateur ?	Explorer öffnen?	エクスプローラーを開きますか？	打开区块浏览器？	Buka penjelajah blok?
+Open via Tor	Abrir mediante Tor	Abrir via Tor	Открыть через Tor	Ouvrir via Tor	Über Tor öffnen	Tor 経由で開く	通过 Tor 打开	Buka melalui Tor
+Operation cancelled.	Operación cancelada.	Operação cancelada.	Операция отменена.	Opération annulée.	Vorgang abgebrochen.	操作をキャンセルしました。	操作已取消。	Operasi dibatalkan.
+Order ID	ID de orden	ID da ordem	ID заявки	Identifiant de l’ordre	Auftrags-ID	注文 ID	订单编号	ID pesanan
+Order details	Detalles de la orden	Detalhes da ordem	Сведения о заявке	Détails de l’ordre	Auftragsdetails	注文の詳細	订单详情	Rincian pesanan
+Original address	Dirección original	Endereço original	Исходный адрес	Adresse initiale	Ursprüngliche Adresse	元のアドレス	原始地址	Alamat awal
+Original fee	Comisión original	Taxa original	Исходная комиссия	Frais initiaux	Ursprüngliche Gebühr	元の手数料	原始手续费	Biaya awal
+Original inputs spent elsewhere	Entradas originales gastadas en otra transacción	Entradas originais gastas em outra transação	Исходные входы потрачены в другой транзакции	Entrées initiales dépensées ailleurs	Ursprüngliche Eingänge anderweitig ausgegeben	元の入力は別の取引で使用済みです	原始输入已用于其他交易	Masukan awal telah dibelanjakan di transaksi lain
+Original transaction	Transacción original	Transação original	Исходная транзакция	Transaction initiale	Ursprüngliche Transaktion	元の取引	原始交易	Transaksi awal
+Original transaction ID	ID de transacción original	ID da transação original	ID исходной транзакции	ID de la transaction initiale	Ursprüngliche Transaktions-ID	元の取引 ID	原始交易 ID	ID transaksi awal
+Other participant	Otro participante	Outro participante	Другой участник	Autre participant	Anderer Teilnehmer	相手の参加者	另一参与方	Peserta lain
+Output substitution disabled	Sustitución de salidas desactivada	Substituição de saídas desativada	Замена выходов отключена	Substitution des sorties désactivée	Austausch der Ausgänge deaktiviert	出力の置換は無効です	已禁用输出替换	Penggantian keluaran dinonaktifkan
+Overwrite the NFC tag?	¿Sobrescribir la etiqueta NFC?	Sobrescrever a etiqueta NFC?	Перезаписать NFC-метку?	Écraser le contenu du tag NFC ?	NFC-Tag überschreiben?	NFC タグを上書きしますか？	覆盖 NFC 标签？	Timpa tag NFC?
+PINs do not match	Los PIN no coinciden	Os PINs não coincidem	PIN-коды не совпадают	Les codes PIN ne correspondent pas	PINs stimmen nicht überein	PIN が一致しません	PIN 码不一致	PIN tidak cocok
+PSBT or transaction	PSBT o transacción	PSBT ou transação	PSBT или транзакция	PSBT ou transaction	PSBT oder Transaktion	PSBT または取引	PSBT 或交易	PSBT atau transaksi
+Paid	Pagado	Pago	Оплачено	Payé	Bezahlt	支払い済み	已支付	Dibayar
+Passphrase	Frase de contraseña	Frase secreta	Кодовая фраза	Phrase secrète	Passphrase	パスフレーズ	附加口令	Frasa sandi
+Passphrase (optional)	Frase de contraseña (opcional)	Frase secreta (opcional)	Кодовая фраза (необязательно)	Phrase secrète (facultatif)	Passphrase (optional)	パスフレーズ（任意）	附加口令（可选）	Frasa sandi (opsional)
+Pause animation	Pausar animación	Pausar animação	Приостановить анимацию	Mettre l’animation en pause	Animation anhalten	アニメーションを一時停止	暂停动画	Jeda animasi
+Paused	En pausa	Pausado	Приостановлено	En pause	Pausiert	一時停止中	已暂停	Dijeda
+Pay	Pagar	Pagar	Оплатить	Payer	Bezahlen	支払う	付款	Bayar
+Payee	Beneficiario	Beneficiário	Получатель	Bénéficiaire	Zahlungsempfänger	受取人	收款人	Penerima
+Payjoin complete	Payjoin completado	Payjoin concluído	Payjoin завершён	Payjoin terminé	Payjoin abgeschlossen	Payjoin 完了	Payjoin 已完成	Payjoin selesai
+Payjoin receive	Recibir con Payjoin	Receber via Payjoin	Получение через Payjoin	Recevoir via Payjoin	Mit Payjoin empfangen	Payjoin で受け取る	通过 Payjoin 收款	Terima melalui Payjoin
+Payjoin required	Payjoin obligatorio	Payjoin obrigatório	Требуется Payjoin	Payjoin obligatoire	Payjoin erforderlich	Payjoin 必須	必须使用 Payjoin	Payjoin wajib
+Payjoin send	Enviar con Payjoin	Enviar via Payjoin	Отправка через Payjoin	Envoyer via Payjoin	Mit Payjoin senden	Payjoin で送る	通过 Payjoin 付款	Kirim melalui Payjoin
+Payjoin sessions	Sesiones Payjoin	Sessões Payjoin	Сеансы Payjoin	Sessions Payjoin	Payjoin-Sitzungen	Payjoin セッション	Payjoin 会话	Sesi Payjoin
+Payment hash	Hash del pago	Hash do pagamento	Хеш платежа	Empreinte du paiement	Zahlungshash	支払いハッシュ	付款哈希	Hash pembayaran
+Payment interrupted	Pago interrumpido	Pagamento interrompido	Платёж прерван	Paiement interrompu	Zahlung unterbrochen	支払いが中断されました	付款已中断	Pembayaran terputus
+Payment proof	Comprobante de pago	Comprovante de pagamento	Подтверждение платежа	Preuve de paiement	Zahlungsnachweis	支払い証明	付款凭证	Bukti pembayaran
+Payment received	Pago recibido	Pagamento recebido	Платёж получен	Paiement reçu	Zahlung eingegangen	支払いを受け取りました	已收到付款	Pembayaran diterima
+Payment request	Solicitud de pago	Solicitação de pagamento	Запрос на оплату	Demande de paiement	Zahlungsanfrage	支払いリクエスト	付款请求	Permintaan pembayaran
+Payout	Abono	Pagamento de saída	Выплата	Versement	Auszahlung	受取額	到账金额	Pencairan
+Payout address	Dirección de abono	Endereço de recebimento	Адрес выплаты	Adresse de versement	Auszahlungsadresse	受取先アドレス	收款地址	Alamat pencairan
+Payout network fee	Comisión de red del abono	Taxa de rede do recebimento	Комиссия сети за выплату	Frais réseau du versement	Netzwerkgebühr der Auszahlung	受取時のネットワーク手数料	到账网络手续费	Biaya jaringan pencairan
+Pending deposits	Depósitos pendientes	Depósitos pendentes	Ожидающие депозиты	Dépôts en attente	Ausstehende Einzahlungen	保留中の入金	待处理存款	Setoran tertunda
+Pending rounds	Rondas pendientes	Rodadas pendentes	Ожидающие раунды	Tours en attente	Ausstehende Runden	保留中のラウンド	待处理轮次	Putaran tertunda
+Pending transactions	Transacciones pendientes	Transações pendentes	Ожидающие транзакции	Transactions en attente	Ausstehende Transaktionen	保留中の取引	待处理交易	Transaksi tertunda
+Posting original transaction	Enviando transacción original	Enviando a transação original	Отправка исходной транзакции	Envoi de la transaction initiale	Ursprüngliche Transaktion wird übermittelt	元の取引を送付中	正在提交原始交易	Mengirim transaksi awal
+Prepare exit	Preparar salida	Preparar saída	Подготовить вывод	Préparer la sortie	Ausstieg vorbereiten	退出を準備	准备退出	Siapkan proses keluar
+Presigned plan	Plan firmado previamente	Plano pré-assinado	Заранее подписанный план	Plan présigné	Vorsignierter Plan	事前署名済みの計画	预签名计划	Rencana yang sudah ditandatangani
+Preview	Vista previa	Prévia	Предпросмотр	Aperçu	Vorschau	プレビュー	预览	Pratinjau
+Previous SHA-256	SHA-256 anterior	SHA-256 anterior	Прежний SHA-256	SHA-256 précédent	Bisheriger SHA-256	以前のSHA-256	原 SHA-256	SHA-256 sebelumnya
+Previous frame	Fotograma anterior	Quadro anterior	Предыдущий кадр	Image précédente	Vorheriges Bild	前のフレーム	上一帧	Bingkai sebelumnya
+Price source	Fuente de precios	Fonte de preços	Источник цен	Source des cours	Kursquelle	価格の取得元	价格来源	Sumber harga
+Price unavailable.	Precio no disponible.	Preço indisponível.	Цена недоступна.	Cours indisponible.	Kurs nicht verfügbar.	価格を取得できません。	无法获取价格。	Harga tidak tersedia.
+Privacy	Privacidad	Privacidade	Конфиденциальность	Confidentialité	Privatsphäre	プライバシー	隐私	Privasi
+Privacy mode	Modo de privacidad	Modo de privacidade	Приватный режим	Mode confidentiel	Privatsphärenmodus	プライバシーモード	隐私模式	Mode privasi
+Private channel	Canal privado	Canal privado	Приватный канал	Canal privé	Privater Kanal	非公開チャネル	私有通道	Kanal privat
+Processing	Procesando	Processando	Обработка	Traitement	Wird verarbeitet	処理中	处理中	Memproses
+Public key	Clave pública	Chave pública	Открытый ключ	Clé publique	Öffentlicher Schlüssel	公開鍵	公钥	Kunci publik
+Push to peer	Transferir al par	Transferir ao par	Передать пиру	Transférer au pair	An Peer übertragen	ピアに譲渡	转给对等节点	Transfer ke peer
+Push to peer (sats)	Transferir al par (sats)	Transferir ao par (sats)	Передать пиру (сат.)	Transférer au pair (sats)	An Peer übertragen (Sats)	ピアに譲渡（sats）	转给对等节点（聪）	Transfer ke peer (sat)
+Pushed funds belong to the peer.	Los fondos transferidos pertenecen al par.	Os fundos transferidos pertencem ao par.	Переданные средства принадлежат пиру.	Les fonds transférés appartiennent au pair.	Übertragene Mittel gehören dem Peer.	譲渡した資金は相手のピアの所有になります。	转出的资金归对等节点所有。	Dana yang ditransfer menjadi milik peer.
+QR code brightness	Brillo del código QR	Brilho do código QR	Яркость QR-кода	Luminosité du code QR	QR-Code-Helligkeit	QR コードの明るさ	二维码亮度	Kecerahan kode QR
+Read NFC	Leer NFC	Ler NFC	Прочитать NFC	Lire par NFC	NFC lesen	NFC を読み取る	读取 NFC	Baca NFC
+Read and write NFC tags	Leer y escribir etiquetas NFC	Ler e gravar etiquetas NFC	Чтение и запись NFC-меток	Lire et écrire des tags NFC	NFC-Tags lesen und schreiben	NFC タグの読み書き	读写 NFC 标签	Baca dan tulis tag NFC
+Ready	Listo	Pronto	Готово	Prêt	Bereit	準備完了	就绪	Siap
+Ready to claim	Listo para reclamar	Pronto para resgate	Можно получить	Prêt au retrait	Bereit zur Einlösung	受け取り可能	可以领取	Siap diklaim
+Rebuild exit	Reconstruir salida	Refazer saída	Пересоздать вывод	Recréer la sortie	Ausstieg neu erstellen	退出計画を再作成	重新构建退出交易	Buat ulang rencana keluar
+Rebuild required	Se requiere reconstrucción	É necessário refazer	Нужно пересоздать	Reconstruction nécessaire	Neuerstellung erforderlich	再作成が必要	需要重新构建	Perlu dibuat ulang
+Receive with Payjoin	Recibir con Payjoin	Receber via Payjoin	Получить через Payjoin	Recevoir via Payjoin	Mit Payjoin empfangen	Payjoin で受け取る	使用 Payjoin 收款	Terima dengan Payjoin
+Recover	Recuperar	Recuperar	Восстановить	Récupérer	Wiederherstellen	復元	恢复	Pulihkan
+Recover VTXOs	Recuperar VTXO	Recuperar VTXOs	Восстановить VTXO	Récupérer les VTXO	VTXOs wiederherstellen	VTXO を復元	恢复 VTXO	Pulihkan VTXO
+Recoverable BTC	BTC recuperables	BTC recuperáveis	Доступно к восстановлению (BTC)	BTC récupérables	Wiederherstellbare BTC	復元可能な BTC	可恢复的 BTC	BTC yang dapat dipulihkan
+Recoverable only	Solo recuperables	Somente recuperáveis	Только доступные к восстановлению	Récupérables uniquement	Nur wiederherstellbare	復元可能なもののみ	仅可恢复项	Hanya yang dapat dipulihkan
+Recovery and backups	Recuperación y copias de seguridad	Recuperação e backups	Восстановление и копии	Récupération et sauvegardes	Wiederherstellung und Sicherungen	復元とバックアップ	恢复与备份	Pemulihan dan cadangan
+Recovery complete	Recuperación completada	Recuperação concluída	Восстановление завершено	Récupération terminée	Wiederherstellung abgeschlossen	復元完了	恢复完成	Pemulihan selesai
+Recovery data	Datos de recuperación	Dados de recuperação	Данные восстановления	Données de récupération	Wiederherstellungsdaten	復元データ	恢复数据	Data pemulihan
+Recovery is incomplete	Recuperación incompleta	Recuperação incompleta	Восстановление не завершено	Récupération incomplète	Wiederherstellung unvollständig	復元が完了していません	恢复尚未完成	Pemulihan belum selesai
+Recovery phrase	Frase de recuperación	Frase de recuperação	Фраза восстановления	Phrase de récupération	Wiederherstellungsphrase	復元フレーズ	助记词	Frasa pemulihan
+Recovery plan	Plan de recuperación	Plano de recuperação	План восстановления	Plan de récupération	Wiederherstellungsplan	復元計画	恢复计划	Rencana pemulihan
+Recovery report	Informe de recuperación	Relatório de recuperação	Отчёт о восстановлении	Rapport de récupération	Wiederherstellungsbericht	復元レポート	恢复报告	Laporan pemulihan
+Refresh prices and fees	Actualizar precios y comisiones	Atualizar preços e taxas	Обновить цены и комиссии	Actualiser les cours et frais	Kurse und Gebühren aktualisieren	価格と手数料を更新	刷新价格和手续费	Perbarui harga dan biaya
+Refund	Reembolso	Reembolso	Возврат	Remboursement	Erstattung	返金	退款	Pengembalian dana
+Refund deposit?	¿Reembolsar el depósito?	Reembolsar depósito?	Вернуть депозит?	Rembourser le dépôt ?	Einzahlung erstatten?	入金を返金しますか？	退回存款？	Kembalikan setoran?
+Refund pending	Reembolso pendiente	Reembolso pendente	Ожидание возврата	Remboursement en attente	Erstattung ausstehend	返金待ち	退款待处理	Pengembalian dana tertunda
+Refund sent	Reembolso enviado	Reembolso enviado	Возврат отправлен	Remboursement envoyé	Erstattung gesendet	返金を送信しました	已发送退款	Pengembalian dana dikirim
+Registered deposit	Depósito registrado	Depósito registrado	Депозит зарегистрирован	Dépôt enregistré	Registrierte Einzahlung	登録済みの入金	已登记的存款	Setoran terdaftar
+Release notes	Notas de la versión	Notas da versão	Описание версии	Notes de version	Versionshinweise	リリースノート	发行说明	Catatan rilis
+Remote balance	Saldo remoto	Saldo remoto	Удалённый баланс	Solde distant	Guthaben der Gegenstelle	リモート残高	远端余额	Saldo jarak jauh
+Remove PIN	Quitar PIN	Remover PIN	Удалить PIN	Supprimer le code PIN	PIN entfernen	PIN を削除	移除 PIN 码	Hapus PIN
+Remove app PIN?	¿Quitar PIN de la aplicación?	Remover o PIN do aplicativo?	Удалить PIN приложения?	Supprimer le code PIN de l’app ?	App-PIN entfernen?	アプリの PIN を削除しますか？	移除应用 PIN 码？	Hapus PIN aplikasi?
+Remove duress PIN	Quitar PIN de coacción	Remover PIN de coação	Удалить PIN при принуждении	Supprimer le code PIN sous contrainte	Notfall-PIN entfernen	強要時の PIN を削除	移除胁迫 PIN 码	Hapus PIN saat dipaksa
+Remove saved key	Quitar clave guardada	Remover chave salva	Удалить сохранённый ключ	Supprimer la clé enregistrée	Gespeicherten Schlüssel entfernen	保存した鍵を削除	移除已保存的密钥	Hapus kunci tersimpan
+Remove saved key?	¿Quitar clave guardada?	Remover chave salva?	Удалить сохранённый ключ?	Supprimer la clé enregistrée ?	Gespeicherten Schlüssel entfernen?	保存した鍵を削除しますか？	移除已保存的密钥？	Hapus kunci tersimpan?
+Remove wallet PIN	Quitar PIN de la billetera	Remover PIN da carteira	Удалить PIN кошелька	Supprimer le code PIN du portefeuille	Wallet-PIN entfernen	ウォレットの PIN を削除	移除钱包 PIN 码	Hapus PIN dompet
+Rename	Cambiar nombre	Renomear	Переименовать	Renommer	Umbenennen	名前を変更	重命名	Ganti nama
+Reorder	Reordenar	Reordenar	Изменить порядок	Réorganiser	Neu anordnen	並べ替え	重新排序	Urutkan ulang
+Replace the saved certificate?	¿Reemplazar el certificado guardado?	Substituir o certificado salvo?	Заменить сохранённый сертификат?	Remplacer le certificat enregistré ?	Gespeichertes Zertifikat ersetzen?	保存済みの証明書を置き換えますか？	替换已保存的证书？	Ganti sertifikat tersimpan?
+Replaces	Reemplaza a	Substitui	Заменяет	Remplace	Ersetzt	置換対象	替换交易	Menggantikan
+Request a deposit address?	¿Solicitar dirección de depósito?	Solicitar endereço de depósito?	Запросить адрес депозита?	Demander une adresse de dépôt ?	Einzahlungsadresse anfordern?	入金アドレスを取得しますか？	请求存款地址？	Minta alamat setoran?
+Required fee	Comisión requerida	Taxa necessária	Необходимая комиссия	Frais requis	Erforderliche Gebühr	必要な手数料	所需手续费	Biaya yang diperlukan
+Rescan	Volver a escanear	Verificar novamente	Повторить сканирование	Relancer l’analyse	Erneut scannen	再スキャン	重新扫描	Pindai ulang
+Rescan silent payments?	¿Volver a escanear pagos silenciosos?	Verificar pagamentos silenciosos novamente?	Повторно искать скрытые платежи?	Relancer l’analyse des paiements silencieux ?	Silent Payments erneut scannen?	サイレントペイメントを再スキャンしますか？	重新扫描静默支付？	Pindai ulang pembayaran senyap?
+Reserved	Reservado	Reservado	Зарезервировано	Réservé	Reserviert	予約済み	已预留	Dicadangkan
+Reserved for Payjoin	Reservado para Payjoin	Reservado para Payjoin	Зарезервировано для Payjoin	Réservé à Payjoin	Für Payjoin reserviert	Payjoin 用に予約済み	已为 Payjoin 预留	Dicadangkan untuk Payjoin
+Reserved for transfer	Reservado para transferencia	Reservado para transferência	Зарезервировано для перевода	Réservé au transfert	Für Transfer reserviert	送金用に予約済み	已为转账预留	Dicadangkan untuk transfer
+Reserved inputs	Entradas reservadas	Entradas reservadas	Зарезервированные входы	Entrées réservées	Reservierte Eingänge	予約済み入力	已预留的输入	Masukan yang dicadangkan
+Reset send flow	Restablecer formulario de envío	Redefinir formulário de envio	Сбросить форму отправки	Réinitialiser le formulaire d’envoi	Sendeformular zurücksetzen	送金フォームをリセット	重置发送表单	Atur ulang formulir pengiriman
+Reset to defaults	Restablecer valores predeterminados	Redefinir para o padrão	Сбросить настройки	Réinitialiser les paramètres	Auf Standard zurücksetzen	初期設定に戻す	重置为默认值	Atur ulang ke bawaan
+Restore Ark database?	¿Restaurar base de datos de Ark?	Restaurar banco de dados da Ark?	Восстановить базу данных Ark?	Restaurer la base de données Ark ?	Ark-Datenbank wiederherstellen?	Ark データベースを復元しますか？	恢复 Ark 数据库？	Pulihkan basis data Ark?
+Restore backup?	¿Restaurar copia de seguridad?	Restaurar backup?	Восстановить из копии?	Restaurer la sauvegarde ?	Sicherung wiederherstellen?	バックアップを復元しますか？	恢复备份？	Pulihkan cadangan?
+Restore database	Restaurar base de datos	Restaurar banco de dados	Восстановить базу данных	Restaurer la base de données	Datenbank wiederherstellen	データベースを復元	恢复数据库	Pulihkan basis data
+Restore defaults	Restaurar valores predeterminados	Restaurar padrões	Вернуть значения по умолчанию	Rétablir les valeurs par défaut	Standardwerte wiederherstellen	デフォルトに戻す	恢复默认设置	Pulihkan bawaan
+Restore labels only	Restaurar solo etiquetas	Restaurar apenas rótulos	Восстановить только метки	Restaurer uniquement les libellés	Nur Labels wiederherstellen	ラベルのみ復元	仅恢复标签	Pulihkan label saja
+Result	Resultado	Resultado	Результат	Résultat	Ergebnis	結果	结果	Hasil
+Resume animation	Reanudar animación	Retomar animação	Продолжить анимацию	Reprendre l’animation	Animation fortsetzen	アニメーションを再開	继续播放动画	Lanjutkan animasi
+Resume signing	Reanudar firma	Retomar assinatura	Продолжить подписание	Reprendre la signature	Signieren fortsetzen	署名を再開	继续签名	Lanjutkan penandatanganan
+Retry broadcast	Reintentar difusión	Tentar transmitir novamente	Отправить повторно	Relancer la diffusion	Erneut senden	再送信	重试广播	Coba siarkan ulang
+Retry broadcast?	¿Reintentar difusión?	Tentar transmitir novamente?	Отправить повторно?	Relancer la diffusion ?	Erneut senden?	再送信しますか？	重试广播？	Coba siarkan ulang?
+Retry exact broadcast	Volver a difundir la misma transacción	Retransmitir a mesma transação	Повторно отправить ту же транзакцию	Rediffuser la même transaction	Dieselbe Transaktion erneut senden	同じ取引を再送信	重新广播同一笔交易	Siarkan ulang transaksi yang sama
+Reverse direction	Invertir dirección	Inverter direção	Изменить направление	Inverser le sens	Richtung umkehren	方向を逆にする	反转方向	Balik arah
+Review Payjoin	Revisar Payjoin	Revisar Payjoin	Проверить Payjoin	Vérifier Payjoin	Payjoin prüfen	Payjoin を確認	核对 Payjoin	Tinjau Payjoin
+Review and send	Revisar y enviar	Revisar e enviar	Проверить и отправить	Vérifier et envoyer	Prüfen und senden	確認して送信	核对并发送	Tinjau dan kirim
+Review contribution	Revisar contribución	Revisar contribuição	Проверить вклад	Vérifier la contribution	Beitrag prüfen	提供する入力を確認	核对出资	Tinjau kontribusi
+Review deposit	Revisar depósito	Revisar depósito	Проверить депозит	Vérifier le dépôt	Einzahlung prüfen	入金を確認	核对存款	Tinjau setoran
+Review expiring VTXOs	Revisar VTXO próximos a vencer	Revisar VTXOs próximos do vencimento	Проверить истекающие VTXO	Vérifier les VTXO arrivant à échéance	Bald ablaufende VTXOs prüfen	期限の近い VTXO を確認	检查即将到期的 VTXO	Tinjau VTXO yang segera kedaluwarsa
+Review refresh	Revisar renovación	Revisar renovação	Проверить продление	Vérifier le renouvellement	Erneuerung prüfen	更新を確認	核对续期	Tinjau perpanjangan
+Review retry	Revisar reintento	Revisar nova tentativa	Проверить повторную отправку	Vérifier la relance	Erneuten Versuch prüfen	再試行を確認	核对重试	Tinjau percobaan ulang
+Review transfer	Revisar transferencia	Revisar transferência	Проверить перевод	Vérifier le transfert	Transfer prüfen	送金を確認	核对转账	Tinjau transfer
+SHA-256	SHA-256	SHA-256	SHA-256	SHA-256	SHA-256	SHA-256	SHA-256	SHA-256
+Save API key	Guardar clave de API	Salvar chave de API	Сохранить ключ API	Enregistrer la clé d’API	API-Schlüssel speichern	API キーを保存	保存 API 密钥	Simpan kunci API
+Saved details	Detalles guardados	Dados salvos	Сохранённые данные	Détails enregistrés	Gespeicherte Angaben	保存した詳細	已保存的详情	Rincian tersimpan
+Scan signed PSBT	Escanear PSBT firmada	Escanear PSBT assinada	Сканировать подписанную PSBT	Scanner la PSBT signée	Signierte PSBT scannen	署名済み PSBT をスキャン	扫描已签名的 PSBT	Pindai PSBT bertanda tangan
+Scanning	Escaneando	Verificando	Сканирование	Analyse	Scan läuft	スキャン中	扫描中	Memindai
+Select	Seleccionar	Selecionar	Выбрать	Sélectionner	Auswählen	選択	选择	Pilih
+Select a Bitcoin server first	Selecciona primero un servidor de Bitcoin	Selecione primeiro um servidor Bitcoin	Сначала выберите сервер Bitcoin	Sélectionnez d’abord un serveur Bitcoin	Zuerst einen Bitcoin-Server auswählen	まず Bitcoin サーバーを選択してください	请先选择比特币服务器	Pilih server Bitcoin terlebih dahulu
+Select spendable coins first.	Selecciona primero fondos disponibles.	Selecione primeiro moedas disponíveis.	Сначала выберите доступные монеты.	Sélectionnez d’abord des fonds disponibles.	Wähle zuerst verfügbare Coins aus.	まず使用可能なコインを選択してください。	请先选择可花费的币。	Pilih koin yang dapat dibelanjakan dahulu.
+Self-custodial Bitcoin wallet	Billetera de Bitcoin de autocustodia	Carteira Bitcoin de autocustódia	Некастодиальный кошелёк Bitcoin	Portefeuille Bitcoin autonome	Selbstverwaltete Bitcoin-Wallet	自己管理型 Bitcoin ウォレット	自托管比特币钱包	Dompet Bitcoin dengan kendali penuh
+Send and receive	Enviar y recibir	Enviar e receber	Отправка и получение	Envoyer et recevoir	Senden und empfangen	送金と受け取り	发送和接收	Kirim dan terima
+Send payment?	¿Enviar pago?	Enviar pagamento?	Отправить платёж?	Envoyer le paiement ?	Zahlung senden?	支払いを送信しますか？	发送付款？	Kirim pembayaran?
+Sending proposal	Enviando propuesta	Enviando proposta	Отправка предложения	Envoi de la proposition	Vorschlag wird gesendet	提案を送信中	正在发送提案	Mengirim usulan
+Server	Servidor	Servidor	Сервер	Serveur	Server	サーバー	服务器	Server
+Server public key	Clave pública del servidor	Chave pública do servidor	Открытый ключ сервера	Clé publique du serveur	Öffentlicher Serverschlüssel	サーバーの公開鍵	服务器公钥	Kunci publik server
+Service fee	Comisión de servicio	Taxa de serviço	Комиссия сервиса	Frais de service	Servicegebühr	サービス手数料	服务费	Biaya layanan
+Settlement	Liquidación	Liquidação	Расчёт	Règlement	Abrechnung	決済	结算	Penyelesaian
+Share private scan key?	¿Compartir la clave privada de escaneo?	Compartilhar a chave privada de varredura?	Передать закрытый ключ сканирования?	Partager la clé privée d’analyse ?	Privaten Scan-Schlüssel teilen?	スキャン用秘密鍵を共有しますか？	共享扫描私钥？	Bagikan kunci privat pemindaian?
+Show all	Mostrar todo	Mostrar tudo	Показать все	Tout afficher	Alle anzeigen	すべて表示	显示全部	Tampilkan semua
+Show credentials	Mostrar credenciales	Mostrar credenciais	Показать учётные данные	Afficher les identifiants	Zugangsdaten anzeigen	認証情報を表示	显示凭据	Tampilkan kredensial
+Show descriptor	Mostrar descriptor	Mostrar descritor	Показать дескриптор	Afficher le descripteur	Deskriptor anzeigen	ディスクリプターを表示	显示描述符	Tampilkan deskriptor
+Sign and broadcast	Firmar y difundir	Assinar e transmitir	Подписать и отправить в сеть	Signer et diffuser	Signieren und senden	署名して送信	签名并广播	Tanda tangani dan siarkan
+Sign and broadcast Payjoin	Firmar y difundir Payjoin	Assinar e transmitir o Payjoin	Подписать и отправить Payjoin в сеть	Signer et diffuser le Payjoin	Payjoin signieren und senden	Payjoin に署名して送信	签名并广播 Payjoin	Tanda tangani dan siarkan Payjoin
+Sign and share	Firmar y compartir	Assinar e compartilhar	Подписать и поделиться	Signer et partager	Signieren und teilen	署名して共有	签名并分享	Tanda tangani dan bagikan
+Sign contribution	Firmar contribución	Assinar contribuição	Подписать свой вклад	Signer la contribution	Beitrag signieren	提供する入力に署名	签署出资部分	Tanda tangani kontribusi
+Sign emergency exit plan	Firmar plan de salida de emergencia	Assinar plano de saída de emergência	Подписать план экстренного вывода	Signer le plan de sortie d’urgence	Notausstiegsplan signieren	緊急退出計画に署名	签署紧急退出计划	Tanda tangani rencana keluar darurat
+Sign emergency exit plan?	¿Firmar plan de salida de emergencia?	Assinar plano de saída de emergência?	Подписать план экстренного вывода?	Signer le plan de sortie d’urgence ?	Notausstiegsplan signieren?	緊急退出計画に署名しますか？	签署紧急退出计划？	Tanda tangani rencana keluar darurat?
+Sign recovery transactions?	¿Firmar transacciones de recuperación?	Assinar transações de recuperação?	Подписать транзакции восстановления?	Signer les transactions de récupération ?	Wiederherstellungstransaktionen signieren?	復元取引に署名しますか？	签署恢复交易？	Tanda tangani transaksi pemulihan?
+Signatures	Firmas	Assinaturas	Подписи	Signatures	Signaturen	署名	签名	Tanda tangan
+Signed claim	Reclamación firmada	Resgate assinado	Подписанная транзакция получения	Demande de retrait signée	Signierte Einlösung	署名済みの受け取り取引	已签名的领取交易	Klaim bertanda tangan
+Signed deposit	Depósito firmado	Depósito assinado	Подписанный депозит	Dépôt signé	Signierte Einzahlung	署名済み入金	已签名的存款	Setoran bertanda tangan
+Silent payment	Pago silencioso	Pagamento silencioso	Скрытый платёж	Paiement silencieux	Silent Payment	サイレントペイメント	静默支付	Pembayaran senyap
+Skipped	Omitidos	Ignorados	Пропущено	Ignorés	Übersprungen	スキップ済み	已跳过	Dilewati
+Sort public keys	Ordenar claves públicas	Ordenar chaves públicas	Сортировать открытые ключи	Trier les clés publiques	Öffentliche Schlüssel sortieren	公開鍵を並べ替え	对公钥排序	Urutkan kunci publik
+Spark invoice	Factura Spark	Fatura Spark	Счёт Spark	Facture Spark	Spark-Rechnung	Spark 請求書	Spark 发票	Tagihan Spark
+Speed up	Acelerar	Acelerar	Ускорить	Accélérer	Beschleunigen	高速化	加速	Percepat
+Spending	Gastos	Gastos	Расходы	Dépenses	Ausgaben	支払い	支出	Pengeluaran
+Spent	Gastado	Gasto	Потрачено	Dépensé	Ausgegeben	使用済み	已花费	Sudah dibelanjakan
+Standard fee	Comisión estándar	Taxa padrão	Стандартная комиссия	Frais standard	Standardgebühr	標準手数料	标准手续费	Biaya standar
+Start Payjoin	Iniciar Payjoin	Iniciar Payjoin	Начать Payjoin	Démarrer Payjoin	Payjoin starten	Payjoin を開始	发起 Payjoin	Mulai Payjoin
+Start unilateral exit?	¿Iniciar salida unilateral?	Iniciar saída unilateral?	Начать односторонний вывод?	Lancer une sortie unilatérale ?	Einseitigen Ausstieg starten?	単独退出を開始しますか？	开始单方面退出？	Mulai proses keluar sepihak?
+Starting	Iniciando	Iniciando	Запуск	Démarrage	Wird gestartet	開始中	正在启动	Memulai
+Submitted	Enviado	Enviado	Отправлено	Envoyé	Übermittelt	送信済み	已提交	Diajukan
+Suspected dust	Posible polvo	Possível poeira	Возможная пыль	Poussière suspectée	Möglicher Staub	ダストの疑い	疑似粉尘	Diduga dust
+Swap history	Historial de intercambios	Histórico de trocas	История обменов	Historique des échanges	Tauschverlauf	交換履歴	兑换历史记录	Riwayat pertukaran
+Sweep	Barrer fondos	Varrer fundos	Перевести все средства	Balayer les fonds	Guthaben übertragen	全額を移す	扫入资金	Sapu dana
+Swept	Fondos barridos	Fundos varridos	Средства переведены	Fonds balayés	Guthaben übertragen	全額移動済み	已扫入	Dana disapu
+Swipe between	Deslizar entre	Deslizar entre	Переключать смахиванием	Balayer entre	Wischen zwischen	スワイプで切り替え	滑动切换	Geser antar
+Switch	Cambiar	Alternar	Переключить	Basculer	Wechseln	切り替え	切换	Beralih
+Switch back to previous database	Volver a la base de datos anterior	Voltar ao banco de dados anterior	Вернуться к предыдущей базе	Revenir à la base précédente	Zur vorherigen Datenbank wechseln	以前のデータベースに戻す	切回上一个数据库	Kembali ke basis data sebelumnya
+Switch databases?	¿Cambiar de base de datos?	Trocar de banco de dados?	Сменить базу данных?	Changer de base de données ?	Datenbank wechseln?	データベースを切り替えますか？	切换数据库？	Beralih basis data?
+Switch servers automatically	Cambiar de servidor automáticamente	Alternar servidores automaticamente	Автоматически менять серверы	Changer de serveur automatiquement	Server automatisch wechseln	サーバーを自動切り替え	自动切换服务器	Ganti server secara otomatis
+Switched to	Se cambió a	Alterado para	Переключено на	Passage à	Gewechselt zu	切り替え先	已切换到	Beralih ke
+Sync Bitcoin	Sincronizar Bitcoin	Sincronizar Bitcoin	Синхронизировать Bitcoin	Synchroniser Bitcoin	Bitcoin synchronisieren	Bitcoin を同期	同步比特币	Sinkronkan Bitcoin
+Synced	Sincronizado	Sincronizado	Синхронизировано	Synchronisé	Synchronisiert	同期済み	已同步	Tersinkron
+TLS certificate	Certificado TLS	Certificado TLS	Сертификат TLS	Certificat TLS	TLS-Zertifikat	TLS証明書	TLS 证书	Sertifikat TLS
+TLS certificate (optional)	Certificado TLS (opcional)	Certificado TLS (opcional)	Сертификат TLS (необязательно)	Certificat TLS (facultatif)	TLS-Zertifikat (optional)	TLS 証明書（任意）	TLS 证书（可选）	Sertifikat TLS (opsional)
+The issuer can freeze this asset.	El emisor puede congelar este activo.	O emissor pode congelar este ativo.	Эмитент может заморозить этот актив.	L’émetteur peut geler cet actif.	Der Emittent kann diesen Vermögenswert einfrieren.	発行者はこの資産を凍結できます。	发行方可以冻结此资产。	Penerbit dapat membekukan aset ini.
+Theme	Tema	Tema	Тема	Thème	Design	テーマ	主题	Tema
+This payment request has expired.	Esta solicitud de pago ha vencido.	Esta solicitação de pagamento expirou.	Срок запроса на оплату истёк.	Cette demande de paiement a expiré.	Diese Zahlungsanfrage ist abgelaufen.	この支払いリクエストは期限切れです。	此付款请求已过期。	Permintaan pembayaran ini sudah kedaluwarsa.
+This wallet already exists.	Esta billetera ya existe.	Esta carteira já existe.	Этот кошелёк уже существует.	Ce portefeuille existe déjà.	Diese Wallet ist bereits vorhanden.	このウォレットはすでに存在します。	此钱包已存在。	Dompet ini sudah ada.
+Timelock	Bloqueo temporal	Bloqueio temporal	Временная блокировка	Verrou temporel	Zeitsperre	タイムロック	时间锁	Kunci waktu
+Timelocked	Bloqueado temporalmente	Bloqueado por tempo	Заблокировано по времени	Sous verrou temporel	Zeitlich gesperrt	タイムロック中	受时间锁限制	Terkunci berdasarkan waktu
+Token identifier	Identificador del token	Identificador do token	Идентификатор токена	Identifiant du jeton	Token-Kennung	トークン識別子	代币标识符	ID token
+Total fee	Comisión total	Taxa total	Общая комиссия	Frais totaux	Gesamtgebühr	手数料合計	总手续费	Total biaya
+Transaction	Transacción	Transação	Транзакция	Transaction	Transaktion	取引	交易	Transaksi
+Transaction outputs	Salidas de la transacción	Saídas da transação	Выходы транзакции	Sorties de la transaction	Transaktionsausgänge	取引の出力	交易输出	Keluaran transaksi
+Transfer	Transferencia	Transferência	Перевод	Transfert	Übertragung	送金	转账	Transfer
+Trust and connect	Confiar y conectar	Confiar e conectar	Доверять и подключиться	Faire confiance et se connecter	Vertrauen und verbinden	信頼して接続	信任并连接	Percayai dan hubungkan
+Unable to check for updates.	No se pudieron buscar actualizaciones.	Não foi possível verificar atualizações.	Не удалось проверить обновления.	Impossible de rechercher des mises à jour.	Updates konnten nicht geprüft werden.	更新を確認できませんでした。	无法检查更新。	Tidak dapat memeriksa pembaruan.
+Unable to load explorer.	No se pudo cargar el explorador.	Não foi possível carregar o explorador.	Не удалось загрузить обозреватель.	Impossible de charger l’explorateur.	Explorer konnte nicht geladen werden.	エクスプローラーを読み込めませんでした。	无法加载区块浏览器。	Penjelajah blok tidak dapat dimuat.
+Unconfidential address	Dirección no confidencial	Endereço não confidencial	Неконфиденциальный адрес	Adresse non confidentielle	Nicht vertrauliche Adresse	非秘匿アドレス	非机密地址	Alamat nonrahasia
+Unconfirmed coins allowed	Se permiten fondos sin confirmar	Moedas não confirmadas permitidas	Разрешены неподтверждённые монеты	Fonds non confirmés autorisés	Unbestätigte Coins erlaubt	未承認のコインを使用可能	允许使用未确认的币	Koin belum terkonfirmasi diizinkan
+Unilateral	Unilateral	Unilateral	Односторонний	Unilatérale	Einseitig	単独	单方面	Sepihak
+Unlimited	Sin límite	Ilimitado	Без ограничений	Illimité	Unbegrenzt	無制限	无限制	Tanpa batas
+Unlock to include	Desbloquear para incluir	Desbloqueie para incluir	Разблокируйте для добавления	Déverrouiller pour inclure	Zum Einbeziehen entsperren	ロックを解除して含める	解锁后加入	Buka kunci untuk menyertakan
+Unlock your wallet to continue.	Desbloquea tu billetera para continuar.	Desbloqueie sua carteira para continuar.	Разблокируйте кошелёк, чтобы продолжить.	Déverrouillez le portefeuille pour continuer.	Entsperre deine Wallet, um fortzufahren.	ウォレットのロックを解除してください。	请解锁钱包以继续。	Buka kunci dompet untuk melanjutkan.
+Unmatched keys	Claves sin coincidencia	Chaves sem correspondência	Ключи без совпадений	Clés sans correspondance	Nicht zugeordnete Schlüssel	一致しない鍵	未匹配的密钥	Kunci yang tidak cocok
+Unregistered	Sin registrar	Não registrado	Не зарегистрировано	Non enregistré	Nicht registriert	未登録	未注册	Belum terdaftar
+Unused	Sin usar	Não utilizado	Не использован	Inutilisé	Unbenutzt	未使用	未使用	Belum digunakan
+Unverified	Sin verificar	Não verificado	Не проверено	Non vérifié	Nicht geprüft	未確認	未验证	Belum diverifikasi
+Update available	Actualización disponible	Atualização disponível	Доступно обновление	Mise à jour disponible	Update verfügbar	更新があります	有可用更新	Pembaruan tersedia
+Update fees	Actualizar comisiones	Atualizar taxas	Обновить комиссии	Actualiser les frais	Gebühren aktualisieren	手数料を更新	更新手续费	Perbarui biaya
+Update rates	Actualizar tarifas	Atualizar cotações	Обновить курсы	Actualiser les taux	Kurse aktualisieren	レートを更新	更新费率	Perbarui tarif
+Use 4 to 12 digits.	Usa de 4 a 12 dígitos.	Use de 4 a 12 dígitos.	Введите от 4 до 12 цифр.	Utilisez de 4 à 12 chiffres.	Verwende 4 bis 12 Ziffern.	4〜12桁の数字を使用してください。	请使用 4 至 12 位数字。	Gunakan 4 hingga 12 digit.
+Use Payjoin	Usar Payjoin	Usar Payjoin	Использовать Payjoin	Utiliser Payjoin	Payjoin verwenden	Payjoin を使用	使用 Payjoin	Gunakan Payjoin
+Use TLS	Usar TLS	Usar TLS	Использовать TLS	Utiliser TLS	TLS verwenden	TLS を使用	使用 TLS	Gunakan TLS
+Use Tor	Usar Tor	Usar Tor	Использовать Tor	Utiliser Tor	Tor verwenden	Tor を使用	使用 Tor	Gunakan Tor
+Use Tor for Payjoin	Usar Tor para Payjoin	Usar Tor para Payjoin	Использовать Tor для Payjoin	Utiliser Tor pour Payjoin	Tor für Payjoin verwenden	Payjoin に Tor を使用	为 Payjoin 使用 Tor	Gunakan Tor untuk Payjoin
+Use a different address	Usar otra dirección	Usar outro endereço	Использовать другой адрес	Utiliser une autre adresse	Andere Adresse verwenden	別のアドレスを使用	使用其他地址	Gunakan alamat lain
+Use at least 8 characters.	Usa al menos 8 caracteres.	Use pelo menos 8 caracteres.	Введите не менее 8 символов.	Utilisez au moins 8 caractères.	Verwende mindestens 8 Zeichen.	8文字以上を使用してください。	请至少输入 8 个字符。	Gunakan setidaknya 8 karakter.
+Use existing wallet	Usar billetera existente	Usar carteira existente	Использовать имеющийся кошелёк	Utiliser un portefeuille existant	Vorhandene Wallet verwenden	既存のウォレットを使用	使用现有钱包	Gunakan dompet yang ada
+Use wallet address	Usar dirección de la billetera	Usar endereço da carteira	Использовать адрес кошелька	Utiliser l’adresse du portefeuille	Wallet-Adresse verwenden	ウォレットのアドレスを使用	使用钱包地址	Gunakan alamat dompet
+VTXO backup	Copia de seguridad de VTXO	Backup de VTXOs	Резервная копия VTXO	Sauvegarde des VTXO	VTXO-Sicherung	VTXO バックアップ	VTXO 备份	Cadangan VTXO
+VTXO identifiers	Identificadores de VTXO	Identificadores de VTXOs	Идентификаторы VTXO	Identifiants des VTXO	VTXO-Kennungen	VTXO 識別子	VTXO 标识符	ID VTXO
+VTXO lifetime	Vida útil de los VTXO	Validade dos VTXOs	Срок действия VTXO	Durée de vie des VTXO	VTXO-Laufzeit	VTXO 有効期間	VTXO 有效期	Masa berlaku VTXO
+Valid signature	Firma válida	Assinatura válida	Подпись верна	Signature valide	Gültige Signatur	有効な署名	签名有效	Tanda tangan valid
+View in explorer	Ver en el explorador	Ver no explorador	Открыть в обозревателе	Voir dans l’explorateur	Im Explorer ansehen	エクスプローラーで表示	在区块浏览器中查看	Lihat di penjelajah blok
+View release on GitHub	Ver versión en GitHub	Ver versão no GitHub	Открыть версию на GitHub	Voir la version sur GitHub	Version auf GitHub ansehen	GitHub でリリースを表示	在 GitHub 上查看版本	Lihat rilis di GitHub
+Waiting for broadcast	En espera de difusión	Aguardando transmissão	Ожидание отправки в сеть	En attente de diffusion	Warten auf Übertragung	送信待ち	等待广播	Menunggu siaran
+Waiting for parents	En espera de transacciones padre	Aguardando transações anteriores	Ожидание родительских транзакций	En attente des transactions parentes	Warten auf übergeordnete Transaktionen	親取引待ち	等待父交易	Menunggu transaksi induk
+Waiting for proposal	En espera de propuesta	Aguardando proposta	Ожидание предложения	En attente d’une proposition	Warten auf Vorschlag	提案待ち	等待提案	Menunggu usulan
+Waiting for sender	En espera del remitente	Aguardando o remetente	Ожидание отправителя	En attente de l’expéditeur	Warten auf Absender	送信者待ち	等待付款方	Menunggu pengirim
+Wallet PIN	PIN de la billetera	PIN da carteira	PIN кошелька	Code PIN du portefeuille	Wallet-PIN	ウォレットの PIN	钱包 PIN 码	PIN dompet
+Wallet configuration	Configuración de la billetera	Configuração da carteira	Конфигурация кошелька	Configuration du portefeuille	Wallet-Konfiguration	ウォレット設定	钱包配置	Konfigurasi dompet
+Watch-only	Solo lectura	Somente leitura	Только просмотр	Lecture seule	Nur beobachten	閲覧専用	仅观察	Hanya pantau
+Withdraw to Bitcoin	Retirar a Bitcoin	Sacar para Bitcoin	Вывести в Bitcoin	Retirer vers Bitcoin	In Bitcoin auszahlen	Bitcoin に出金	提现到比特币	Tarik ke Bitcoin
+Write NFC	Escribir NFC	Gravar NFC	Записать NFC	Écrire par NFC	NFC schreiben	NFC に書き込む	写入 NFC	Tulis NFC
+Yadio provides the last 365 days.	Yadio ofrece los últimos 365 días.	A Yadio fornece os últimos 365 dias.	Yadio предоставляет данные за 365 дней.	Yadio fournit les 365 derniers jours.	Yadio liefert die letzten 365 Tage.	Yadio は直近365日分を提供します。	Yadio 提供最近 365 天的数据。	Yadio menyediakan data 365 hari terakhir.
+Yes	Sí	Sim	Да	Oui	Ja	はい	是	Ya
+You send	Envías	Você envia	Вы отправляете	Vous envoyez	Du sendest	送金額	你发送	Anda mengirim
+Your address	Tu dirección	Seu endereço	Ваш адрес	Votre adresse	Deine Adresse	あなたのアドレス	你的地址	Alamat Anda
+Your fee	Tu comisión	Sua taxa	Ваша комиссия	Vos frais	Deine Gebühr	負担する手数料	你承担的手续费	Biaya Anda
+Your input	Tu entrada	Sua entrada	Ваш вход	Votre entrée	Dein Eingang	自分の入力	你的输入	Masukan Anda
+words	palabras	palavras	слов	mots	Wörter	語	个词	kata

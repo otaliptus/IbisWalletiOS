@@ -1,0 +1,22 @@
+@page { size: A4 portrait; margin: 15mm; }
+
+html, body { background: white; font: 10pt/1.36 Atkinson, sans-serif; overflow: visible !important; }
+body > :not(#print-book) { display: none !important; }
+#print-book { display: block; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.sheet { break-after: page; break-inside: avoid; min-height: 260mm; display: flex; flex-direction: column; }
+.sheet:last-child { break-after: auto; }
+.sheet header { display: flex; justify-content: space-between; padding-bottom: 4mm; border-bottom: 1pt solid var(--ink); font-weight: bold; color: var(--burnt); }
+.sheet h1 { font-size: 23pt; margin: 7mm 0 2mm; }
+.sheet > p { font-size: 11pt; color: var(--muted); }
+.paper-content { margin: 8mm 0; display: grid; grid-template-columns: 63mm 1fr; gap: 8mm; align-items: start; }
+.paper-content figure > img { display: block; width: 100%; height: auto; max-height: 180mm; object-fit: contain; }
+.paper-content figcaption { font-size: 9pt; }
+.paper-content .diagram { width: 100%; }
+.paper-content aside { margin-bottom: 4mm; padding: 3mm; background: #faedda; color: #693908; }
+.paper-content ol { list-style: none; padding: 0; }
+.paper-content li { display: flex; border-top: 1px solid #d5dadb; padding: 2.4mm 0; gap: 3mm; break-inside: avoid; }
+.paper-content li b { color: var(--burnt); font: 9pt/1.5 var(--code); }
+.paper-content strong { font: 700 10.5pt/1.2 var(--heading); }
+.paper-content li p { margin-top: .6mm; color: #33434d; }
+.paper-content a { white-space: nowrap; color: var(--burnt); font-weight: bold; }
+.sheet footer { font-size: 9pt; margin-top: auto; padding-top: 4mm; }

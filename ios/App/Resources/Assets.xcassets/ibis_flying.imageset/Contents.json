@@ -1,0 +1,13 @@
+{
+  "images": [
+    {
+      "filename": "ibis_flying.png",
+      "idiom": "universal",
+      "scale": "2x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

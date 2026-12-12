@@ -1,0 +1,144 @@
+name: IbisWallet
+options:
+  bundleIdPrefix: github.aeonbtc
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+packages:
+  IbisKit:
+    path: .
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MACCATALYST: NO
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "25"
+targets:
+  IbisWallet:
+    type: application
+    platform: iOS
+    sources:
+      - Launcher
+      - App/Resources
+    dependencies:
+      - package: IbisKit
+        product: IbisKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: github.aeonbtc.ibiswallet
+        PRODUCT_NAME: IbisWallet
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: Calculator
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: App/IbisWallet.entitlements
+        INFOPLIST_FILE: App/Info.plist
+        OTHER_LDFLAGS: ["$(inherited)", "-lc++", "-lsqlite3", "-lz"]
+    entitlements:
+      path: App/IbisWallet.entitlements
+      properties:
+        com.apple.developer.nfc.readersession.formats: [TAG]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Ibis Wallet
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleLocalizations: [en, es, pt-BR, ru, fr, de, ja, zh-Hans, id]
+        CFBundleURLTypes:
+          - CFBundleURLName: github.aeonbtc.ibiswallet.payments
+            CFBundleURLSchemes: [bitcoin, lightning, liquid, liquidnetwork, spark, ark]
+        IbisSparkAPIKey: $(SPARK_API_KEY)
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Bitcoin transaction
+            CFBundleTypeRole: Editor
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [org.bitcoin.psbt, org.bitcoin.transaction, org.elements.pset]
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: org.bitcoin.psbt
+            UTTypeDescription: Partially Signed Bitcoin Transaction
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [psbt]
+          - UTTypeIdentifier: org.bitcoin.transaction
+            UTTypeDescription: Bitcoin Transaction
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [txn, rawtx]
+          - UTTypeIdentifier: org.elements.pset
+            UTTypeDescription: Partially Signed Elements Transaction
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [pset]
+        LSSupportsOpeningDocumentsInPlace: true
+        NSCameraUsageDescription: Scan wallet addresses, payment requests and signing QR codes.
+        NSFaceIDUsageDescription: Unlock Ibis Wallet and confirm spending.
+        NFCReaderUsageDescription: Read or write payment requests and partially signed transactions.
+        NSLocalNetworkUsageDescription: Connect to your selected wallet servers and Lightning node.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSExceptionDomains:
+            onion:
+              NSIncludesSubdomains: true
+              NSExceptionAllowsInsecureHTTPLoads: true
+        UIAppFonts:
+          - atkinson_hyperlegible_regular.ttf
+          - atkinson_hyperlegible_bold.ttf
+          - open_runde_regular.otf
+          - open_runde_medium.otf
+          - open_runde_semibold.otf
+          - open_runde_bold.otf
+        UIUserInterfaceStyle: Dark
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIApplicationSupportsIndirectInputEvents: true
+  IbisKitDeviceTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [DeviceTests, Tests/Support]
+    dependencies:
+      - package: IbisKit
+        product: IbisKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: github.aeonbtc.ibiswallet.devicetests
+        GENERATE_INFOPLIST_FILE: YES
+        OTHER_LDFLAGS: ["$(inherited)", "-lc++", "-lsqlite3", "-lz"]
+  IbisWalletUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+      - Tests/Support/ElectrumChain.swift
+      - Tests/Support/ElectrumFixture.swift
+    dependencies:
+      - target: IbisWallet
+      - package: IbisKit
+        product: IbisKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: github.aeonbtc.ibiswallet.uitests
+        OTHER_LDFLAGS: ["$(inherited)", "-lc++", "-lsqlite3", "-lz"]
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: IbisWallet
+schemes:
+  IbisWallet:
+    build:
+      targets:
+        IbisWallet: all
+        IbisWalletUITests: [test]
+        IbisKitDeviceTests: [test]
+    run:
+      config: Debug
+    test:
+      targets: [IbisKitDeviceTests, IbisWalletUITests]

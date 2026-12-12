@@ -1,0 +1,2205 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Ibis Wallet</string>
+    <string name="balance_sync_chip_syncing">同期中</string>
+    <string name="balance_no_wallet_hint">開始するにはウォレットを生成またはインポートしてください。</string>
+    <string name="send_conversion_approx_prefix">≈</string>
+    <string name="send_conversion_approx_format">≈ %1$s %2$s</string>
+    <string name="send_progress_building">トランザクションを作成中</string>
+    <string name="send_progress_computing_fee">手数料を計算中</string>
+    <string name="send_progress_signing">トランザクションに署名中</string>
+    <string name="send_progress_broadcasting">ネットワークへ送信中</string>
+    <string name="send_success_title">支払いを送信しました</string>
+    <string name="wallet_added">ウォレットを追加しました</string>
+    <string name="cloak_calculator_label">電卓</string>
+    <string name="cloak_calculator_notification_body">実行中</string>
+    <string name="nfc_service_description">Bitcoin支払いアドレス</string>
+    <string name="startup_loading_artwork">Ibisの起動アートワーク</string>
+    <string name="version_format">バージョン: %1$s</string>
+    <string name="drawer_version_short_format">v%1$s</string>
+    <string name="drawer_update_available">アップデートあり: %1$s</string>
+    <string name="update_popup_title">新しいアップデートがあります</string>
+    <string name="update_popup_message">Ibis Wallet %1$s が利用可能です。</string>
+    <string name="update_popup_view">表示</string>
+    <string name="update_popup_close">閉じる</string>
+    <string name="update_popup_github">GitHub</string>
+    <string name="update_popup_download">ダウンロード</string>
+    <string name="update_popup_install">インストール</string>
+    <string name="update_popup_downloading_format">ダウンロード中… %1$d%%</string>
+    <string name="update_popup_download_failed">ダウンロードに失敗しました。</string>
+    <string name="update_popup_invalid_download">ダウンロードしたファイルの検証に失敗しました。</string>
+    <string name="update_popup_invalid_package">ダウンロードしたファイルは有効な Ibis Wallet の APK ではありません。</string>
+    <string name="update_popup_invalid_signer">ダウンロードしたファイルは、インストール済みのアプリとは異なる鍵で署名されています。</string>
+    <string name="update_popup_invalid_version">ダウンロードしたファイルはインストール済みのバージョンより新しくありません。</string>
+    <string name="update_popup_changelog">変更履歴</string>
+    <string name="app_update_opt_in_title">GitHubでアプリのアップデートを確認しますか？</string>
+    <string name="app_update_opt_in_message">後で設定から変更できます。</string>
+    <string name="app_update_opt_in_enable">有効にする</string>
+    <string name="app_update_opt_in_not_now">後で</string>
+    <string name="storage_unavailable">セキュアストレージを一時的に利用できません。データは削除されていません - アプリを開き直してください。</string>
+    <string name="common_selected">選択済み</string>
+    <string name="paste_cd">クリップボードから貼り付け</string>
+    <string name="paste_clipboard_empty">クリップボードは空です</string>
+    <string name="settings_language_title">言語</string>
+    <string name="settings_language_english">English</string>
+    <string name="settings_language_english_description">英語を使用</string>
+    <string name="settings_language_spanish">Español</string>
+    <string name="settings_language_spanish_description">スペイン語を使用</string>
+    <string name="settings_language_brazilian_portuguese">Português (Brasil)</string>
+    <string name="settings_language_brazilian_portuguese_description">ブラジルポルトガル語を使用</string>
+    <string name="settings_language_russian">Русский</string>
+    <string name="settings_language_russian_description">ロシア語を使用</string>
+    <string name="settings_language_french">Français</string>
+    <string name="settings_language_french_description">フランス語を使用</string>
+    <string name="settings_language_german">Deutsch</string>
+    <string name="settings_language_german_description">ドイツ語を使用</string>
+    <string name="settings_language_japanese">日本語</string>
+    <string name="settings_language_japanese_description">日本語を使用</string>
+    <string name="settings_language_simplified_chinese">简体中文</string>
+    <string name="settings_language_simplified_chinese_description">簡体字中国語を使用</string>
+    <string name="settings_language_indonesian">Bahasa Indonesia</string>
+    <string name="settings_language_indonesian_description">インドネシア語を使用</string>
+    <string name="wallet_delete_watch_only_message">「%1$s」を削除しますか？同じxpubで後から再インポートできます。</string>
+    <string name="wallet_delete_irreversible_message">「%1$s」を削除してもよろしいですか？この操作は元に戻せません。シードフレーズをバックアップ済みであることを確認してください。</string>
+    <string name="wallet_delete_confirm_removal_label">削除を確認</string>
+    <string name="wallet_delete_irreversible_ack_label">この操作は元に戻せないことを理解しました</string>
+    <string name="wallet_delete_ark_pending_exit">Arkに保留中またはクレーム可能な一方的退出があります。このウォレットを削除する前に退出クレームを完了してください。シードだけでは進行中の退出を復元できません。</string>
+    <string name="wallet_delete_ark_no_backup">このウォレットにはArk VTXOのアクティビティがあり、Ark DBのバックアップがありません。ASPが利用可能な間はBIP39シードでArk資金を復元できます。ASPがオフラインになると、復元にはArk DBのバックアップが必要です。</string>
+    <string name="wallet_delete_ark_has_funds">このウォレットにはArk資金があります。削除するとローカルのBarkデータベースが削除されます。ASPが利用可能な間はBIP39シードでArk資金を復元できます。ASPがオフラインになると、復元にはArk DBのバックアップが必要です。</string>
+    <string name="wallet_delete_ark_offchain_only">Arkのオンチェーンウォレットを利用できません - ボーディングと一方的退出に必要です。今削除すると、退出が不可能なままローカルデータベースが削除されます。</string>
+    <string name="wallet_delete_ark_blocked_ack">削除する前にArkの退出を完了してください</string>
+    <string name="wallet_view_sensitive_info_message">「%1$s」の機密情報を表示しようとしています。</string>
+    <string name="key_material_scan_qr_format">このQRコードをスキャンして%1$sをインポート</string>
+    <string name="wallet_last_full_sync_format">最終フル同期: %1$s</string>
+    <string name="wallet_full_sync_count_format">%1$s / %2$s アドレス</string>
+    <string name="wallet_full_sync_scanned_format">%1$s アドレスをスキャン済み</string>
+    <string name="wallet_notifications_title">ウォレット通知</string>
+    <string name="wallet_notifications_subtitle_default">受信トランザクションの通知</string>
+    <string name="wallet_notifications_subtitle_permission_required">Androidの通知権限を許可してください</string>
+    <string name="wallet_notifications_subtitle_android_blocked">Android通知がブロックされています</string>
+    <string name="wallet_notifications_permission_denied">Androidの通知権限が拒否されました</string>
+    <string name="wallet_notifications_android_blocked">このアプリのAndroid通知が無効になっています</string>
+    <string name="foreground_connectivity_title">バックグラウンド接続</string>
+    <string name="foreground_connectivity_subtitle">サーバー接続を維持</string>
+    <string name="foreground_connectivity_channel_name">バックグラウンド接続</string>
+    <string name="foreground_connectivity_channel_description">設定済みサービスの常時接続</string>
+    <string name="notification_channel_activity_name">アクティビティ通知</string>
+    <string name="notification_channel_activity_description">アプリのアクティビティ通知</string>
+    <string name="server_status_dialog_title">サーバー</string>
+    <string name="server_url_err_empty">URLを空にできません</string>
+    <string name="server_url_err_invalid">URLが無効です</string>
+    <string name="server_url_err_scheme">URLはhttp://またはhttps://で始まる必要があります</string>
+    <string name="server_url_err_host_port">URLのホストまたはポートが無効です</string>
+    <string name="server_url_err_credentials">URLに認証情報を含めることはできません</string>
+    <string name="server_url_err_query">URLにクエリパラメータを含めることはできません</string>
+    <string name="server_url_err_fragment">URLにフラグメントを含めることはできません</string>
+    <string name="server_url_err_host_required">URLにはホストが必要です</string>
+    <string name="server_url_err_port">URLのポートが無効です</string>
+    <string name="server_url_err_host">URLのホストが無効です</string>
+    <string name="server_url_err_path">URLのパスが無効です</string>
+    <string name="server_url_err_path_traversal">URLのパスにトラバーサル要素を含めることはできません</string>
+    <string name="server_host_err_empty">ホストを空にできません</string>
+    <string name="server_host_err_port">ポートが無効です</string>
+    <string name="server_host_err_chars">ホストに無効な文字が含まれています</string>
+    <string name="server_host_err_path">ホストにパス、認証情報、クエリを含めることはできません</string>
+    <string name="server_host_err_invalid">ホストが無効です</string>
+    <string name="send_err_invalid_payment_uri">支払いURIが無効です</string>
+    <string name="send_err_unsupported_format">未対応の支払い形式です</string>
+    <string name="send_err_invalid_lnurl">LNURLが無効です</string>
+    <string name="send_err_unsupported_uri">未対応の支払いURIです</string>
+    <string name="send_err_uri_blank_key">支払いURIのクエリキーが空です</string>
+    <string name="send_err_uri_duplicate_key_format">支払いURIに「%1$s」パラメータが重複しています</string>
+    <string name="send_err_uri_percent_encoding">支払いURIのパーセントエンコードが無効です</string>
+    <string name="send_placeholder_ln_bolt12" tools:ignore="Typos">BOLT11 / BOLT12 / LNアドレス</string>
+    <string name="send_placeholder_ln_default" tools:ignore="Typos">BOLT11 / LNアドレス</string>
+    <string name="foreground_connectivity_notification_title">バックグラウンドのサーバー接続</string>
+    <string name="foreground_connectivity_status_bitcoin">Bitcoin</string>
+    <string name="foreground_connectivity_status_liquid">Liquid</string>
+    <string name="foreground_connectivity_status_lightning">Lightning</string>
+    <string name="foreground_connectivity_status_spark">Spark</string>
+    <string name="foreground_connectivity_status_ark">Ark</string>
+    <string name="foreground_connectivity_status_tor">Tor</string>
+    <string name="nfc_status_ready">NFC</string>
+    <string name="nfc_status_receive_ready">NFC受取</string>
+    <string name="nfc_status_detecting">NFC読み取り中</string>
+    <string name="nfc_status_received">NFC受取済み</string>
+    <string name="nfc_status_share_ready">NFC共有</string>
+    <string name="nfc_status_sharing">NFC共有中</string>
+    <string name="dust_badge">ダスト</string>
+    <string name="dust_alert_review">確認</string>
+    <string name="dust_banner_single">1 件のUTXOがダストの可能性</string>
+    <string name="dust_banner_format">%1$d 件のUTXOがダストの可能性</string>
+    <string name="dust_send_warning_single">このインプットはダストの可能性があります。他のコインと一緒に使用するとオンチェーンで関連付けられます。</string>
+    <string name="settings_dust_protection_title">ダスト保護</string>
+    <string name="settings_dust_protection_subtitle">ダストTXを検出・警告・分離</string>
+    <string name="settings_dust_threshold_title">ダストしきい値</string>
+    <string name="dust_threshold_option_format">%1$d sats</string>
+    <string name="dust_threshold_custom_hint">1〜%1$d sats</string>
+    <string name="dust_threshold_custom_error">1〜%1$d satsを入力</string>
+    <string name="psbt_nfc_send">NFCで送信</string>
+    <string name="psbt_nfc_receive">NFCで受信</string>
+    <string name="psbt_nfc_tap_to_send">ハードウェアウォレットをかざしてPSBTを送信</string>
+    <string name="psbt_nfc_tap_to_receive">ハードウェアウォレットをかざして署名を受信</string>
+    <string name="psbt_nfc_receive_confirm_title">PSBTをNFCで受信しました</string>
+    <string name="psbt_nfc_receive_confirm_message">NFC経由でPSBTが届きました。承認すると現在のトランザクション入力が置き換わります。自分の署名デバイスから送られた場合のみ承認してください。</string>
+    <string name="psbt_nfc_receive_confirm_accept">承認</string>
+    <string name="psbt_nfc_timed_out">NFC受信がタイムアウトしました。もう一度タップして受信してください。</string>
+    <string name="psbt_nfc_cancel">キャンセル</string>
+    <string name="psbt_nfc_too_large">PSBTがNFCには大きすぎます - QRまたはファイルを使用してください</string>
+    <string name="psbt_nfc_write_failed">NFCの送信に失敗しました - もう一度お試しください</string>
+    <string name="psbt_nfc_read_failed">NFCの読み取りに失敗しました - もう一度お試しください</string>
+    <string name="psbt_nfc_empty">タグにPSBTが見つかりません</string>
+    <string name="psbt_nfc_checksum_mismatch">NFCデータのチェックサム検証に失敗しました - もう一度お試しください</string>
+    <string name="psbt_nfc_sent">PSBTをNFCで送信しました</string>
+    <string name="psbt_nfc_unavailable">NFCを利用できません - 設定でNFCを有効にしてください</string>
+    <string name="psbt_nfc_share">NFCで共有</string>
+    <string name="psbt_nfc_tap_to_share">受信側の端末をこの端末にかざしてください</string>
+    <string name="psbt_nfc_sharing_note">この端末にかざした誰でもPSBTを読み取れます。共有は自動的に停止します。</string>
+    <string name="psbt_export_unsigned_title">ステップ1: 未署名PSBTをエクスポート</string>
+    <string name="psbt_export_unsigned_hint">署名するPSBTをスキャンまたは保存します。</string>
+    <string name="psbt_export_partial_title">部分署名PSBTをエクスポート</string>
+    <string name="psbt_export_partial_hint">このPSBTを次の署名者に渡してください。</string>
+    <string name="psbt_import_partial">部分署名をインポート</string>
+    <string name="psbt_load_partial">部分署名を読み込む</string>
+    <string name="psbt_file_rejected">曖昧なファイル、またはBitcoin以外のファイルのため拒否しました</string>
+    <string name="psbt_signatures_format">署名: %1$d/%2$d</string>
+    <string name="qr_density_label">QR密度</string>
+    <string name="qr_density_low">低</string>
+    <string name="qr_density_medium">中</string>
+    <string name="qr_density_high">高</string>
+    <string name="sign_transaction_title">PSBTに署名</string>
+    <string name="sign_step1_title">ステップ1: 未署名PSBTをインポート</string>
+    <string name="sign_step1_subtitle">スキャン、読込、貼り付け、タップでインポート。</string>
+    <string name="sign_scan_qr">QRをスキャン</string>
+    <string name="sign_step2_title">ステップ2: 確認して署名</string>
+    <string name="sign_review_hint">署名前にすべての出力を確認してください。この端末はブロードキャストしません。</string>
+    <string name="sign_reviewed_check">デコードされた出力を確認しました</string>
+    <string name="sign_button">PSBTに署名</string>
+    <string name="sign_signing">署名中…</string>
+    <string name="sign_decoding">PSBTをデコード中…</string>
+    <string name="sign_step3_title">ステップ3: 署名済みPSBTをエクスポート</string>
+    <string name="sign_status_ready">完全署名済み - オンライン端末にインポートしてブロードキャスト。</string>
+    <string name="sign_status_partial">部分署名 - 次の署名者に渡してください。</string>
+    <string name="sign_export_hint">オンライン端末のPSBTステップ2でこれをインポート。</string>
+    <string name="sign_start_over">最初から</string>
+    <string name="sign_inputs_format">このウォレットのインプット: %1$d / %2$d</string>
+    <string name="sign_outputs_unowned_warning">少なくとも1つの出力は読込中のウォレットのものではありません - 署名前に再確認してください。</string>
+    <string name="sign_inputs_foreign_warning">一部のインプットは読込中のウォレットに不明です - 自分のウォッチオンリーウォレットが作成したPSBTにのみ署名してください。</string>
+    <string name="sign_txid_format">Txid: %1$s</string>
+    <string name="sign_output_own">[自分の]</string>
+    <string name="sign_output_external">[外部]</string>
+    <string name="sign_output_unparseable">解釈できない scriptPubKey</string>
+    <string name="sign_fee_label">手数料</string>
+    <string name="sign_fee_rate_label">手数料率</string>
+    <string name="sign_unknown">不明</string>
+    <string name="sign_fee_rate_format">%1$s sat/vB</string>
+    <string name="sign_fee_rate_with_vbytes_format">%1$s sat/vB • %2$s vB</string>
+    <string name="sign_qr_format_label">QR形式</string>
+    <string name="sign_saved_toast">PSBTを保存しました</string>
+    <string name="sign_save_failed_toast">PSBTの保存に失敗しました</string>
+    <string name="sign_copied_toast">PSBTをコピーしました</string>
+    <string name="sign_error_empty">PSBTデータが空です</string>
+    <string name="sign_error_ambiguous">トランザクションデータが曖昧です：hex と base64 の両方として有効です。単一の形式で再エクスポートしてください。</string>
+    <string name="sign_error_raw_hex">未署名または部分的に署名されたPSBTが必要です。rawトランザクションではありません。署名するものがありません。</string>
+    <string name="sign_error_liquid_pset">Liquid PSET はここでは署名できません</string>
+    <string name="sign_error_unrecognized">PSBTを解析できませんでした。ウォッチオンリーウォレットから再エクスポートして再試行してください。</string>
+    <string name="sign_error_wallet_changed">インポート後に有効なウォレットが変更されました。署名する前にPSBTを再インポートしてください。</string>
+    <string name="sign_error_no_active_wallet">有効なウォレットがありません</string>
+    <string name="sign_error_wallet_not_found">ウォレットが見つかりません</string>
+    <string name="sign_error_watch_only">このウォレットはこの端末ではウォッチオンリーで、署名鍵がありません</string>
+    <string name="sign_error_wallet_not_loaded">ウォレットが読み込まれていません。ウォレットのロックを解除して再試行してください。</string>
+    <string name="sign_error_signing_failed_format">署名に失敗しました: %1$s</string>
+    <string name="sign_error_unknown">不明なエラー</string>
+    <string name="sign_error_invalid_output">署名により無効な出力が生成されました</string>
+    <string name="sign_error_no_signatures">このウォレットは署名を追加しませんでした。入力はすでに署名済みか、別のウォレットのものかもしれません。</string>
+    <string name="sign_error_unsafe_sighash">署名を拒否しました: この PSBT は安全でない sighash を要求しています。SIGHASH_ALL または SIGHASH_DEFAULT のみ許可されます。</string>
+    <string name="sign_error_prevout_mismatch">署名を拒否しました: PSBT の前トランザクションデータが使用する入力と一致しません。</string>
+    <string name="sign_error_fee_too_high">署名を拒否しました: PSBT の手数料が異常に高いです。署名前にトランザクションを確認してください。</string>
+    <string name="welcome_logo_content_description">Ibis Walletのロゴ</string>
+    <string name="welcome_title">Ibis Walletへようこそ</string>
+    <string name="welcome_intro">Ibisは上級ユーザーのために設計された、プライバシーとカスタマイズ性を核とするセルフカストディアルウォレットです。すべてのネットワークサービスはデフォルトで無効になっています。オプションメニューを開いて、Ibisを好みに合わせて設定してください。</string>
+    <string name="welcome_continue">続ける</string>
+    <string name="app_update_check_title">GitHubでアプリのアップデートを確認</string>
+    <string name="app_update_check_title_short">更新を確認</string>
+    <string name="settings_update_status_checking">確認中…</string>
+    <string name="settings_update_status_uptodate">最新です</string>
+    <string name="settings_update_status_error">確認に失敗しました</string>
+    <string name="liquid_enable_info_title">Layer 2はモジュール式です</string>
+    <string name="liquid_enable_info_message">ウォレット管理画面を開いて、対象ウォレットのLiquidサポートを有効にしてください。\n\n*LiquidはBIP39ウォレットでのみ有効にできます。</string>
+    <string name="liquid_enable_info_confirm">わかりました</string>
+    <string name="liquid_lightning_unavailable_format">Lightningは%1$sの送金には使用できません</string>
+    <string name="common_amount_ticker_format">金額 (%1$s)</string>
+    <string name="common_send_asset_format">%1$sを送金</string>
+    <string name="liquid_est_fee_format">推定手数料: %1$s</string>
+    <string name="liquid_create_pset">未署名PSETを作成</string>
+    <string name="liquid_network_fee_label">Liquidネットワーク手数料:</string>
+    <string name="send_review_sending_label">送金:</string>
+    <string name="send_review_sign_transaction">トランザクションに署名</string>
+    <string name="send_review_signing">署名中...</string>
+    <string name="send_transaction">トランザクションを送信</string>
+    <string name="send_export_title">トランザクションをエクスポート</string>
+    <string name="send_export_unsigned">未署名</string>
+    <string name="send_export_signed">署名済み</string>
+    <string name="send_export_build_failed">トランザクションを構築できませんでした</string>
+    <string name="send_error_wallet_changed">ウォレットが変更されました。送金を再確認してください。</string>
+    <string name="send_error_signed_tx_changed">署名済みトランザクションが変更されました。送金を再確認してください。</string>
+    <string name="send_error_requires_external_signing">この送金には外部署名が必要です。</string>
+    <string name="send_review_sweeping_label">スイープ中:</string>
+    <string name="send_review_network_fee_label">ネットワーク手数料:</string>
+    <string name="send_review_inputs_show_all">すべてのインプットを表示</string>
+    <string name="send_review_inputs_hide">インプットを非表示</string>
+    <string name="liquid_asset_payment_format">%1$sの支払い</string>
+    <string name="liquid_sending_asset_format">%1$sを送金中</string>
+    <string name="liquid_fee_suffix_format">%1$sの手数料</string>
+    <string name="liquid_total_exceeds_format">合計が利用可能残高を%1$s超過しています</string>
+    <string name="liquid_wallet_not_ready">Liquidウォレットはまだ準備できていません。</string>
+    <string name="liquid_multi_only_liquid">複数送金はLiquidの受取人のみ対応しています</string>
+    <string name="liquid_enter_address_hint">Liquidアドレスまたはliquidnetwork URIを入力してください</string>
+    <string name="spark_enable_info_title">Layer 2はモジュール式です</string>
+    <string name="spark_enable_info_message">ウォレット管理画面を開いて、対象ウォレットのSparkサポートを有効にしてください。\n\n*SparkはBIP39シードウォレットでのみ有効にできます。</string>
+    <string name="spark_enable_info_confirm">了解</string>
+    <string name="spark_exit_open">緊急退出</string>
+    <string name="spark_exit_title">一方的退出</string>
+    <string name="spark_exit_intro">オペレーターの協力なしにSpark資金をオンチェーンへ退出します。マイナー手数料はL1から支払われ、資金は退出タイムロックでロックされます。最後の手段であり、可能な場合は通常の出金を優先してください。</string>
+    <string name="spark_exit_destination">宛先（L1アドレス）</string>
+    <string name="spark_exit_get_quote">見積もりを取得</string>
+    <string name="spark_exit_recoverable">回収可能</string>
+    <string name="spark_exit_fee">退出手数料</string>
+    <string name="spark_exit_funding_needed">資金が必要</string>
+    <string name="spark_exit_empty">この手数料率では退出する価値のある資金がありません。</string>
+    <string name="spark_exit_not_worth_it">手数料が回収額を上回っています。リーフの額を増やすか、ブランチごとのファンディングを使うか、手数料の低下を待ってください。</string>
+    <string name="spark_exit_pick_funding">ファンディングUTXOを選択</string>
+    <string name="spark_exit_funding_button">ファンディングUTXO</string>
+    <string name="spark_exit_build_button">構築</string>
+    <string name="spark_exit_stale_hint">残高のうち%1$sは退出には小さすぎるリーフにあり、除外されました。協調的なSwapで一度Layer 1へ出して単一の入金として戻す場合のみ統合できます。それ以外の場合、その資金は失われます。</string>
+    <string name="spark_exit_unclaimed_format">未クレームの入金（%1$s）は、クレームまたは成熟するまで退出できません。</string>
+    <string name="spark_exit_view_balance">残高を表示</string>
+    <string name="spark_exit_funding_hint">Native SegWitのみ（SegWitまたはTaproot）。Legacy UTXOは拒否されます。</string>
+    <string name="spark_exit_funding_none">適切なSegWit UTXOがありません。先にL1へ入金してください。</string>
+    <string name="spark_exit_broadcast_hint">各ペア（tx + CPFP子）はpackage-relayノード（例: Bitcoin Core submitpackage）でまとめてブロードキャストします。協調トランザクション、fan-out、sweepは自身の手数料を支払い、単独で送信します。ステップ間で承認を待ち、refundはtimelockが解除されるまで待機します。</string>
+    <string name="spark_exit_check_status">ステータスを確認</string>
+    <string name="spark_exit_ready">ブロードキャスト準備完了</string>
+    <string name="spark_exit_confirmed">確認済み</string>
+    <string name="spark_exit_wait_deps">依存関係を待機中</string>
+    <string name="spark_exit_wait_timelock">タイムロックを待機中</string>
+    <string name="spark_exit_wait_timelock_at_format">ブロック%1$dで使用可能</string>
+    <string name="spark_exit_wait_timelock_countdown_format">ブロック%1$dで使用可能（現在 %2$d）</string>
+    <string name="spark_exit_unverified">ステータス不明 - しばらくしてから再確認してください</string>
+    <string name="spark_exit_sweep_fee">スイープ手数料</string>
+    <string name="spark_exit_you_receive">受取額</string>
+    <string name="spark_exit_fee_cpfp">CPFP手数料</string>
+    <string name="spark_exit_fee_fanout">ファンアウト手数料</string>
+    <string name="spark_exit_funding_not_needed">L1の資金は不要です。</string>
+    <string name="spark_exit_fee_cooperative">協調手数料</string>
+    <string name="spark_exit_fee_refund">Refund手数料</string>
+    <string name="spark_exit_skipped_format">除外されたleaf: %1$d (%2$s)</string>
+    <string name="spark_exit_cooperative_failed_format">オペレーターが共同署名しなかった協調リカバリー: %1$d。オペレーターに接続できるときに再試行してください。</string>
+    <string name="spark_recoverable_funds_banner_format">オンチェーンで回収可能: %1$s</string>
+    <string name="spark_exit_redo_diverged">オンチェーンの状態が分岐しました - 続行するには退出を再構築してください。資金は失われません。</string>
+    <string name="spark_exit_redo_upgraded">退出データを更新しました - 新しい形式で続行するには再構築してください。</string>
+    <string name="spark_exit_start_over">最初から</string>
+    <string name="spark_exit_fee_floor_note">最小 %1$s sat/vB - Sparkによる制限</string>
+    <string name="spark_exit_import">退出データをインポート</string>
+    <string name="spark_exit_save_copy">コピーを保存</string>
+    <string name="spark_exit_done">リカバリーが完了しました。最終トランザクションをオンチェーンで確認してください。</string>
+    <string name="spark_exit_chain_progress_format">オンチェーン済み: %1$d</string>
+    <string name="spark_exit_fee_bump">手数料を引き上げ</string>
+    <string name="spark_exit_discard">退出を破棄</string>
+    <string name="spark_exit_backup">退出データをバックアップ</string>
+    <string name="spark_exit_backup_saved">退出データをバックアップしました。その後にSparkで操作した場合は再エクスポートしてください。</string>
+    <string name="spark_exit_backup_stale">退出バックアップが古くなっています - 再エクスポートしてください。</string>
+    <string name="spark_exit_tx_cpfp_copy">CPFP子トランザクションをコピー</string>
+    <string name="spark_exit_tx_depends_format">%1$dに依存</string>
+    <string name="ln_node_enable_info_title">Lightning Node</string>
+    <string name="ln_node_enable_info_message">ノード設定画面からリモートノード（LND、CLN、NWC）に接続します。各ノードは個別のウォレットとして追加されます。</string>
+    <string name="ln_node_enable_info_confirm">了解</string>
+    <string name="ark_enable_info_title">Layer 2はモジュール式です</string>
+    <string name="ark_enable_info_message">ウォレット管理画面を開いて、対象ウォレットのArkサポートを有効にしてください。\n\n*ArkはBIP39シードウォレットでのみ有効にできます。</string>
+    <string name="ark_enable_info_confirm">了解</string>
+    <string name="ark_backup_required_title">Ark DBバックアップ</string>
+    <string name="ark_backup_required_status">バックアップが見つかりません！</string>
+    <string name="ark_backup_required_message">ASPが利用可能な間はBIP39シードでArk資金を復元できます。ASPがオフラインになると、復元にはArk DBのバックアップが必要です。</string>
+    <string name="ark_backup_required_ack">ASPがオフラインの場合、Ark DBのバックアップがないと復元できないことを理解しました</string>
+    <string name="ark_backup_required_confirm">バックアップ</string>
+    <string name="ark_backup_required_dismiss">後で</string>
+    <string name="ln_node_title">Lightning Node</string>
+    <string name="ln_node_pill_label">Lightning</string>
+    <string name="ln_node_channels_title">チャネル</string>
+    <string name="ln_node_channels_empty">チャネルなし</string>
+    <string name="ln_node_channels_connect_hint">接続してチャネルを読み込む</string>
+    <string name="ln_node_channels_local">送金</string>
+    <string name="ln_node_channels_remote">受取</string>
+    <string name="ln_node_channels_capacity">容量</string>
+    <string name="ln_node_channels_active">アクティブ</string>
+    <string name="ln_node_channels_inactive">非アクティブ</string>
+    <string name="ln_node_channels_private">プライベート</string>
+    <string name="ln_node_channels_scid">SCID</string>
+    <string name="ln_node_channels_nwc_unavailable">チャネル一覧にはLNDまたはCLNが必要です（NWCでは利用できません）</string>
+    <string name="ln_node_channels_open">オープン</string>
+    <string name="ln_node_channels_peers">ピア</string>
+    <string name="ln_node_channels_close">クローズ</string>
+    <string name="ln_node_channels_fees">手数料</string>
+    <string name="ln_node_channels_detail">詳細</string>
+    <string name="ln_node_channels_dismiss">閉じる</string>
+    <string name="ln_node_channels_cancel">キャンセル</string>
+    <string name="ln_node_channels_save">保存</string>
+    <string name="ln_node_channels_refresh">更新</string>
+    <string name="ln_node_channels_close_btn">クローズ</string>
+    <string name="ln_node_channels_open_title">チャネルをオープン</string>
+    <string name="ln_node_channels_peer_pubkey">ピアのPubkey</string>
+    <string name="ln_node_channels_peer_host_hint">ホスト (host:port、接続用)</string>
+    <string name="ln_node_channels_amount_sats">容量 (sats)</string>
+    <string name="ln_node_channels_fee_optional">手数料 (sat/vB、任意)</string>
+    <string name="ln_node_channels_peers_title">ピア</string>
+    <string name="ln_node_channels_peer_connect">接続</string>
+    <string name="ln_node_channels_peer_disconnect">切断</string>
+    <string name="ln_node_channels_peer_force">強制</string>
+    <string name="ln_node_channels_close_title">チャネルをクローズ</string>
+    <string name="ln_node_channels_close_body">協調クローズはピアと決済します。強制クローズは一方的にブロードキャストし、資金をロックします。</string>
+    <string name="ln_node_channels_coop_close">協調</string>
+    <string name="ln_node_channels_force_close">強制</string>
+    <string name="ln_node_channels_force_title">強制クローズしますか？</string>
+    <string name="ln_node_channels_force_body">強制クローズはタイムロックが切れるまでローカル資金をロックします。続行しますか？</string>
+    <string name="ln_node_channels_force_confirm">強制クローズ</string>
+    <string name="ln_node_channels_close_addr_optional">クローズ先アドレス（任意）</string>
+    <string name="ln_node_channels_fee_title">ルーティング手数料</string>
+    <string name="ln_node_channels_fee_body">このチャネル経由の転送について告知するポリシー。</string>
+    <string name="ln_node_channels_fee_base">基本手数料 (msat)</string>
+    <string name="ln_node_channels_fee_ppm">手数料率 (ppm)</string>
+    <string name="ln_node_channels_fee_cltv">CLTV delta</string>
+    <string name="ln_node_channels_balance_hint">ローカル側: %1$s%%</string>
+    <string name="ln_node_channels_error_pubkey">ピアのPubkeyが無効です</string>
+    <string name="ln_node_channels_error_capacity">容量をsatsで入力</string>
+    <string name="ln_node_channels_error_fee">有効な手数料の値を入力</string>
+    <string name="ln_node_channels_detail_peer">ピア</string>
+    <string name="ln_node_channels_detail_pubkey">Pubkey</string>
+    <string name="ln_node_channels_detail_outpoint">Outpoint</string>
+    <string name="ln_node_channels_detail_funding">ファンディング</string>
+    <string name="ln_node_channels_detail_state">状態</string>
+    <string name="ln_node_pubkey_label">Pubkey:</string>
+    <string name="ln_node_wallet_name">ウォレット</string>
+    <string name="ln_node_add_wallet">Lightning Nodeウォレットを追加</string>
+    <string name="ln_node_wallet_added_format">「%1$s」を追加しました。必要に応じて別のノードを設定してください。</string>
+    <string name="ln_node_onchain_unavailable">オンチェーンウォレットを利用できません</string>
+    <string name="ln_node_onchain_no_transactions">オンチェーントランザクションなし</string>
+    <string name="ln_node_onchain_connecting_wait">ノードに接続中…</string>
+    <string name="ln_node_connecting_to_format">%1$sに接続中…</string>
+    <string name="ln_node_onchain_waiting_connection">ノード接続を待機中</string>
+    <string name="ln_node_onchain_loading_history">オンチェーン履歴を読み込み中…</string>
+    <string name="ln_node_onchain_change_unavailable">リモートのLightning Nodeウォレットではお釣りアドレスを利用できません。</string>
+    <string name="ln_node_onchain_change_assigned_on_send">送金時にノードが設定</string>
+    <string name="ln_node_onchain_channel_badge">チャネル</string>
+    <string name="ln_node_onchain_channel_open_badge">チャネルオープン</string>
+    <string name="ln_node_onchain_channel_close_badge">チャネルクローズ</string>
+    <string name="ln_node_onchain_reserved_format">予約済み: %1$s</string>
+    <string name="ln_node_onchain_immature_format">未成熟: %1$s</string>
+    <string name="ln_node_list_server_format">サーバー: %1$s</string>
+    <string name="ln_node_list_server_not_configured">サーバー: 未設定</string>
+    <string name="ln_node_list_port_format">ポート: %1$d</string>
+    <string name="ln_node_list_relay_format">リレー: %1$s</string>
+    <string name="ln_node_list_configured">設定済み</string>
+    <string name="ln_node_list_not_configured">未設定</string>
+    <string name="ln_node_list_mode_http">モード: HTTP</string>
+    <string name="ln_node_list_mode_ssl">モード: SSL</string>
+    <string name="ln_node_list_mode_ssl_pin">モード: SSL pin</string>
+    <string name="ln_node_list_pubkey_format">Pubkey: %1$s</string>
+    <string name="ln_node_list_address_format">アドレス: %1$s</string>
+    <string name="ln_node_channels_state_pending_open">LOCKIN待ち</string>
+    <string name="ln_node_channels_state_pending_open_progress">LOCKIN待ち %1$d/%2$d</string>
+    <string name="ln_node_channels_state_pending_close">クローズ中</string>
+    <string name="ln_node_channels_state_force_closing">強制クローズ中</string>
+    <string name="ln_node_channels_state_waiting_close">クローズ待ち</string>
+    <string name="ln_node_channels_state_opening">オープン中</string>
+    <string name="ln_node_channels_state_onchain">オンチェーン</string>
+    <string name="ln_node_onchain_fee_rate_format">手数料率: %1$s sat/vB</string>
+    <string name="ln_node_onchain_sent_format">%1$sを送金しました…</string>
+    <string name="ln_node_onchain_bump_submitted">手数料引き上げをノードに送信しました</string>
+    <string name="ln_node_no_payments">支払いはまだありません</string>
+    <string name="ln_node_payment_hash">Payment hash</string>
+    <string name="ln_node_memo">メモ</string>
+    <string name="ln_node_memo_hint">メモを入力</string>
+    <string name="ln_node_detail_invoice">Invoice</string>
+    <string name="ln_node_detail_offer">Offer</string>
+    <string name="ln_node_detail_ln_address">Lightningアドレス</string>
+    <string name="ln_node_copy_invoice">Invoiceをコピー</string>
+    <string name="ln_node_copy_offer">Offerをコピー</string>
+    <string name="ln_node_copy_recipient">受取人をコピー</string>
+    <string name="ln_node_status_succeeded">成功</string>
+    <string name="ln_node_status_failed">失敗</string>
+    <string name="ln_node_failure_reason">失敗の理由</string>
+    <string name="ln_node_copy_payment_hash">Payment Hashをコピー</string>
+    <string name="ln_node_status_connecting">接続中…</string>
+    <string name="ln_node_connection_title">Lightning Node接続</string>
+    <string name="ln_node_connection_type">接続タイプ</string>
+    <string name="ln_node_lnd_rest_hint">LND REST経由で接続します（デフォルトポート 8080）。lndconnectのQRをスキャンするか、ホスト、admin Macaroon（hex または base64）、必要に応じてTLS証明書PEMを貼り付けてください。</string>
+    <string name="ln_node_cln_rest_hint">CLNのclnrest経由で接続します（デフォルトポート 3010）。接続URLのQRをスキャンするか、ホスト、Rune、必要に応じてTLS証明書を貼り付けてください。</string>
+    <string name="ln_node_cln_tls_cert">TLS証明書 (PEM または Zeus base64)</string>
+    <string name="ln_node_nwc_hint">NWC（NIP-47）で接続します。プロバイダーのQRをスキャンするか、nostr+walletconnect:// URIを貼り付けてください。</string>
+    <string name="ln_node_host">ホスト</string>
+    <string name="ln_node_qr_scan_cd">接続QRをスキャン</string>
+    <string name="ln_node_qr_import_success">接続をインポートしました</string>
+    <string name="ln_node_qr_import_error">未対応の接続QRです - clnrest+、lndconnect、またはnostr+walletconnectの接続URLを使用してください（TLS証明書のみは不可）</string>
+    <string name="ln_node_port">ポート</string>
+    <string name="ln_node_macaroon">Macaroon</string>
+    <string name="ln_node_cln_rune">Rune</string>
+    <string name="ln_node_tls_cert">TLS証明書 (PEM)</string>
+    <string name="ln_node_nwc_uri">NWC URI</string>
+    <string name="ln_node_enable_tls">TLSを有効にする</string>
+    <string name="ln_node_insecure_ack_title">安全でない通信を許可</string>
+    <string name="ln_node_insecure_ack_desc">証明書を検証せずに認証情報を送信します。LAN専用です。</string>
+    <string name="ln_node_test_connection">接続をテスト</string>
+    <string name="ln_node_test_success_title">接続に成功しました</string>
+    <string name="ln_node_test_success_body">ノードが応答しました。このLightning Node接続を保存しますか？</string>
+    <string name="ln_node_test_success_type_format">タイプ: %1$s</string>
+    <string name="ln_node_test_success_alias_format">エイリアス: %1$s</string>
+    <string name="ln_node_test_success_network_format">ネットワーク: %1$s</string>
+    <string name="ln_node_test_success_channels_format">チャネル: %1$d</string>
+    <string name="ln_node_test_success_balance_format">残高: %1$s</string>
+    <string name="ln_node_test_success_pubkey_format">Pubkey: %1$s</string>
+    <string name="ln_node_test_success_default_name_format">名前は「%1$s」になります（ウォレット管理でいつでも変更できます）。</string>
+    <string name="ln_node_manage_rename_hint">このノードウォレットの名前を変更します。接続設定は別です。</string>
+    <string name="ln_node_wallet_name_optional">ウォレット名（任意）</string>
+    <string name="ln_node_test_success_save_prompt">接続を保存しますか？</string>
+    <string name="ln_node_test_success_save">保存</string>
+    <string name="ln_node_test_success_later">後で</string>
+    <string name="ln_node_test_phase_preparing">準備中…</string>
+    <string name="ln_node_test_phase_starting_tor">Torを起動中…</string>
+    <string name="ln_node_test_phase_waiting_tor">Torを待機中…</string>
+    <string name="ln_node_test_phase_connecting">接続中…</string>
+    <string name="ln_node_test_phase_fetching_balance">残高を取得中…</string>
+    <string name="ln_node_save">保存</string>
+    <string name="ln_node_receive_tab_invoice">Invoice</string>
+    <string name="ln_node_receive_tab_address">Lightningアドレス</string>
+    <string name="ln_node_lightning_address_title">Lightningアドレス</string>
+    <string name="ln_node_lightning_address_hint">user@domain.com</string>
+    <string name="ln_node_lightning_address_help">ノードに設定済みのLightningアドレスを使用します。受取用のQRを表示・共有するためだけに保存され、決済はノード上で行われます。</string>
+    <string name="ln_node_lightning_address_invalid">Lightningアドレスが無効です</string>
+    <string name="ln_node_lightning_address_saved">保存しました</string>
+    <string name="ln_node_lightning_address_save">保存</string>
+    <string name="ln_node_lightning_address_clear">消去</string>
+    <string name="ln_node_lightning_address_edit">編集</string>
+    <string name="ln_node_copied">コピーしました</string>
+    <string name="ln_node_new">新規</string>
+    <string name="ln_node_payment_received">Lightningで受取しました</string>
+    <string name="ln_node_send_lightning">Lightningを送金</string>
+    <string name="ln_node_payment_sent">Lightningで支払いが完了しました。</string>
+    <string name="ln_node_payment_progress_title">支払いを送信中</string>
+    <string name="ln_node_payment_progress_message">確認が完了しました。支払いをルーティング中です。</string>
+    <string name="ln_node_payment_progress_review_title">確認完了</string>
+    <string name="ln_node_payment_progress_review_detail">金額と受取人が承認されました。</string>
+    <string name="ln_node_payment_progress_route_title">ルートを検索中</string>
+    <string name="ln_node_payment_progress_route_detail">Lightning Network経由で送信中です。</string>
+    <string name="ln_node_payment_progress_settle_title">決済待ち</string>
+    <string name="ln_node_payment_progress_settle_detail">ノードが最終的な支払い結果を返します。</string>
+    <string name="ln_node_max_fee_percent">最大ルーティング手数料</string>
+    <string name="ln_node_max_fee_percent_value_format">%1$s%%</string>
+    <string name="ln_node_review_fee_label">Lightningネットワーク手数料:</string>
+    <string name="ln_node_review_payment">支払いを確認</string>
+    <string name="ln_node_not_connected">未接続</string>
+    <string name="ln_node_not_connected_hint">このウォレットにLND、CLN、NWCを設定してください。</string>
+    <string name="ln_node_setup_connection">ノードを設定</string>
+    <string name="liquid_not_connected">未接続</string>
+    <string name="liquid_not_connected_hint">ウォレットを同期してトランザクションを送信するには、Liquid Electrumサーバーに接続してください。</string>
+    <string name="liquid_status_connecting">接続中…</string>
+    <string name="liquid_connecting_hint">Liquid Electrumに接続中…</string>
+    <string name="liquid_connect_server">接続</string>
+    <string name="electrum_not_connected">未接続</string>
+    <string name="electrum_not_connected_hint">ウォレットを同期してトランザクションを送信するには、Electrumサーバーに接続してください。</string>
+    <string name="electrum_status_connecting">接続中…</string>
+    <string name="electrum_connecting_hint">Electrumに接続中…</string>
+    <string name="electrum_connect_server">接続</string>
+    <string name="electrum_configure_server">設定</string>
+    <string name="electrum_work_offline">オフラインで使用</string>
+    <string name="privacy_mode_hint_title">プライバシーモードが有効です</string>
+    <string name="privacy_mode_hint_message">残高は非表示です。プライバシーアイコンを長押しすると解除できます。</string>
+    <string name="common_copy_with_label">%1$sをコピー</string>
+    <string name="common_show_all_remaining_format">すべて表示（残り %1$d 件）</string>
+    <string name="common_show_less">表示を減らす</string>
+    <string name="editable_label_chip_add" formatted="false">+ ラベル</string>
+    <string name="spark_search_history_placeholder">ラベル、支払いID、方法、日付を検索…</string>
+    <string name="spark_loading_wallet_message">このウォレットのSparkを読み込み中です</string>
+    <string name="spark_deposit_title_received_bitcoin">Bitcoinを受取済み</string>
+    <string name="spark_deposit_status_awaiting_confirmations">3回の確認待ち</string>
+    <string name="spark_deposit_note_title">注意</string>
+    <string name="spark_deposit_note_message">オンチェーンでのSpark入金は、Spark残高に加算されるまでに3回の確認が必要です。</string>
+    <string name="spark_deposit_note_confirmed_message">確認済みのオンチェーン入金は自動的にSpark残高に加算されます。</string>
+    <string name="spark_deposit_claim_title">クレーム</string>
+    <string name="spark_deposit_claim_section_title">即時クレーム</string>
+    <string name="spark_deposit_claim_manual_needed">手動クレームが必要になる場合があります</string>
+    <string name="spark_deposit_claim_checking">即時クレームを確認中…</string>
+    <string name="spark_deposit_claim_credit">受取額</string>
+    <string name="spark_deposit_claim_fee">クレーム手数料</string>
+    <string name="spark_deposit_claim_fee_note">手数料はクレームトランザクションにより入金額から差し引かれます。</string>
+    <string name="spark_deposit_claim_estimated">推定手数料</string>
+    <string name="spark_deposit_claim_done">入金をクレームしました</string>
+    <string name="spark_deposit_claim_submitted">クレームを送信しました。決済中</string>
+    <string name="spark_deposit_claim_deferred">クレームを延期しました。自動的に再試行します</string>
+    <string name="spark_deposit_claim_early">早期クレーム</string>
+    <string name="spark_deposit_claim_standard">通常クレーム</string>
+    <string name="spark_deposit_claim_available_now">今すぐ利用可能</string>
+    <string name="spark_token_add">トークンを追加</string>
+    <string name="spark_token_id_hint" tools:ignore="Typos">トークンID（btkn1…）</string>
+    <string name="spark_token_invalid">トークンIDが無効です</string>
+    <string name="spark_token_unknown">不明なトークン - IDを確認してください</string>
+    <string name="spark_token_lookup">検索</string>
+    <string name="spark_token_use">トークンを使用</string>
+    <string name="spark_payment_id_title">支払いID</string>
+    <string name="spark_payment_id_copy_label">Spark支払いID</string>
+    <string name="spark_deposit_txid_copy_label">Spark入金トランザクションID</string>
+    <string name="spark_deposit_address_copy_label">Spark入金アドレス</string>
+    <string name="spark_received_at_copy_label">Spark受取先</string>
+    <string name="spark_recipient_copy_label">Spark宛先</string>
+    <string name="spark_payment_received">Spark受取</string>
+    <string name="spark_payment_direction_with_rail_format">%1$s %2$s</string>
+    <string name="common_fingerprint_format">フィンガープリント: %1$s</string>
+    <string name="common_derivation_path_format">派生パス: %1$s</string>
+    <string name="common_default_format">デフォルト: %1$s</string>
+    <string name="receive_share_request_title">受取リクエストを共有</string>
+    <string name="receive_no_share_app">共有できるアプリがありません</string>
+    <string name="wallet_all_layers">すべてのLayer</string>
+    <string name="send_recipients_title_format">宛先（%1$d）</string>
+    <string name="send_recipient_number_format">#%1$d</string>
+    <string name="l1_send_status_title">Bitcoinを送金中</string>
+    <string name="l1_send_status_message">確認が完了しました。Bitcoinがトランザクションを実行中です。</string>
+    <string name="l1_send_status_step_review_title">確認完了</string>
+    <string name="l1_send_status_step_review_detail">金額、受取人、手数料が承認されました。</string>
+    <string name="l1_send_status_step_sign_title">トランザクションに署名中</string>
+    <string name="l1_send_status_step_sign_detail">コインを選択してインプットに署名しています。</string>
+    <string name="l1_send_status_step_broadcast_title">トランザクションをブロードキャスト中</string>
+    <string name="l1_send_status_step_broadcast_detail">署名済みトランザクションをネットワークに送信しています。</string>
+    <string name="send_estimated_vbytes_format">(%1$s vB)</string>
+    <string name="coin_control_selected_summary_format">%1$d 件選択 - %2$s</string>
+    <string name="swap_coin_control_utxo_badge_format">UTXO（%1$d）</string>
+    <string name="all_addresses_keychain_index_format">%1$s #%2$d</string>
+    <string name="import_multisig_wizard_hint">Multisig ウィザードで Multisig ウォレットをインポート</string>
+    <string name="import_multisig_open_wizard">Multisig ウィザードを開く</string>
+    <string name="psbt_change_address_label">お釣りアドレス</string>
+    <string name="psbt_change_not_mine_warning">お釣りがこのウォレットのものではありません - ブロードキャストしないでください</string>
+    <string name="wallet_address_type_legacy_title">Legacy</string>
+    <string name="wallet_address_type_segwit_title">SegWit</string>
+    <string name="wallet_address_type_nested_segwit_title">Nested SegWit</string>
+    <string name="wallet_address_type_nested_segwit_short_title">Nested</string>
+    <string name="wallet_address_type_taproot_title">Taproot</string>
+    <string name="wallet_address_type_legacy_description">Legacyアドレスは1で始まります</string>
+    <string name="wallet_address_type_segwit_description">Native SegWitアドレスはbc1qで始まります</string>
+    <string name="wallet_address_type_nested_segwit_description">Nested SegWit アドレスは 3 で始まります</string>
+    <string name="wallet_address_type_taproot_description">Taprootアドレスはbc1pで始まります</string>
+    <string name="wallet_auto_name_watch_format">ウォッチ %1$s</string>
+    <string name="wallet_auto_name_key_format">キー %1$s</string>
+    <string name="wallet_electrum_seed_variant_standard">Standard</string>
+    <string name="wallet_electrum_seed_variant_segwit">Segwit</string>
+    <string name="import_seed_invalid_line">%1$s: %2$s%3$s</string>
+    <string name="import_qr_parse_error">QRコードを読み取れませんでした</string>
+    <!-- Generated UI localization strings. -->
+    <string name="loc_ed3bf7b5" formatted="false">アドレス</string>
+    <string name="loc_aefc2317" formatted="false">UTXO</string>
+    <string name="loc_7378b4ca" formatted="false">ロックされたウォレットを開くにはPINまたは生体認証を設定してください</string>
+    <string name="loc_0039435a" formatted="false">ここでは生体認証ロックを利用できません</string>
+    <string name="loc_5a6ca12a" formatted="false">ウォレットロックを無効化</string>
+    <string name="loc_4d44286e" formatted="false">ウォレットのロックを解除</string>
+    <string name="loc_b1d09d26" formatted="false">ウォレットロックを解除するには認証してください</string>
+    <string name="loc_b543e2d2" formatted="false">このウォレットを開くには認証してください</string>
+    <string name="loc_51bac044" formatted="false">キャンセル</string>
+    <string name="transaction_history_hide_title">履歴から消去しますか？</string>
+    <string name="transaction_history_hide_message">このトランザクションをローカル履歴から消去します。復元するにはシードフレーズを再インポートする必要があります。</string>
+    <string name="transaction_history_hide_confirm">消去</string>
+    <string name="transaction_history_hide_all_content_description">トランザクション履歴をすべて消去</string>
+    <string name="transaction_history_hide_all_title">履歴をすべて消去しますか？</string>
+    <string name="transaction_history_hide_all_ack">トランザクション履歴全体が消去されることを理解しました</string>
+    <string name="transaction_history_hide_all_confirm">すべて消去</string>
+    <string name="loc_54947bc7" formatted="false">トランザクションを送信しました</string>
+    <string name="loc_a10f1671" formatted="false">ウォレットをエクスポートしました</string>
+    <string name="loc_c5473c1d" formatted="false">ラベルをエクスポートしました</string>
+    <string name="loc_a70e9a3b" formatted="false">ラベルをインポートしました</string>
+    <string name="loc_a0665acf" formatted="false">代替トランザクションをブロードキャストしました</string>
+    <string name="loc_84d585b7" formatted="false">CPFPトランザクションをブロードキャストしました</string>
+    <string name="loc_331c24c8" formatted="false">トランザクションはウォレットに転送されました</string>
+    <string name="loc_38a633d4" formatted="false">Liquidトランザクションを送信しました</string>
+    <string name="loc_932fd4d9" formatted="false">スワップ完了</string>
+    <string name="loc_1b2f100c" formatted="false">ウォレットのアクティビティを更新しました</string>
+    <string name="loc_a11d4b84" formatted="false">Bitcoinを受信しました</string>
+    <string name="loc_0ab66fae" formatted="false">受取</string>
+    <string name="loc_7cf79a48" formatted="false">Liquidを受信しました</string>
+    <string name="loc_c79ab944" formatted="false">サーバー設定を開く</string>
+    <string name="loc_197cebf2" formatted="false">Bitcoin</string>
+    <string name="loc_22236665" formatted="false">Liquid</string>
+    <string name="loc_d2c0aec0" formatted="false">閉じる</string>
+    <string name="loc_9071098c" formatted="false">アプリをロック</string>
+    <string name="loc_cdfc6e09" formatted="false">戻る</string>
+    <string name="loc_dd3795ad" formatted="false">メニュー</string>
+    <string name="loc_268af6fe" formatted="false">Torを起動中</string>
+    <string name="loc_066df953" formatted="false">接続中</string>
+    <string name="loc_98469a16" formatted="false">接続済み</string>
+    <string name="loc_82e9d0dd" formatted="false">切断済み</string>
+    <string name="loc_ba113750" formatted="false">エクスポートするラベルがありません</string>
+    <string name="loc_45e5d14f" formatted="false">エクスポートに失敗しました</string>
+    <string name="loc_9efb1540" formatted="false">インポートされたラベルはありません</string>
+    <string name="loc_4be4f258" formatted="false">インポートに失敗しました</string>
+    <string name="loc_e440bb19" formatted="false">先にPINまたは生体認証を設定</string>
+    <string name="loc_e95ede4f" formatted="false">デュレス設定に失敗しました</string>
+    <string name="loc_629b9e5b" formatted="false">不明</string>
+    <string name="loc_pset_title" formatted="false">PSETを作成</string>
+    <string name="loc_pset_creating" formatted="false">PSETを作成中…</string>
+    <string name="loc_pset_combining" formatted="false">署名をインポート中…</string>
+    <string name="loc_pset_broadcasting" formatted="false">トランザクションをブロードキャスト中…</string>
+    <string name="loc_pset_export_step" formatted="false">ステップ1: 未署名PSETをエクスポート</string>
+    <string name="loc_pset_export_hint" formatted="false">Jadeで署名するためにPSETをスキャンまたは保存します。</string>
+    <string name="loc_pset_import_step" formatted="false">ステップ2: 署名済みPSETをインポート</string>
+    <string name="loc_pset_import_hint" formatted="false">署名済みPSETをスキャン、読み込み、または貼り付けます。</string>
+    <string name="loc_pset_scan_qr" formatted="false">QRをスキャン</string>
+    <string name="loc_pset_load_file" formatted="false">ファイルを読み込む</string>
+    <string name="loc_pset_confirm_title" formatted="false">ブロードキャストを確認</string>
+    <string name="loc_pset_confirm_hint" formatted="false">ブロードキャスト前に詳細を確認してください。</string>
+    <string name="loc_pset_create_failed" formatted="false">PSETの作成に失敗しました</string>
+    <string name="loc_pset_saved" formatted="false">PSETを保存しました</string>
+    <string name="loc_pset_save_failed" formatted="false">PSETの保存に失敗しました</string>
+    <string name="loc_pset_read_failed" formatted="false">ファイルの読み込みに失敗しました</string>
+    <string name="loc_pset_copied" formatted="false">PSETをコピーしました</string>
+    <string name="loc_pset_paste_title" formatted="false">署名済みPSETを貼り付け</string>
+    <string name="loc_pset_paste_hint" formatted="false">署名者からbase64 PSETを貼り付けます。</string>
+    <string name="loc_pset_paste_placeholder" formatted="false">cHNldP8…</string>
+    <string name="loc_pset_review" formatted="false">PSETを確認</string>
+    <string name="loc_pset_qr_unavailable" formatted="false">JadeファームウェアはまだQRによるPSET署名に対応していません。</string>
+    <string name="loc_b2ef417b" formatted="false">フル同期を実行中</string>
+    <string name="loc_fe7aca52" formatted="false">アドレスを検出中…</string>
+    <string name="loc_a999bfe2" formatted="false">フル同期を開始中…</string>
+    <string name="loc_890d7574" formatted="false">金額</string>
+    <string name="loc_33b64233" formatted="false">Sats</string>
+    <string name="loc_fb52d8a9" formatted="false">QRを準備中…</string>
+    <string name="loc_e1041b50" formatted="false">どこかをタップして閉じる</string>
+    <string name="loc_df16eb23" formatted="false">QRをタップして拡大</string>
+    <string name="loc_ef73e5ab" formatted="false">拡大QRコード</string>
+    <string name="loc_416323aa" formatted="false">QRコード - タップで拡大</string>
+    <string name="loc_59b2cdc5" formatted="false">QRコードをスキャン</string>
+    <string name="loc_e287255d" formatted="false">クリップボードにコピーしました</string>
+    <string name="loc_a269638f" formatted="false">拒否</string>
+    <string name="loc_bcb6fe62" formatted="false">ウォレット管理</string>
+    <string name="loc_dc73d3bf" formatted="false">Electrumサーバー</string>
+    <string name="loc_1c33c293" formatted="false">設定</string>
+    <string name="loc_2f73501f" formatted="false">Layer 2</string>
+    <string name="protocols_title">プロトコル</string>
+    <string name="loc_3cedb797" formatted="false">セキュリティ</string>
+    <string name="loc_db888836" formatted="false">バックアップ / 復元</string>
+    <string name="loc_74350de7" formatted="false">アプリについて</string>
+    <string name="loc_c434ec51" formatted="false">Ibis Wallet</string>
+    <string name="loc_514da0a5" formatted="false">ラベルを削除</string>
+    <string name="loc_943c89b7" formatted="false">手数料率</string>
+    <string name="loc_9384ed0d" formatted="false">sats</string>
+    <string name="loc_82c7cb6e" formatted="false">手数料見積もりの読み込みに失敗しました</string>
+    <string name="loc_f22813ad" formatted="false">カスタム</string>
+    <string name="loc_aedd48eb" formatted="false">sat/vB</string>
+    <string name="loc_b67a01a5" formatted="false">Layer 1</string>
+    <string name="loc_85a12a5f" formatted="false">スワップ</string>
+    <string name="loc_301a5b91" formatted="false">受取済み</string>
+    <string name="loc_1af68597" formatted="false">送金済み</string>
+    <string name="loc_1b684325" formatted="false">保留中</string>
+    <string name="loc_03b82433" formatted="false">Lightning</string>
+    <string name="loc_fd030147" formatted="false">閲覧専用アドレス</string>
+    <string name="loc_24d8d452" formatted="false">シードフレーズ</string>
+    <string name="loc_27bd3430" formatted="false">ロック</string>
+    <string name="loc_f08db23b" formatted="false">フル同期</string>
+    <string name="loc_2bb3e26c" formatted="false">ソースコード</string>
+    <string name="loc_98b3744d" formatted="false">GitHubで機能リクエストやバグ報告</string>
+    <string name="loc_7a3f1c9e" formatted="false">寄付</string>
+    <string name="loc_a0ce08ad" formatted="false">受取</string>
+    <string name="loc_47fbfb16" formatted="false">お釣り</string>
+    <string name="loc_d975cc26" formatted="false">使用済み</string>
+    <string name="loc_c87ab105" formatted="false">アドレスQRコード</string>
+    <string name="loc_6e2afb3f" formatted="false">QRコード</string>
+    <string name="loc_03a0fd9e" formatted="false">アドレスまたはラベルを検索</string>
+    <string name="loc_2470de02" formatted="false">消去</string>
+    <string name="loc_e3f2267c" formatted="false">一致するアドレスがありません</string>
+    <string name="loc_a735a217" formatted="false">アドレスがありません</string>
+    <string name="loc_c72e1beb" formatted="false">さらに20件表示</string>
+    <string name="loc_822c6f45" formatted="false">ラベルを入力</string>
+    <string name="loc_f55495e0" formatted="false">保存</string>
+    <string name="loc_98f4c3f7" formatted="false">QRを表示</string>
+    <string name="loc_c2f3561d" formatted="false">アドレス</string>
+    <string name="loc_ed8814bc" formatted="false">コピー</string>
+    <string name="loc_63492662" formatted="false">残高</string>
+    <string name="loc_f299c1b4" formatted="false">トランザクション</string>
+    <string name="loc_ba1d1a3c" formatted="false">使用可能</string>
+    <string name="loc_63722213" formatted="false">フリーズ済み</string>
+    <string name="loc_ff1e339d" formatted="false">アドレス、ラベル、金額、txid、outpointを検索</string>
+    <string name="loc_4bb9e286" formatted="false">UTXOがありません</string>
+    <string name="loc_3a296c42" formatted="false">一致するUTXOがありません</string>
+    <string name="loc_f1076a8d" formatted="false">UTXOを凍結しました</string>
+    <string name="loc_e1b46fb6" formatted="false">UTXOの凍結を解除しました</string>
+    <string name="loc_b6b10bfe" formatted="false">アドレスをコピーしました</string>
+    <string name="loc_0fddb7b5" formatted="false">Outpointをコピーしました</string>
+    <string name="loc_4ab75d7f" formatted="false">確認済み</string>
+    <string name="loc_cafbbb4a" formatted="false">Outpoint</string>
+    <string name="loc_543e40ca" formatted="false">フリーズ解除</string>
+    <string name="loc_413df12c" formatted="false">フリーズ</string>
+    <string name="loc_074195f3" formatted="false">送金</string>
+    <string name="loc_ab83811b" formatted="false">バックアップを作成</string>
+    <string name="loc_d46d2b20" formatted="false">ウォレット、ラベル、サーバー設定、一般設定を含むアプリ全体のバックアップを作成します。セキュリティ設定は含まれません。</string>
+    <string name="loc_385cd49a" formatted="false">バックアップ</string>
+    <string name="loc_39bc3b1b" formatted="false">バックアップを復元</string>
+    <string name="loc_2e285bfe" formatted="false">アプリ全体のバックアップを復元し、内容を確認して、復元する項目を選択します。セキュリティ設定は除外されます。</string>
+    <string name="loc_486a1663" formatted="false">復元</string>
+    <string name="loc_4218f43b">ibis-full-backup-%1$s.json</string>
+    <string name="loc_3713e18d" formatted="false">ファイルを保存する前に、エクスポート内容を正確に確認してください。</string>
+    <string name="loc_59c793f0" formatted="false">ウォレット</string>
+    <string name="loc_7be7ccdc" formatted="false">利用可能なウォレットがありません</string>
+    <string name="loc_8652a19f" formatted="false"> (閲覧のみ)</string>
+    <string name="loc_794971b5" formatted="false">サーバー設定</string>
+    <string name="loc_85611d13" formatted="false">ElectrumとLiquidのサーバー設定</string>
+    <string name="loc_19da05f8" formatted="false">アプリ全体の設定</string>
+    <string name="loc_97b9282b" formatted="false">通知、外部サービスなど…</string>
+    <string name="loc_f8b82c65" formatted="false">保護</string>
+    <string name="loc_f6dc0e2f" formatted="false">バックアップファイルを暗号化</string>
+    <string name="loc_c4d81c53" formatted="false">パスワードで保護</string>
+    <string name="loc_e8f2c91a" formatted="false">暗号化されていないバックアップにはシードフレーズが平文で含まれます</string>
+    <string name="loc_ccb42483" formatted="false">パスワード</string>
+    <string name="loc_04ab6415" formatted="false">隠す</string>
+    <string name="loc_923c763f" formatted="false">表示</string>
+    <string name="loc_08201b2b" formatted="false">パスワードを確認</string>
+    <string name="loc_46e1da73" formatted="false">8文字以上</string>
+    <string name="loc_3df88eb4" formatted="false">パスワードが一致しません</string>
+    <string name="loc_7fdce75b" formatted="false">保存先を選択</string>
+    <string name="loc_d3414c88" formatted="false">保存先を変更</string>
+    <string name="loc_3ff4bdf5" formatted="false">エクスポートを確認</string>
+    <string name="loc_628698a5" formatted="false">エクスポートする前に、バックアップの詳細全体を確認してください。</string>
+    <string name="loc_90d7bedf" formatted="false">保存先</string>
+    <string name="loc_aee23349">%1$d件を選択中</string>
+    <string name="loc_b27d0727" formatted="false">ラベル</string>
+    <string name="loc_32b19599">%1$d 件を含む</string>
+    <string name="loc_803f13e3" formatted="false">サーバー設定</string>
+    <string name="loc_1bb1df5e" formatted="false">含まれる</string>
+    <string name="loc_481063e5" formatted="false">除外</string>
+    <string name="loc_daee1794" formatted="false">アプリ設定</string>
+    <string name="loc_14e0d86b" formatted="false">暗号化</string>
+    <string name="loc_9f448218" formatted="false">接続済み</string>
+    <string name="loc_13f11ba3" formatted="false">オフ</string>
+    <string name="loc_452013a2" formatted="false">エクスポート</string>
+    <string name="loc_166a5cb9" formatted="false">バックアップの解析に失敗しました</string>
+    <string name="loc_6bf29789" formatted="false">アプリ全体のバックアップを選択し、復元内容を確認します。セキュリティ設定は常にスキップされます。</string>
+    <string name="loc_bf2f67a0" formatted="false">バックアップファイルを選択</string>
+    <string name="loc_5948f994" formatted="false">バックアップファイルを変更</string>
+    <string name="loc_adf2a8dd" formatted="false">選択したファイル</string>
+    <string name="loc_2cad992e" formatted="false">ファイル</string>
+    <string name="loc_0b03f2c9" formatted="false">エクスポート済み</string>
+    <string name="loc_13027ae4" formatted="false">バックアップの内容を読み込み中…</string>
+    <string name="loc_81d0b469" formatted="false">暗号化バックアップ</string>
+    <string name="loc_0d70bfed" formatted="false">このバックアップは暗号化されています。内容を表示するにはパスワードを入力してください。</string>
+    <string name="loc_1cdedba2" formatted="false">バックアップパスワード</string>
+    <string name="loc_0edc6bdd" formatted="false">バックアップのロックを解除</string>
+    <string name="loc_92a1890d" formatted="false">このバックアップにウォレットがありません</string>
+    <string name="loc_564855d0" formatted="false">バックアップにラベルがありません</string>
+    <string name="loc_3e366498" formatted="false">このバックアップには含まれていません</string>
+    <string name="loc_524d0edf" formatted="false">同じシードの既存ウォレットはスキップされます。セキュリティ設定は復元されません。</string>
+    <string name="loc_990bb023" formatted="false">プライバシー表示の切り替え</string>
+    <string name="loc_8c195a44" formatted="false">同期</string>
+    <string name="loc_a397da3c" formatted="false">クイック受取</string>
+    <string name="loc_60129540" formatted="false">QRをスキャン</string>
+    <string name="loc_fc29713a" formatted="false">ウォレットがありません</string>
+    <string name="loc_2311c49c" formatted="false">開始するにはウォレットを追加してください</string>
+    <string name="loc_c2677517" formatted="false">ウォレットを追加</string>
+    <string name="loc_f61cc0f6" formatted="false">トランザクション</string>
+    <string name="loc_ea6a9a53" formatted="false">スワップをフィルター</string>
+    <string name="loc_dda0ea3a" formatted="false">検索を閉じる</string>
+    <string name="loc_b35cde91" formatted="false">検索</string>
+    <string name="loc_0177e398" formatted="false">ラベル、アドレス、txid、日付を検索…</string>
+    <string name="loc_1ed8a5e9" formatted="false">トランザクション履歴を読み込み中…</string>
+    <string name="loc_1817b4ae" formatted="false">ウォレットを同期中…</string>
+    <string name="loc_c4bda1e4" formatted="false">残高の準備ができました。トランザクションはまもなく表示されます。</string>
+    <string name="loc_6998e348" formatted="false">同期が完了すると最近のアクティビティが表示されます。</string>
+    <string name="loc_167ce23f" formatted="false">一致するトランザクションがありません</string>
+    <string name="loc_a317d3d8" formatted="false">トランザクションはまだありません</string>
+    <string name="loc_9febfd40" formatted="false">別の検索語を試してください</string>
+    <string name="loc_2aebf14e" formatted="false">同期後にここへトランザクションが表示されます</string>
+    <string name="loc_54c6a9a6" formatted="false">さらにトランザクションを読み込み中…</string>
+    <string name="loc_c5f386a2" formatted="false">古い履歴を読み込み中、新しいアクティビティから表示しています。</string>
+    <string name="loc_0ee47e3c" formatted="false">さらに表示</string>
+    <string name="loc_8fd877da" formatted="false">受取アドレスのQR</string>
+    <string name="loc_ec64ef5e" formatted="false">Layer 2が必要です</string>
+    <string name="loc_7821917a" formatted="false">このLiquid閲覧のみウォレットを表示するにはLayer 2を有効にしてください。</string>
+    <string name="loc_a48e1208" formatted="false">設定を開く</string>
+    <string name="loc_c6f76248" formatted="false">SideSwap</string>
+    <string name="loc_37a5c459" formatted="false">Bitcoin入金アドレス</string>
+    <string name="loc_53204016" formatted="false">Liquid入金アドレス</string>
+    <string name="loc_8f9ee8e6" formatted="false">Liquid宛先アドレス</string>
+    <string name="loc_a6feda9e" formatted="false">Bitcoin宛先アドレス</string>
+    <string name="loc_98c5fbdc" formatted="false">トランザクション詳細</string>
+    <string name="loc_222c0de6" formatted="false">自己送金</string>
+    <string name="loc_3dae8142" formatted="false">手数料を引き上げ (RBF)</string>
+    <string name="loc_51321a45" formatted="false">手数料を引き上げ (CPFP)</string>
+    <string name="loc_7f958245" formatted="false">トランザクションをキャンセル (RBF)</string>
+    <string name="loc_7cac602a" formatted="false">ステータス</string>
+    <string name="loc_13e398d0" formatted="false">トランザクションID</string>
+    <string name="loc_ad35e265" formatted="false">コピーしました</string>
+    <string name="loc_b47edf23" formatted="false">受取アドレス</string>
+    <string name="loc_eaf579ea" formatted="false">受取人</string>
+    <string name="loc_1a2e163b" formatted="false">（自己送金）</string>
+    <string name="loc_f3a4dab2" formatted="false">アドレスをコピー</string>
+    <string name="loc_a28f34b2" formatted="false">お釣りの返送先</string>
+    <string name="loc_90d5f46b" formatted="false">お釣りアドレスをコピー</string>
+    <string name="loc_f72cc482" formatted="false">ネットワーク手数料</string>
+    <string name="loc_cf667fec" formatted="false">ラベル</string>
+    <string name="loc_f02e2a46" formatted="false">スワップ詳細</string>
+    <string name="loc_36648ad9" formatted="false">スワップの詳細を折りたたむ</string>
+    <string name="loc_511b58c0" formatted="false">スワップの詳細を展開</string>
+    <string name="loc_1598922a" formatted="false">SideSwap注文ID</string>
+    <string name="loc_3e5cd869" formatted="false">スワップID</string>
+    <string name="loc_d5ff2eb5" formatted="false">スワップ入金アドレス</string>
+    <string name="loc_907247e2" formatted="false">スワップ宛先アドレス</string>
+    <string name="loc_245027bd" formatted="false">返金先アドレス</string>
+    <string name="loc_9c1c9375" formatted="false">エラー</string>
+    <string name="loc_3a15e5cd" formatted="false">Tor Browserが必要</string>
+    <string name="loc_71c1fcab" formatted="false">onionリンクを表示するにはTor Browserが必要です。PlayストアまたはF-Droidからインストールしてください。</string>
+    <string name="loc_92f9c847" formatted="false">トランザクションをキャンセル</string>
+    <string name="loc_f5040eb4" formatted="false">より高い手数料でこのトランザクションを置き換え（RBF）</string>
+    <string name="loc_987ca029" formatted="false">確認を早めるため高額手数料の子トランザクションを作成（CPFP）</string>
+    <string name="loc_a3190b21" formatted="false">すべての資金を自分のウォレットまたはカスタムアドレスに戻します。元の手数料より高い手数料が必要です。</string>
+    <string name="loc_9f80cab8" formatted="false">Bitcoinアドレスを入力</string>
+    <string name="loc_85507fe1" formatted="false">現在のトランザクション:</string>
+    <string name="loc_ca3e4dcf" formatted="false">代替トランザクション:</string>
+    <string name="loc_e5455471" formatted="false">リダイレクトトランザクション:</string>
+    <string name="loc_42ccefb2" formatted="false">子トランザクション (CPFP):</string>
+    <string name="loc_4aade885" formatted="false">子トランザクション手数料</string>
+    <string name="loc_c5f55bb2" formatted="false">追加コスト</string>
+    <string name="loc_9081b0e6" formatted="false">ウォレットのすべてのUTXOを統合します</string>
+    <string name="loc_534e1eb2" formatted="false">残高不足</string>
+    <string name="loc_ee7df965" formatted="false">カスタム宛先アドレス</string>
+    <string name="loc_a18fd453" formatted="false">Bitcoinアドレス</string>
+    <string name="loc_30261319" formatted="false">資金はこのBitcoinアドレスに転送されます。</string>
+    <string name="loc_0c054d47" formatted="false">手数料を引き上げ</string>
+    <string name="loc_1e89ceb8" formatted="false">エクスプローラー</string>
+    <string name="loc_f07d5799" formatted="false">ブロックエクスプローラーで開く</string>
+    <string name="loc_89bab973" formatted="false">手動ブロードキャスト</string>
+    <string name="loc_7177b2f3" formatted="false">rawトランザクションhexまたは完全な署名済みPSBTを貼り付け</string>
+    <string name="loc_e1614c61" formatted="false">注意: ハードウェアウォレットのトリムされた署名済みPSBTはここで失敗する場合があります。 </string>
+    <string name="loc_a5e83581" formatted="false">ファイルを読み込む</string>
+    <string name="loc_d893f956" formatted="false">ブロードキャストするにはElectrumサーバーに接続してください</string>
+    <string name="loc_1900fe56" formatted="false">ブロードキャスト</string>
+    <string name="loc_caad9ed8" formatted="false">トランザクションをブロードキャストしました</string>
+    <string name="loc_e934eeef" formatted="false">Txidをコピー</string>
+    <string name="loc_b94b1995" formatted="false">サーバーを削除</string>
+    <string name="loc_3dbe79b1" formatted="false">削除</string>
+    <string name="loc_aab4007b" formatted="false">Electrumサーバー</string>
+    <string name="loc_cc38cb35" formatted="false">保存済みサーバー</string>
+    <string name="loc_98016440" formatted="false">切断時に自動切り替え</string>
+    <string name="loc_e43bcbe8" formatted="false">接続が切れたら次のサーバーを試す</string>
+    <string name="loc_e46232fe" formatted="false">サーバーを追加</string>
+    <string name="loc_c89a3806" formatted="false">Tor</string>
+    <string name="loc_8d4cd2b4" formatted="false">現在のサーバー</string>
+    <string name="loc_bb72c083" formatted="false">接続</string>
+    <string name="loc_4f674841" formatted="false">切断</string>
+    <string name="loc_3cf29f70" formatted="false">名前:</string>
+    <string name="loc_e85c4517" formatted="false">サーバーを編集</string>
+    <string name="loc_77caa9b0" formatted="false">アドレス:</string>
+    <string name="loc_475e06fd" formatted="false">ポート:</string>
+    <string name="loc_9d53bbd5" formatted="false">ソフトウェア:</string>
+    <string name="loc_c641697a" formatted="false">ブロック:</string>
+    <string name="loc_11c5bc85" formatted="false">接続に失敗しました</string>
+    <string name="server_test_button" formatted="false">接続をテスト</string>
+    <string name="server_test_testing" formatted="false">テスト中...</string>
+    <string name="server_test_connecting" formatted="false">接続中...</string>
+    <string name="server_test_connected" formatted="false">接続済み</string>
+    <string name="server_test_certificate_pending" formatted="false">初回接続時に証明書の承認が必要です</string>
+    <string name="server_test_certificate_changed" formatted="false">証明書が変更されました - 接続前に確認してください</string>
+    <string name="server_test_tor_unavailable" formatted="false">Tor の準備ができていません - Tor を有効にして再試行してください</string>
+    <string name="loc_aad3c3b2" formatted="false">サーバーを設定</string>
+    <string name="loc_00ad5135" formatted="false">ドラッグして並べ替え</string>
+    <string name="loc_4cb2f934" formatted="false">有効</string>
+    <string name="loc_21077124" formatted="false">編集</string>
+    <string name="loc_10c5a9ae" formatted="false">起動中</string>
+    <string name="loc_51851e0f" formatted="false">スタンバイ</string>
+    <string name="loc_d2f190c7" formatted="false">自動管理</string>
+    <string name="loc_eff04021" formatted="false">サーバーを編集</string>
+    <string name="loc_fe11d138" formatted="false">名前</string>
+    <string name="loc_597532ba" formatted="false">自分のサーバー</string>
+    <string name="loc_0899b645" formatted="false">サーバーアドレス</string>
+    <string name="loc_0db390f1" formatted="false">electrum.example.com</string>
+    <string name="loc_e3a3f2f2" formatted="false">ポート</string>
+    <string name="loc_d83b7198" formatted="false">ポートは1〜65535の範囲で指定してください</string>
+    <string name="loc_a8fc5dd4" formatted="false">SSL/TLSを使用</string>
+    <string name="loc_209e3dd7" formatted="false">接続を暗号化</string>
+    <string name="loc_9f89304e" formatted="false">更新</string>
+    <string name="loc_6227ec5e" formatted="false">ウォレットを生成</string>
+    <string name="loc_748eece4" formatted="false">ウォレットの詳細</string>
+    <string name="loc_6e9ddcf4" formatted="false">ウォレット名</string>
+    <string name="loc_3213841a" formatted="false">アドレスタイプ</string>
+    <string name="loc_e3b008f1" formatted="false">シードフレーズを生成</string>
+    <string name="loc_0c25a130" formatted="false">シードフレーズ</string>
+    <string name="loc_5d00536d" formatted="false">コピーしました</string>
+    <string name="loc_fceb7ead" formatted="false">シードフレーズをコピー</string>
+    <string name="loc_7c63b77c" formatted="false">シードフレーズを再生成</string>
+    <string name="loc_77aacbaf" formatted="false">シードフレーズはバックアップ済みです</string>
+    <string name="loc_20a1d916" formatted="false">詳細</string>
+    <string name="loc_729b34d2" formatted="false">折りたたむ</string>
+    <string name="loc_b47e7391" formatted="false">展開</string>
+    <string name="loc_75923525" formatted="false">BIP39 Passphrase</string>
+    <string name="loc_e8a4f395" formatted="false">パスフレーズを入力</string>
+    <string name="loc_01fca34c" formatted="false">カスタム派生パス</string>
+    <string name="loc_e81bc2a8" formatted="false">ウォレットを作成</string>
+    <string name="loc_a34ad456" formatted="false">12単語</string>
+    <string name="loc_4e15e68f" formatted="false">24語</string>
+    <string name="loc_74b37443" formatted="false">Liquid Descriptorのペアが無効です。統合されたct(…) Descriptor、または一致する/0/*と/1/*のペアを貼り付けてください。</string>
+    <string name="loc_a8d202fe" formatted="false">Liquid Descriptorが無効です。</string>
+    <string name="loc_964abaa1" formatted="false">チェックサムが無効です</string>
+    <string name="loc_6dfe3462" formatted="false">Multisig</string>
+    <string name="loc_c821b501" formatted="false">Liquid_WatchOnly</string>
+    <string name="loc_aeabc606" formatted="false">ウォレットをインポート</string>
+    <string name="loc_9ae2cb2b" formatted="false">インポート</string>
+    <string name="import_field_title">Seed Phrase、キー、アドレス</string>
+    <string name="loc_f986ec47" formatted="false">BIP39シード、Electrumシード、WIF秘密鍵、xpub/zpub、Descriptor、アドレス</string>
+    <string name="loc_d5fabbff" formatted="false">JSONウォレットのエクスポートを検出しました</string>
+    <string name="loc_c43dbb42" formatted="false">Liquid CT Descriptorを検出しました</string>
+    <string name="loc_26b5e032" formatted="false">鍵のオリジン付き出力Descriptor</string>
+    <string name="loc_c329d1ef" formatted="false">出力Descriptorを検出しました</string>
+    <string name="loc_c8579cd6" formatted="false">キーオリジン付きの閲覧のみウォレット</string>
+    <string name="loc_9dec0f67" formatted="false">閲覧のみウォレット</string>
+    <string name="loc_517ece75" formatted="false">WIF秘密鍵を検出しました</string>
+    <string name="loc_85e5fba3" formatted="false">拡張秘密鍵</string>
+    <string name="loc_e7f0104f" formatted="false">有効なBIP39シードフレーズ</string>
+    <string name="loc_9589b41e" formatted="false">ローカル署名者</string>
+    <string name="loc_d271ea89" formatted="false">BIP39 Passphrase（任意）</string>
+    <string name="loc_a7557fbf" formatted="false">マスターフィンガープリントを設定</string>
+    <string name="loc_161165a5" formatted="false">8桁の16進数である必要があります</string>
+    <string name="loc_894dedef" formatted="false">カスタムギャップリミット</string>
+    <string name="loc_a016ef65" formatted="false">Liquid閲覧のみウォレットをインポート</string>
+    <string name="loc_5ab1fed3" formatted="false">鍵をインポート</string>
+    <string name="loc_255d09fd" formatted="false">Multisigウォレット</string>
+    <string name="loc_7999830a" formatted="false">設定または鍵をインポート</string>
+    <string name="loc_1db77587" formatted="false">または</string>
+    <string name="loc_380cec3b" formatted="false">秘密鍵をスイープ</string>
+    <string name="loc_acfc8aab" formatted="false">使用</string>
+    <string name="loc_1bdca9b7" formatted="false">Liquidトランザクションを絞り込む</string>
+    <string name="loc_ce31119b" formatted="false">Lightningトランザクションをフィルター</string>
+    <string name="loc_2fd2faaa" formatted="false">このウォレットのLiquidを読み込み中です</string>
+    <string name="loc_09d663eb" formatted="false">トランザクションIDをコピー</string>
+    <string name="loc_06d539e7" formatted="false">受取人アドレスをコピー</string>
+    <string name="loc_5fd82ed8" formatted="false">Invoice</string>
+    <string name="loc_58267a45" formatted="false">ソース</string>
+    <string name="loc_b2a432e9" formatted="false">タイムアウトブロック高</string>
+    <string name="loc_fd2abe42" formatted="false">Bitcoinファンディングアドレス</string>
+    <string name="loc_948bf4a1" formatted="false">Liquidスワップ入金アドレス</string>
+    <string name="loc_869ffe29" formatted="false">Lightningを受け取る</string>
+    <string name="loc_da2e3020" formatted="false">生成中…</string>
+    <string name="loc_fb85740c" formatted="false">ウォレットがありません</string>
+    <string name="loc_53ae02a5" formatted="false">新規</string>
+    <string name="loc_2ec7b25e" formatted="false">共有</string>
+    <string name="loc_ebbd9745" formatted="false">受取リクエストを共有</string>
+    <string name="loc_c5ff4e34" formatted="false">ラベルを入力</string>
+    <string name="loc_171555e8" formatted="false">ラベルを保存しました</string>
+    <string name="loc_2b196e9d" formatted="false">QRに埋め込む</string>
+    <string name="loc_de610209" formatted="false">Invoiceを作成中…</string>
+    <string name="loc_a1329beb" formatted="false">Invoiceをコピー</string>
+    <string name="loc_739b859d" formatted="false">支払いを受信しました！</string>
+    <string name="loc_777771dd" formatted="false">新規Invoice</string>
+    <string name="loc_91a0293c" formatted="false">Invoiceを生成</string>
+    <string name="loc_5c96cb11" formatted="false">すべてのアドレス</string>
+    <string name="loc_8bc041b3" formatted="false">すべてのUTXO</string>
+    <string name="loc_c5f4423b" formatted="false">Invoiceを作成</string>
+    <string name="loc_1c8c54ce" formatted="false">ラベルを入力</string>
+    <string name="loc_982772df" formatted="false">Invoiceに埋め込む</string>
+    <string name="loc_cddf2d76" formatted="false">送金 </string>
+    <string name="loc_972e5de0" formatted="false">L-BTCを送金</string>
+    <string name="loc_002b1ce2" formatted="false">コインコントロール</string>
+    <string name="loc_fcc11f52" formatted="false">複数</string>
+    <string name="send_multi_sequential_note">各宛先は個別の支払いです（1つのトランザクションではありません）。</string>
+    <string name="send_multi_progress_format">%1$d/%2$d件を送金中…</string>
+    <string name="send_multi_done_format">%1$d/%2$d件を送金しました</string>
+    <string name="send_multi_partial_format">%1$d/%2$d件を送金しました（%3$d件失敗）</string>
+    <string name="send_multi_ark_only">複数モードはArkアドレスのみに対応しています</string>
+    <string name="send_multi_spark_only">複数モードはSparkアドレスのみに対応しています</string>
+    <string name="spark_send_token_spark_only">トークン送金はSparkアドレスのみに対応しています</string>
+    <string name="send_multi_need_two">宛先を2件以上追加してください</string>
+    <string name="send_multi_ark_address_hint">Arkアドレス</string>
+    <string name="send_multi_spark_address_hint">Sparkアドレス</string>
+    <string name="loc_8a1057a2" formatted="false">タップしてLiquidの受取人を追加</string>
+    <string name="loc_d98e9517" formatted="false">タップして受取人を編集</string>
+    <string name="loc_4622d13c" formatted="false">Liquidアドレス</string>
+    <string name="loc_277e2626" formatted="false">利用可能</string>
+    <string name="loc_a53b6469" formatted="false">最大</string>
+    <string name="loc_642fdbfc" formatted="false">例: Aliceへの支払い</string>
+    <string name="loc_81f5c0cf" formatted="false">トランザクションを確認</string>
+    <string name="loc_149818bf" formatted="false">デフォルト: 0.1 sat/vB</string>
+    <string name="loc_41389778" formatted="false">手数料を見積もり中…</string>
+    <string name="loc_b86dbd12" formatted="false">トランザクションプレビューを作成中…</string>
+    <string name="loc_ebed1e21" formatted="false">返金アドレス</string>
+    <string name="loc_895ab1d4" formatted="false">送金先</string>
+    <string name="loc_d19e8dd8" formatted="false">送金中:</string>
+    <string name="loc_e09d7895" formatted="false">お釣り:</string>
+    <string name="loc_03eece5a" formatted="false">合計</string>
+    <string name="loc_65759a78" formatted="false">支払先</string>
+    <string name="loc_42429685" formatted="false">Lightningアドレス</string>
+    <string name="loc_2944f33c" formatted="false">使用するUTXOを選択</string>
+    <string name="loc_27833d8a" formatted="false">すべて選択</string>
+    <string name="loc_4340d39b" formatted="false">すべて消去</string>
+    <string name="loc_e17307d1" formatted="false">未選択</string>
+    <string name="loc_bdedd2ce" formatted="false">未確認のUTXOは設定で無効になっています</string>
+    <string name="loc_b01f4f95" formatted="false">完了</string>
+    <string name="loc_6f2c1806" formatted="false">削除</string>
+    <string name="loc_ba974c5f" formatted="false">金額 (sats)</string>
+    <string name="loc_399e8a9a" formatted="false">金額 (BTC)</string>
+    <string name="loc_a4657728" formatted="false">+ 受取人を追加</string>
+    <string name="loc_fea7157d" formatted="false">推定手数料</string>
+    <string name="loc_2b1af52a" formatted="false">残り</string>
+    <string name="loc_57cf7ca4" formatted="false">送金中…</string>
+    <string name="loc_30e230be" formatted="false">Lightningの支払いを送信しました</string>
+    <string name="loc_666a54bd" formatted="false">Lightningの支払いに失敗しました</string>
+    <string name="loc_23424238" formatted="false">保留中の支払い</string>
+    <string name="loc_c52f86d9" formatted="false">ファンディングTxid</string>
+    <string name="loc_ae042255" formatted="false">手数料</string>
+    <string name="loc_35ab2ae5" formatted="false">Liquidサーバー</string>
+    <string name="loc_4c1a268a" formatted="false">自分のLiquidサーバー</string>
+    <string name="loc_b68a3a98" formatted="false">blockstream.info</string>
+    <string name="loc_364b0d65" formatted="false">試行回数が多すぎます</string>
+    <string name="loc_0a18f141" formatted="false">PINが正しくありません</string>
+    <string name="loc_bf4a5bdb" formatted="false">ロック解除PINを入力</string>
+    <string name="loc_cabf9832" formatted="false">続行するには認証してください</string>
+    <string name="loc_d00009b0" formatted="false">生体認証を使用</string>
+    <string name="loc_3dd7ffa7" formatted="false">C</string>
+    <string name="loc_922337f3" formatted="false">生体認証</string>
+    <string name="loc_3d1100cc" formatted="false">バックスペース</string>
+    <string name="loc_6d48b5d9" formatted="false">ロック解除</string>
+    <string name="loc_b6f847eb" formatted="false">閲覧のみウォレットを削除</string>
+    <string name="loc_9f4e5e7c" formatted="false">ウォレットを削除</string>
+    <string name="loc_4f49447d" formatted="false">ウォレット設定</string>
+    <string name="loc_7b07ecad" formatted="false">マスターフィンガープリント</string>
+    <string name="loc_aea21c85" formatted="false">例: 73c5da0a</string>
+    <string name="loc_39921dc5" formatted="false">8桁の16進数である必要があります</string>
+    <string name="loc_37540690" formatted="false">8桁の16進数</string>
+    <string name="loc_aeb83a33" formatted="false">Liquidギャップリミット</string>
+    <string name="loc_80575606" formatted="false">セキュリティ警告</string>
+    <string name="loc_f9a99af0" formatted="false">シードフレーズはウォレットを復元する唯一の手段です。これを入手した第三者は資金を盗むことができます。</string>
+    <string name="loc_f2415d81" formatted="false">理解しました</string>
+    <string name="loc_b5f801e0" formatted="false">すべてのアドレスを再スキャンしてトランザクションを探します。トランザクションが見つからない場合やバックアップ復元後に使用してください。</string>
+    <string name="loc_027001ed" formatted="false">生成</string>
+    <string name="loc_ddfe3fc8" formatted="false">ウォレットがありません</string>
+    <string name="loc_7bc49729" formatted="false">ウォレット</string>
+    <string name="loc_384d3cf0" formatted="false">ラベルのインポート/エクスポート</string>
+    <string name="loc_c16e7ad7" formatted="false">スコープ</string>
+    <string name="loc_60c57977" formatted="false">BIP 329 (.jsonl)</string>
+    <string name="loc_bbb17663" formatted="false">QRを非表示</string>
+    <string name="loc_66008e32" formatted="false">拡張公開鍵</string>
+    <string name="loc_8ca7adae" formatted="false">監視アドレス</string>
+    <string name="loc_bf0bb69f" formatted="false">Liquid Descriptor</string>
+    <string name="loc_3e248346" formatted="false">Multisig Descriptor</string>
+    <string name="loc_85a65da2" formatted="false">鍵素材を表示</string>
+    <string name="loc_f0f54738" formatted="false">何を表示しますか？</string>
+    <string name="loc_e109877e" formatted="false">秘密鍵 (WIF)</string>
+    <string name="key_material_extended_private_key" formatted="false">拡張秘密鍵</string>
+    <string name="key_material_extended_private_key_label" formatted="false">拡張秘密鍵</string>
+    <string name="key_material_local_signing_keys_format">この端末の署名鍵 (%1$d)</string>
+    <string name="loc_c4a5346c" formatted="false">秘密鍵</string>
+    <string name="loc_0d4e6f81" formatted="false">アドレス</string>
+    <string name="loc_ad04894c" formatted="false">戻る</string>
+    <string name="loc_795ed2a1" formatted="false">クリップボードは30秒後に自動的に消去されます。</string>
+    <string name="loc_2282451b" formatted="false">ラベル (BIP 329)</string>
+    <string name="loc_1959e119" formatted="false">PSBTを作成</string>
+    <string name="loc_b6d2470a" formatted="false">PSBTを作成中…</string>
+    <string name="loc_e44c4bc5" formatted="false">PSBTを結合中…</string>
+    <string name="loc_aa3edbf6" formatted="false">ファイルを保存</string>
+    <string name="loc_02e71d7c" formatted="false">PSBTをコピー</string>
+    <string name="loc_4203f666" formatted="false">宛先</string>
+    <string name="loc_a413cd58" formatted="false">ステップ2: 署名済みPSBTをインポート</string>
+    <string name="loc_85833e18" formatted="false">ブロードキャスト用の署名済みPSBTをスキャンまたは読み込んでください。</string>
+    <string name="loc_5d97579c" formatted="false">貼り付け</string>
+    <string name="loc_61673a2c" formatted="false">ブロードキャストするにはElectrumに接続してください</string>
+    <string name="loc_5a0b70fc" formatted="false">PSBTの作成に失敗しました</string>
+    <string name="loc_c1c941b3" formatted="false">ブロードキャストを確認</string>
+    <string name="loc_3d3785e2" formatted="false">署名済みトランザクションを受信しました。確認してブロードキャストしてください。</string>
+    <string name="loc_f45861d1" formatted="false">トランザクションをブロードキャスト</string>
+    <string name="loc_ea6d758a" formatted="false">署名済みトランザクションを貼り付け</string>
+    <string name="loc_07fafe3b" formatted="false">署名済みPSBTのBase64または生のトランザクションhexを貼り付け</string>
+    <string name="loc_460573b5" formatted="false">署名済みPSBTまたはrawトランザクションhex</string>
+    <string name="loc_389db675" formatted="false">送信</string>
+    <string name="loc_f8155e77" formatted="false">QRの明るさ</string>
+    <string name="loc_4126d5db" formatted="false">Bitcoinを受け取る</string>
+    <string name="loc_a06704d8" formatted="false">アプリロック</string>
+    <string name="loc_b2481aa2" formatted="false">指紋または顔認証を使用</string>
+    <string name="loc_3e2ca137" formatted="false">この端末では利用できません</string>
+    <string name="loc_4355b799" formatted="false">PINコード</string>
+    <string name="loc_599c7d5f" formatted="false">ロックタイマー</string>
+    <string name="security_lock_timing_when_minimized">最小化時</string>
+    <string name="security_lock_timing_on_screen_off">画面オフ時</string>
+    <string name="security_lock_timing_after_1_min">1分後</string>
+    <string name="security_lock_timing_after_5_min">5分後</string>
+    <string name="wallet_notification_locked_title">Ibis Wallet</string>
+    <string name="wallet_notification_locked_body">アプリを開いて表示</string>
+    <string name="loc_6e64c96f" formatted="false">PINパッドをランダム化</string>
+    <string name="loc_b68140bc" formatted="false">デュレスウォレット</string>
+    <string name="loc_a1d57483" formatted="false">有効にするにはPINまたは生体認証を設定</string>
+    <string name="loc_96e7526f" formatted="false">先にウォレットを追加してください</string>
+    <string name="loc_f6649c50" formatted="false">PINはデコイウォレットを解除します</string>
+    <string name="loc_10bf1589" formatted="false">自動消去</string>
+    <string name="loc_4e19a59a" formatted="false">失敗回数</string>
+    <string name="loc_3bbee4d1" formatted="false">PINの入力失敗後にすべてのアプリデータを消去</string>
+    <string name="loc_560ec39d" formatted="false">有効化するにはPINコードを設定</string>
+    <string name="loc_bd14b437" formatted="false">クロークモード</string>
+    <string name="loc_127261f8" formatted="false">電卓として偽装</string>
+    <string name="loc_72808e02" formatted="false">再起動後にアプリアイコンが変わります</string>
+    <string name="loc_5d688c9a" formatted="false">電卓アプリの背後にIbisを隠す</string>
+    <string name="loc_714c3012" formatted="false">スクリーンショットを無効化</string>
+    <string name="loc_0d6a729c" formatted="false">スクリーンショットとアプリのプレビューをブロック</string>
+    <string name="security_clear_clipboard_title">クリップボードを消去</string>
+    <string name="security_clear_clipboard_subtitle_off">クリップボード消去の設定</string>
+    <string name="security_clear_clipboard_when_on_lock">ロック時</string>
+    <string name="security_clear_clipboard_when_on_app_close">アプリ終了時</string>
+    <string name="security_clear_clipboard_when_on_lock_and_close">ロック時とアプリ終了時</string>
+    <string name="security_clear_clipboard_when_minimized">最小化時</string>
+    <string name="loc_3139ebdd" formatted="false">クロークモードを無効化しますか？</string>
+    <string name="loc_aa09917b" formatted="false">再起動後、アプリアイコンはIbis Walletに戻ります。ホーム画面のショートカットを再追加する必要がある場合があります。</string>
+    <string name="loc_80f874cd" formatted="false">無効化</string>
+    <string name="loc_2a9da994" formatted="false">再起動が必要</string>
+    <string name="loc_28441b9b" formatted="false">再起動</string>
+    <string name="loc_2dc29d4d" formatted="false">後で</string>
+    <string name="loc_4b582481" formatted="false">デュレスウォレットを無効化しますか？</string>
+    <string name="loc_cd305fb8" formatted="false">デコイウォレットは削除されます。</string>
+    <string name="loc_5e0c0f5b" formatted="false">自動消去を有効化しますか？</string>
+    <string name="loc_f40ccd04" formatted="false">有効化</string>
+    <string name="loc_f7b9c073" formatted="false">PINの入力失敗が繰り返されると、すべてのウォレットデータが完全に消去されます。電卓のコード入力は回数制限のみで、消去の対象外です。この操作は元に戻せません。</string>
+    <string name="loc_5ed5bb5d" formatted="false">シードフレーズがバックアップされていることを確認してください。バックアップがないと、資金は永久に失われます。</string>
+    <string name="loc_c47ba42d" formatted="false">セキュリティを無効にしますか？</string>
+    <string name="loc_38a084fc" formatted="false">この端末にアクセスできる人は誰でもアプリを開けるようになります。ウォレットのシークレットはセッションラップを使用せず、端末の暗号化のみに依存します。</string>
+    <string name="loc_40a878b7" formatted="false">PINを作成</string>
+    <string name="loc_c3d36da0" formatted="false">PINを確認</string>
+    <string name="loc_c3c70203" formatted="false">確認のためPINをもう一度入力</string>
+    <string name="loc_e6b56697" formatted="false">デュレスPINを作成</string>
+    <string name="loc_66399ff4" formatted="false">デュレスPINを確認</string>
+    <string name="loc_e624c41d" formatted="false">生体認証ロック解除を実行するには、ロック画面のPINパッドで\'C\'を押してください</string>
+    <string name="loc_ad46d69f" formatted="false">デコイウォレットの設定</string>
+    <string name="loc_d9194d2d" formatted="false">シードのソース</string>
+    <string name="loc_47bc3f78" formatted="false">デコイシードフレーズ</string>
+    <string name="loc_16bd0da2" formatted="false">BIP39シード、Electrumシード、WIF秘密鍵、xpub/zpub、またはアドレス</string>
+    <string name="loc_396e66e1" formatted="false">ハードウェアウォレットの PSBT 互換性を高めるため、マスターフィンガープリントを設定します。</string>
+    <string name="loc_189d09c6" formatted="false">デュレスウォレットを有効化</string>
+    <string name="loc_a274c658" formatted="false">Bitcoinを送金</string>
+    <string name="loc_2e7d2d6a" formatted="false">タップして受取人を追加</string>
+    <string name="loc_905c0d07" formatted="false">Bitcoinを送金するには先にウォレットを追加してください</string>
+    <string name="loc_35504dec" formatted="false">PSBT を作成</string>
+    <string name="loc_b85ab17d" formatted="false">宛先</string>
+    <string name="loc_8ffa41a4" formatted="false">手数料、インプット、お釣りを計算中…</string>
+    <string name="loc_a870ad41" formatted="false">Bitcoinマイナー手数料:</string>
+    <string name="loc_56459d9d" formatted="false">PSBTを作成</string>
+    <string name="loc_d515634f" formatted="false">PSBTを確認</string>
+    <string name="loc_8c7cfb7b" formatted="false">トランザクションを承認</string>
+    <string name="loc_01940fd6" formatted="false">一般</string>
+    <string name="loc_d654b827" formatted="false">ウォレット残高をsatsで表示</string>
+    <string name="loc_781eebac" formatted="false">ウォレットの金額をbitcoinで表示</string>
+    <string name="loc_e762ab0b" formatted="false">Android設定でNFCをオンにしてください</string>
+    <string name="loc_03cc7c45" formatted="false">NFC読み取りのみを有効にする</string>
+    <string name="loc_7e8f0b30" formatted="false">NFCの読み取り + 共有を有効化</string>
+    <string name="loc_0708218f" formatted="false">未確認の資金を使用</string>
+    <string name="loc_35cb0c66" formatted="false">未確認UTXOの使用を許可</string>
+    <string name="loc_ccb38171" formatted="false">NFC</string>
+    <string name="loc_db88d4ce" formatted="false">スワイプナビゲーション</string>
+    <string name="loc_23c9f3ad" formatted="false">外部サービス</string>
+    <string name="settings_rbf_title">デフォルトでRBF</string>
+    <string name="settings_rbf_subtitle">新しい送金でRBFをシグナルする</string>
+    <string name="settings_require_coin_control_title">コインコントロールを必須に</string>
+    <string name="settings_require_coin_control_subtitle">送金前にUTXO選択を必須にする</string>
+    <string name="settings_consolidate_change_title">お釣りを集約</string>
+    <string name="settings_consolidate_change_subtitle">お釣りのUTXOを優先して使用</string>
+    <string name="loc_64f10f32" formatted="false">Liquid外部サービス</string>
+    <string name="loc_31ab2a4e" formatted="false">手数料率のソース</string>
+    <string name="loc_892c0ce5" formatted="false">Tor接続済み</string>
+    <string name="loc_1a2bbf31" formatted="false">Tor接続中…</string>
+    <string name="loc_a4c47a71" formatted="false">Torを起動中…</string>
+    <string name="loc_27d8399b" formatted="false">Torエラー</string>
+    <string name="loc_d6353c61" formatted="false">Torは自動的に起動します</string>
+    <string name="loc_a688468b" formatted="false">ブロックエクスプローラー</string>
+    <string name="loc_00a426f8" formatted="false">法定通貨価格の取得元</string>
+    <string name="historical_tx_fiat_title">履歴価格を表示</string>
+    <string name="historical_tx_fiat_subtitle">トランザクション時点の価格を表示します。</string>
+    <string name="historical_tx_fiat_yadio_limit_note">Yadio.io: 365日分の履歴まで</string>
+    <string name="price_source_historical_tag">履歴あり</string>
+    <string name="tx_history_show_current_prices">現在の価格を表示</string>
+    <string name="tx_history_show_historical_prices">過去の価格を表示</string>
+    <string name="loc_a39dd5c6" formatted="false">Electrumサーバー</string>
+    <string name="loc_2a54f889" formatted="false">Electrum設定を開く</string>
+    <string name="loc_56d9acd0" formatted="false">Layer 2オプション</string>
+    <string name="loc_f1af1b9c" formatted="false">信頼されたフェデレーションサイドチェーン</string>
+    <string name="loc_eda2a508" formatted="false">Layer 2の残高をsatsで表示</string>
+    <string name="loc_e0230c8c" formatted="false">Layer 2の残高をbitcoinで表示</string>
+    <string name="loc_799c4cd6" formatted="false">SideSwap API</string>
+    <string name="loc_c7185189" formatted="false">Liquid Electrumサーバー</string>
+    <string name="loc_1c1151e0" formatted="false">Liquid Electrum設定を開く</string>
+    <string name="loc_7d880cb5" formatted="false">無効</string>
+    <string name="loc_bed05818" formatted="false">クリアネット</string>
+    <string name="settings_clearnet_or_tor">クリアネットまたはTor</string>
+    <string name="loc_c032eff3" formatted="false">カスタムサーバー</string>
+    <string name="loc_b3694f7f" formatted="false">カスタムURL</string>
+    <string name="loc_1ddabd37" formatted="false">ナビゲーションのスワイプなし</string>
+    <string name="loc_ff9f65eb" formatted="false">ウォレット間をスワイプ</string>
+    <string name="loc_6ea25f47" formatted="false">送金 / 受取</string>
+    <string name="loc_6e8be5a6" formatted="false">残高・送金・受取をスワイプで切り替え</string>
+    <string name="loc_e124e866" formatted="false">レイヤー</string>
+    <string name="loc_62840d26" formatted="false">レイヤー1とレイヤー2をスワイプで切り替え</string>
+    <string name="loc_ff1867f2" formatted="false">手数料率の取得なし</string>
+    <string name="loc_aeca6ac4" formatted="false">接続中のサーバー</string>
+    <string name="loc_060e830f" formatted="false">法定通貨価格なし</string>
+    <string name="loc_e4e0f733" formatted="false">SideSwapのスワップはありません</string>
+    <string name="loc_bcc5378e" formatted="false">ブロックエクスプローラーのリンクがありません</string>
+    <string name="loc_3822fc21" formatted="false">保存済み</string>
+    <string name="loc_cd053ef4" formatted="false">プロバイダーが無効です</string>
+    <string name="swap_api_required_title" formatted="false">スワッププロバイダー</string>
+    <string name="swap_api_required_message" formatted="false">Layer 2 オプションで SideSwap を有効にするとスワップを利用できます。</string>
+    <string name="loc_e2c90bcd" formatted="false">信頼されたペグ</string>
+    <string name="loc_6f9cca87" formatted="false">スワップはこのLiquidアドレスに送られます。</string>
+    <string name="loc_955fce50" formatted="false">スワップはこのBitcoinアドレスに送金されます。</string>
+    <string name="loc_04536bb4" formatted="false">Bitcoinアドレスが無効です</string>
+    <string name="loc_90285d1b" formatted="false">Liquidアドレスが無効です</string>
+    <string name="loc_a509369c" formatted="false">Bitcoin手数料率</string>
+    <string name="loc_78e3e750" formatted="false">Liquid手数料率</string>
+    <string name="loc_43525120" formatted="false">空欄にするとデフォルトの見積もりを使用</string>
+    <string name="loc_857c8623" formatted="false">有効な手数料率を入力してください</string>
+    <string name="loc_f2b5f4d4" formatted="false">0より大きい手数料率を入力</string>
+    <string name="loc_abb2f6d2" formatted="false">コインコントロール</string>
+    <string name="loc_47914d64" formatted="false">コインコントロール</string>
+    <string name="loc_f0100030" formatted="false">スワップ設定</string>
+    <string name="loc_19280e4e" formatted="false">送金元</string>
+    <string name="loc_979d5904" formatted="false">スワップ方向</string>
+    <string name="loc_c624cde4" formatted="false">利用可能:</string>
+    <string name="loc_dde5d7d1" formatted="false">例: ウォレットのリバランス</string>
+    <string name="loc_0094f526" formatted="false">スワッププロバイダー</string>
+    <string name="loc_ef217ee7" formatted="false">再試行</string>
+    <string name="loc_2d4a03c5" formatted="false">詳細を折りたたむ</string>
+    <string name="loc_f5276b4c" formatted="false">詳細を展開する</string>
+    <string name="loc_52f64443" formatted="false">スワップをブロードキャスト中…</string>
+    <string name="loc_9a0b9f8e" formatted="false">スワップを確認</string>
+    <string name="loc_9ff7bb31" formatted="false">スワップを準備中…</string>
+    <string name="loc_1b4f82ec" formatted="false">実際の注文を確認</string>
+    <string name="loc_020518a4" formatted="false">スワップ実行中</string>
+    <string name="loc_d0375699" formatted="false">スワップ完了</string>
+    <string name="loc_f3b88bca" formatted="false">新しいスワップ</string>
+    <string name="loc_9e5eae21" formatted="false">スワップ失敗</string>
+    <string name="loc_3e8c11e4" formatted="false">入金アドレス</string>
+    <string name="loc_ff3e9c4d" formatted="false">宛先アドレス</string>
+    <string name="loc_fff59f5b" formatted="false">閉じる</string>
+    <string name="loc_cddc8112" formatted="false">再試行</string>
+    <string name="loc_36c054ad" formatted="false">保留中のスワップ</string>
+    <string name="loc_6e01dd8a" formatted="false">保留中のスワップを折りたたむ</string>
+    <string name="loc_0a0d0a98" formatted="false">保留中のスワップを展開</string>
+    <string name="loc_65b11dc2" formatted="false">保留中のスワップを折りたたむ</string>
+    <string name="loc_02cecfdb" formatted="false">保留中のスワップを展開</string>
+    <string name="loc_cfe01156" formatted="false">このスワップ用のUTXOを指定</string>
+    <string name="loc_6ff3adfb" formatted="false">選択したL-BTC UTXOがこのスワップの資金になります。</string>
+    <string name="loc_cce909f4" formatted="false">選択したBitcoin UTXOがこのスワップの資金になります。</string>
+    <string name="loc_8a098662" formatted="false">手数料の詳細を読み込み中</string>
+    <string name="loc_e8f8806d" formatted="false">手数料の詳細を利用できません</string>
+    <string name="loc_5675a8d7" formatted="false">カストディアルスワップ、手数料が低い</string>
+    <string name="loc_85a9e0cb" formatted="false">Bitcoinファンディング手数料</string>
+    <string name="loc_c5e0700a" formatted="false">Liquidファンディング手数料</string>
+    <string name="loc_d3b3a18f" formatted="false">Liquidクレーム手数料</string>
+    <string name="loc_41bcc5c5" formatted="false">Bitcoinクレーム手数料</string>
+    <string name="loc_88bc08a6" formatted="false">SideSwapサービス手数料</string>
+    <string name="loc_5154065c" formatted="false">SideSwapによる見積もり</string>
+    <string name="loc_6203b65d" formatted="false">プロバイダーの送金手数料</string>
+    <string name="loc_00a16e52" formatted="false">手数料</string>
+    <string name="loc_7d9effcf" formatted="false">合計手数料（推定）</string>
+    <string name="swap_review_approx_fee_rate">~ %1$s %2$s</string>
+    <string name="loc_94bea00f" formatted="false">スワップを送信中…</string>
+    <string name="loc_7a4eb12d" formatted="false">スワップを確認</string>
+    <string name="loc_75935701" formatted="false">スワップの概要</string>
+    <string name="loc_a9af1b38" formatted="false">スワップ中</string>
+    <string name="loc_54da2c24" formatted="false">〜（推定）</string>
+    <string name="loc_c0b66d5a" formatted="false">スワップIDをコピー</string>
+    <string name="loc_0430ad11" formatted="false">アドレスを折りたたむ</string>
+    <string name="loc_afb3fec8" formatted="false">アドレスを展開</string>
+    <string name="loc_40fb77d1" formatted="false">スワップアドレス</string>
+    <string name="loc_3083a5d1" formatted="false">宛先アドレス</string>
+    <string name="loc_e607c9c3" formatted="false">手数料を折りたたむ</string>
+    <string name="loc_cd1ee95d" formatted="false">手数料を展開</string>
+    <string name="loc_f71ec2bd" formatted="false">スイープを確認</string>
+    <string name="loc_e0f93278" formatted="false">スイープ成功</string>
+    <string name="loc_3a47abe2" formatted="false">WIF秘密鍵を入力 (K…, L…, 5…)</string>
+    <string name="loc_b7fdd705" formatted="false">資金を受け取るBitcoinアドレス</string>
+    <string name="loc_e35ba02b" formatted="false">残高を確認</string>
+    <string name="loc_085b1404" formatted="false">資金を検出</string>
+    <string name="loc_b82175c1" formatted="false">スイープを確認</string>
+    <string name="loc_4ce2351d" formatted="false">スイープするにはElectrumサーバーに接続してください</string>
+    <string name="loc_0dd3b9b2" formatted="false">PSBTの詳細</string>
+    <string name="loc_10459bad" formatted="false">PINを使用</string>
+    <string name="loc_131fd811" formatted="false">トランザクションIDをコピーしました</string>
+    <string name="loc_20fccd71" formatted="false">利用可能な見積もりがありません</string>
+    <string name="loc_42405d7b" formatted="false">995</string>
+    <string name="loc_4374aaee" formatted="false">送金の詳細</string>
+    <string name="loc_541ee340" formatted="false">有効なBitcoinアドレス</string>
+    <string name="loc_68504b99" formatted="false">プレビューを作成中…</string>
+    <string name="loc_6b8bdd37" formatted="false">-&gt;</string>
+    <string name="loc_6bf5da9c" formatted="false">オプション</string>
+    <string name="loc_70352f41" formatted="false">00000000</string>
+    <string name="loc_85f5955f" formatted="false">Spark</string>
+    <string name="loc_87c9f231" formatted="false">デフォルトのギャップリミット。空のアドレスをスキャンする上限 (1-5000)</string>
+    <string name="loc_92b7b061">合計が利用可能残高を%1$s %2$s超過しています</string>
+    <string name="loc_9873e592" formatted="false">ラベルを入力</string>
+    <string name="loc_b1b16491" formatted="false">50001</string>
+    <string name="loc_c7246a95">パート%1$d（全%2$d）</string>
+    <string name="loc_d91923f1" formatted="false">支払いを送信中…</string>
+    <string name="spark_send_status_title">支払いを送信中</string>
+    <string name="spark_send_status_submitting">送信中…</string>
+    <string name="spark_send_status_sent_title">Spark支払いを送信しました</string>
+    <string name="spark_send_success">Sparkで支払いが完了しました。</string>
+    <string name="spark_send_status_failed_title">Spark支払いに失敗</string>
+    <string name="spark_send_status_message">確認が完了しました。Sparkが転送を実行しています。</string>
+    <string name="spark_send_status_step_review_title">確認済み</string>
+    <string name="spark_send_status_step_review_detail">金額、宛先、手数料が承認されました。</string>
+    <string name="spark_send_status_step_submit_title">Spark経由で送信中</string>
+    <string name="spark_send_status_step_submit_detail">支払いリクエストに署名して送信中です。</string>
+    <string name="spark_send_status_step_settle_title">決済を待機中</string>
+    <string name="spark_send_status_step_settle_detail">Sparkが最終的な支払い結果を返します。</string>
+    <string name="loc_daea11b1" formatted="false">マスターフィンガープリントがないと、ハードウェア署名デバイスが自分の入力やお釣りを外部のものとみなす場合があります。多くのウォレットはエクスポート時に xpub/zpub の隣に表示します。</string>
+    <string name="loc_ea3c0acf" formatted="false">Bitcoin、Spark、BOLT 11、LNURL</string>
+    <string name="balance_fee_rate_format">手数料率: %1$s sat/vB</string>
+    <string name="balance_fee_amount_format">手数料: %1$s %2$s</string>
+    <string name="balance_fee_rate_below_minimum_format">手数料率が最低値（%1$s sat/vB）を下回っています</string>
+    <string name="balance_fee_rate_higher_than_current_format">手数料率は現在値（%1$s sat/vB）より高くする必要があります</string>
+    <string name="balance_target_fee_rate_format">目標手数料率: %1$s sat/vB</string>
+    <string name="balance_cost_amount_format">%1$s: %2$s %3$s</string>
+    <string name="balance_cpfp_estimate_format">%1$s sat/vB • %2$s vB</string>
+    <string name="balance_need_fee_dust_format">必要: %1$s %2$s（手数料 + ダスト）</string>
+    <string name="balance_have_output_wallet_format">保有: %1$s %2$s（出力 + ウォレット）</string>
+    <string name="balance_insufficient_funds_available_format">残高不足（利用可能: %1$s %2$s）</string>
+    <string name="liquid_fee_sats_format">手数料: %1$s sats</string>
+    <string name="liquid_fee_rate_vbytes_format">%1$s sat/vB • %2$s vB</string>
+    <string name="liquid_source_chain_swap">BTC/L-BTCチェーンスワップ</string>
+    <string name="liquid_source_native_receive">L-BTCのネイティブ受取</string>
+    <string name="liquid_source_native_send">L-BTCのネイティブ送金</string>
+    <string name="liquid_send_status_sending">送金中…</string>
+    <string name="liquid_send_status_sending_title">Liquidを送金中</string>
+    <string name="liquid_send_status_sent_title">Liquid支払いを送信しました</string>
+    <string name="liquid_send_status_failed_title">Liquid支払いに失敗しました</string>
+    <string name="liquid_send_success">Liquidで支払いが完了しました。</string>
+    <string name="liquid_send_success_asset_format">%1$sをLiquidで送金しました。</string>
+    <string name="liquid_send_status_message">確認が完了しました。Liquidが送金を実行中です。</string>
+    <string name="liquid_send_status_step_review_title">確認完了</string>
+    <string name="liquid_send_status_step_review_detail">金額、受取人、手数料が承認されました。</string>
+    <string name="liquid_send_status_step_sending_detail">支払いリクエストに署名して送信しています。</string>
+    <string name="liquid_send_status_step_result_title">結果待ち</string>
+    <string name="liquid_send_status_step_result_detail_liquid">Liquidが最終的なトランザクション結果を返します。</string>
+    <string name="liquid_send_status_background_detail">いつでも閉じられます。支払いはバックグラウンドで継続します。</string>
+    <string name="wallet_operation_failed">ウォレット操作に失敗しました</string>
+    <string name="liquid_operation_failed">Liquidの操作に失敗しました</string>
+    <string name="biometric_prompt_authenticate">認証</string>
+    <string name="biometric_prompt_unlock_ibis_wallet">Ibis Walletのロックを解除</string>
+    <string name="biometric_prompt_verify_identity">本人確認</string>
+    <string name="biometric_prompt_access_wallet">認証してウォレットにアクセス</string>
+    <string name="send_external_origin_nfc_title">NFCで受信</string>
+    <string name="send_external_origin_link_title">リンクから開きました</string>
+    <string name="send_external_origin_message">送信前に受取人を確認してください。</string>
+    <string name="send_utxos_selected_prefix">UTXO</string>
+    <string name="security_pin_unlock_code_format">%1$d-%2$d桁のロック解除コード</string>
+    <string name="security_randomize_pin_subtitle">ロック解除時にキーパッドの数字を並べ替え</string>
+    <string name="security_enter_pin_range_format">%1$d-%2$d桁のPINを入力</string>
+    <string name="security_cloak_restart_message">アプリを再起動するとクロークモードが有効になります。\n\n電卓アプリでクロークPINを入力し、=キーを押すとロックを解除します。</string>
+    <string name="server_delete_confirmation_format">「%1$s」を削除してもよろしいですか？</string>
+    <string name="settings_spark_subtitle">信頼を最小化したステートチェーン</string>
+    <string name="settings_lightning_subtitle">トラストレスな支払いチャネル</string>
+    <string name="settings_custom_server_placeholder">http://192.168… または http://…onion</string>
+    <string name="settings_balance_date_format_title">日付形式</string>
+    <string name="settings_balance_date_format_mm_dd_yy">MM/DD/YY</string>
+    <string name="settings_balance_date_format_dd_mm_yy">DD/MM/YY</string>
+    <string name="settings_balance_date_format_month_dd_yyyy">Month DD, YYYY</string>
+    <string name="settings_balance_date_format_yyyy_mm_dd">YYYY/MM/DD</string>
+    <string name="settings_theme_title">テーマ</string>
+    <string name="settings_theme_dark">ダーク</string>
+    <string name="settings_theme_dark_description">Ibisのデフォルトテーマ</string>
+    <string name="settings_theme_amoled">AMOLED</string>
+    <string name="settings_theme_amoled_description">純黒の背景</string>
+    <string name="settings_typeface_title">書体</string>
+    <string name="settings_typeface_system">システム</string>
+    <string name="settings_typeface_system_description">Androidのデフォルトサンセリフ</string>
+    <string name="settings_typeface_atkinson_hyperlegible">Atkinson Hyperlegible</string>
+    <string name="settings_typeface_atkinson_hyperlegible_description">視認性の高いサンセリフ</string>
+    <string name="settings_typeface_open_runde">Open Runde</string>
+    <string name="settings_typeface_open_runde_description">丸みのあるアプリ書体</string>
+    <string name="settings_general_section_display">表示</string>
+    <string name="settings_general_section_transactions">トランザクション</string>
+    <string name="settings_general_section_connectivity">接続</string>
+    <string name="spark_transfer_spark_deposit_address">Spark用のBitcoin入金アドレス</string>
+    <string name="spark_transfer_enter_destination_address">Bitcoinアドレスを入力</string>
+    <string name="spark_transfer_custom_fee_rate">カスタム手数料率</string>
+    <string name="spark_transfer_enter_fee_rate">手数料率を入力</string>
+    <string name="spark_transfer_bitcoin_withdrawal_fee">Bitcoin出金手数料</string>
+    <string name="swap_unable_to_prepare">スワップを準備できません</string>
+    <string name="spark_connection_backend_label">バックエンド</string>
+    <string name="spark_connection_backend_value">管理されたSpark SDKセッション</string>
+    <string name="spark_connection_identity_label">アイデンティティ</string>
+    <string name="speed_up_error_not_connected">Electrumに接続されていません。サーバー接続を確認して再試行してください。</string>
+    <string name="speed_up_error_wallet_not_ready">ウォレットの準備ができていません。ウォレットを開き直して再試行してください。</string>
+    <string name="speed_up_error_unknown_detail">不明なエラー</string>
+    <string name="speed_up_error_rbf_tx_not_found">トランザクションがウォレットに見つかりません。同期してから、保留中のトランザクションを再度開いてください。</string>
+    <string name="speed_up_error_rbf_confirmed">トランザクションはすでに確認済みです。手数料の引き上げは未確認の間のみ機能します。</string>
+    <string name="speed_up_error_rbf_not_replaceable">このトランザクションは置換できません。RBFをシグナルしていないか、すでにmempoolで置換されています。</string>
+    <string name="speed_up_error_rbf_fee_too_low">新しい手数料率は現在のトランザクション手数料より高くする必要があります。</string>
+    <string name="speed_up_error_rbf_insufficient">高い手数料を支払うためのお釣りまたはウォレット残高が足りません。より低い手数料率を試すか、確認済み資金を待ってください。</string>
+    <string name="speed_up_error_rbf_dust">置換によりダストリミットを下回る出力が作成されます。もう少し低い手数料率を試してください。</string>
+    <string name="speed_up_error_rbf_build_failed">置換トランザクションを構築できませんでした。ウォレットを同期して再試行してください。</string>
+    <string name="speed_up_error_rbf_sign_failed">置換トランザクションに署名できませんでした。</string>
+    <string name="speed_up_error_rbf_broadcast_rejected">ネットワークが置換トランザクションを拒否しました。より高い手数料率を試すか、元のトランザクションがすでに確認済みでないか同期して確認してください。</string>
+    <string name="send_error_stale_inputs">インプットは使用済みです。同期中 - もう一度お試しください。</string>
+    <string name="speed_up_error_rbf_generic">RBFに失敗しました: %1$s</string>
+    <string name="speed_up_error_cpfp_no_outputs">このトランザクションに使用可能な出力がありません。すでに使用済み（別のCPFPなど）か、確認済みの可能性があります。</string>
+    <string name="speed_up_error_cpfp_parent_not_found">親トランザクションがウォレットに見つかりません。同期して再試行してください。</string>
+    <string name="speed_up_error_cpfp_confirmed">親トランザクションはすでに確認済みです。CPFPは未確認の間のみ機能します。</string>
+    <string name="speed_up_error_cpfp_insufficient">CPFP手数料に必要な資金が足りません。手数料率を下げるか、ウォレットの確認済み残高を待ってください。</string>
+    <string name="speed_up_error_cpfp_insufficient_detailed">CPFPに必要な資金が足りません: 利用可能 %1$s BTC、必要 %2$s BTC。</string>
+    <string name="speed_up_error_cpfp_dust">CPFPのお釣り出力がダストリミットを下回ります。より低い手数料率を使用してください。</string>
+    <string name="speed_up_error_cpfp_build_failed">CPFP子トランザクションを構築できませんでした。ウォレットを同期して再試行してください。</string>
+    <string name="speed_up_error_cpfp_broadcast_rejected">ネットワークがCPFPトランザクションを拒否しました。より高い手数料率を試すか、同期して再試行してください。</string>
+    <string name="speed_up_error_cpfp_generic">CPFPに失敗しました: %1$s</string>
+    <string name="security_spend_pin_title">送金PIN</string>
+    <string name="pin_recovery_prompt">以前の PIN 変更が完了していません。前の PIN を入力してウォレットを復元してください。</string>
+    <string name="security_spend_pin_subtitle">送金前にロック解除PINを要求</string>
+    <string name="security_spend_pin_prompt">PINを入力して送金を確認</string>
+    <string name="security_biometric_spend_confirm_title">送金の確認</string>
+    <string name="security_biometric_spend_confirm_subtitle">送金前に生体認証を要求</string>
+    <string name="security_biometric_spend_prompt_title">送金を確認</string>
+    <string name="security_biometric_spend_prompt_subtitle">認証して署名とブロードキャスト</string>
+    <string name="security_disable_biometric_title">生体認証を無効にしますか？</string>
+    <string name="security_disable_biometric_message">PINロックは有効のままです。この端末から生体認証のロックを解除します。</string>
+    <string name="security_disable_pin_title">PINコードを無効にしますか？</string>
+    <string name="security_disable_pin_message">生体認証が唯一の解除方法になります。認証できない場合や端末の登録が変わった場合、ウォレットはバックアップからのみ復元できます。</string>
+    <string name="security_disable_pin_biometric_subtitle">認証して生体認証を唯一の解除方法にする</string>
+    <string name="security_view_key_material_pin_prompt">PINを入力して鍵情報を表示</string>
+    <string name="security_view_key_material_biometric_subtitle">認証して鍵情報を表示</string>
+    <string name="security_duress_section_title">デュレス</string>
+    <string name="security_wipe_pin_title">消去PIN</string>
+    <string name="security_wipe_pin_subtitle">PINを入力してアプリの全データを消去</string>
+    <string name="security_wipe_pin_subtitle_with_cloak">ロック画面または電卓（=）で全データを消去</string>
+    <string name="security_wipe_pin_enable_title">消去PINを有効にしますか？</string>
+    <string name="security_wipe_pin_enable_message">ロック画面で入力するとアプリの全データを消去する特別なPINです。クロークモードでは電卓に入力して=を押します。</string>
+    <string name="security_wipe_pin_disable_title">消去PINを無効にしますか？</string>
+    <string name="security_wipe_pin_disable_message">消去PINはロック画面や電卓からデータを消去しなくなります。</string>
+    <string name="security_wipe_pin_create_title">消去PINを作成</string>
+    <string name="security_wipe_pin_confirm_title">消去PINを確認</string>
+    <string name="security_wipe_pin_mismatch">PINが一致しません。もう一度お試しください</string>
+    <string name="security_wipe_pin_must_differ_unlock">ロック解除PINと異なる必要があります</string>
+    <string name="security_wipe_pin_must_differ_duress">デュレスPINと異なる必要があります</string>
+    <string name="security_wipe_pin_must_differ_wipe">消去PINと異なる必要があります</string>
+    <string name="security_wipe_pin_must_differ_cloak">電卓のロック解除PINと異なる必要があります</string>
+    <string name="security_wipe_pin_cloak_hint">クロークモードでは、このPINを電卓に入力して=を押すと消去します</string>
+    <string name="security_wipe_pin_requires_pin">PINロックが必要です</string>
+    <string name="security_cloak_setup_title">ロック解除PINを設定</string>
+    <string name="security_cloak_confirm_title">ロック解除PINを確認</string>
+    <string name="security_cloak_setup_unlock_hint">このPINを電卓に入力し、=を押すとロックを解除します。</string>
+    <string name="security_cloak_setup_wipe_hint">消去PINが有効な場合、そのPINを入力して=を押すとアプリの全データを消去します。</string>
+    <string name="security_cloak_enabled_with_wipe_subtitle">=でロック解除、または消去PINですべてのデータを消去</string>
+    <string name="quick_receive_address_title">受取アドレス</string>
+    <!-- End generated UI localization strings. -->
+    <string name="ark_title">Ark</string>
+    <string name="ark_quick_receive_title">Arkアドレス</string>
+    <string name="ark_balance_pending_refresh_format">リフレッシュ待ち: %1$s</string>
+    <string name="ark_balance_pending_boarding_format">ボーディング待ち: %1$s</string>
+    <string name="ark_balance_pending_exit_format">エグジット待ち: %1$s</string>
+    <string name="ark_balance_pending_format">保留中: %1$s</string>
+    <string name="ark_balance_pending_send_format">送信待ち: %1$s</string>
+    <string name="ark_balance_pending_offboard_format">出金待ち: %1$s</string>
+    <string name="ark_history_empty">Ark履歴はまだありません</string>
+    <string name="ark_send_destination_hint">Bitcoin、Ark、BOLT 11、BOLT 12、またはLNURL</string>
+    <string name="ark_send_success">Arkで支払いが完了しました。</string>
+    <string name="ark_send_onchain_fee_note">オンチェーン送金は、確認画面に表示されるASPの手数料見積もりを使用します。</string>
+    <string name="ark_send_status_title">支払いを送信中</string>
+    <string name="ark_send_status_submitting">送信中…</string>
+    <string name="ark_send_status_sent_title">Ark支払いを送信しました</string>
+    <string name="ark_send_status_failed_title">Ark支払いに失敗しました</string>
+    <string name="ark_send_input_not_spendable">支払いに失敗しました - 資金はもう使用できません。同期済み - 再試行してください。</string>
+    <string name="ark_send_status_message">確認が完了しました。Arkが送金を実行中です。</string>
+    <string name="ark_send_status_step_review_title">確認完了</string>
+    <string name="ark_send_status_step_review_detail">金額、受取人、手数料が承認されました。</string>
+    <string name="ark_send_status_step_submit_title">Ark経由で送信中</string>
+    <string name="ark_send_status_step_submit_detail">支払いリクエストに署名して送信しています。</string>
+    <string name="ark_send_status_step_settle_title">決済待ち</string>
+    <string name="ark_send_status_step_settle_detail">Arkが最終的な支払い結果を返します。</string>
+    <string name="ark_transfer_needs_electrum">ArkとLayer 1間の送金にはElectrumに接続してください</string>
+    <string name="settings_ark_subtitle">信頼を最小化したVTXO</string>
+    <string name="settings_ark_external_services_title">Ark外部サービス</string>
+    <string name="settings_ark_auto_delegated_refresh_title">自動リフレッシュ</string>
+    <string name="ark_manage_tab_refresh">リフレッシュ</string>
+    <string name="ark_manage_tab_backup">バックアップ</string>
+    <string name="ark_manage_tab_exit">退出</string>
+    <string name="ark_exit_title">一方的退出</string>
+    <string name="ark_exit_history_title">一方的退出</string>
+    <string name="ark_exit_claim_history_title">退出クレーム</string>
+    <string name="ark_exit_starting">退出トランザクションを準備してブロードキャスト中…</string>
+    <string name="ark_exit_started_title">退出を開始しました · %1$d VTXO</string>
+    <string name="ark_lifecycle_title">VTXOを管理</string>
+    <string name="ark_refresh_action">リフレッシュ</string>
+    <string name="ark_refresh_quote">手動リフレッシュ</string>
+    <string name="ark_refresh_all">すべてリフレッシュ</string>
+    <string name="ark_refresh_confirm">リフレッシュを確認</string>
+    <string name="ark_ln_receive_fee_format">受取手数料 %1$s（クレーム時に差し引かれます）</string>
+    <string name="ark_exit_start">選択分を退出</string>
+    <string name="ark_exit_start_all">すべて退出</string>
+    <string name="ark_exit_confirm_action">退出を開始</string>
+    <string name="ark_refresh_new_title">リフレッシュ</string>
+    <string name="ark_vtxo_expiry_now_short">まもなく期限切れ</string>
+    <string name="ark_refresh_no_outputs">使用可能な出力がありません</string>
+    <string name="ark_refresh_auto_short">VTXOの期限切れ約144ブロック前に自動リフレッシュします。このウォレットが開いている間のみ実行されます。手数料が5000 satsを超える場合は自動リフレッシュをスキップします。</string>
+    <string name="ark_refresh_review_outputs">出力</string>
+    <string name="ark_refresh_review_mode">モード</string>
+    <string name="ark_refresh_review_block">スケジュールされたブロック</string>
+    <string name="ark_refresh_review_fee">手数料</string>
+    <string name="ark_refresh_mode_scheduled">スケジュール済み</string>
+    <string name="ark_refresh_mode_next_round">次のラウンド</string>
+    <string name="ark_refresh_next_round_note">次のASPラウンドで実行されます。</string>
+    <string name="ark_refresh_next_round_interval_format">次のASPラウンドで実行されます（約 %1$d 分ごと）。</string>
+    <string name="ark_refresh_scheduled_title">リフレッシュをスケジュールしました</string>
+    <string name="ark_refresh_scheduled_body">ブロック %1$d にスケジュールしました。Arkが自動的に完了します。</string>
+    <string name="ark_refresh_submitted_title">リフレッシュを送信しました</string>
+    <string name="ark_refresh_round_failed">Arkのラウンドが失敗しました。確認して更新を再試行してください。</string>
+    <string name="ark_vtxo_state_locked">ラウンド待ち</string>
+    <string name="ark_vtxo_state_boarding_pending">ボーディング待ち</string>
+    <string name="ark_error_send_preview_timeout">送金プレビューがタイムアウトしました</string>
+    <string name="ark_exit_claim">クレーム</string>
+    <string name="ark_exit_claim_quote">クレームを確認</string>
+    <string name="ark_exit_claim_confirm">クレームをブロードキャスト</string>
+    <string name="ark_exit_claimable_format">%1$d クレーム可能 · %2$s</string>
+    <string name="ark_exit_destination_hint">Bitcoinクレームアドレス</string>
+    <string name="ark_exit_claim_fee_rate_hint">手数料率 sat/vB（空欄 = 自動）</string>
+    <string name="ark_exit_asp_note">ASP が消失した場合のみ使用してください。</string>
+    <string name="ark_exit_warning">ASPが消失した場合にArk資金をオンチェーンで復元します。自分が管理するBitcoinアドレスに資金を移動しますが、数ブロックかかり、オンチェーン手数料が発生します。</string>
+    <string name="ark_exit_active_format">%1$d 保留中 · %2$s</string>
+    <string name="ark_exit_ready_to_broadcast">ブロードキャスト準備完了</string>
+    <string name="ark_exit_waiting_short">確認待ち</string>
+    <string name="ark_exit_review_broadcast">ブロードキャストを確認</string>
+    <string name="ark_exit_review_title">退出を確認</string>
+    <string name="ark_exit_broadcast_review_title">ブロードキャストを確認</string>
+    <string name="ark_exit_broadcast_action">ブロードキャスト</string>
+    <string name="ark_exit_broadcasting">ブロードキャスト中…</string>
+    <string name="ark_exit_review_funds">退出中</string>
+    <string name="ark_exit_review_count">VTXO</string>
+    <string name="ark_exit_review_fee">推定手数料</string>
+    <string name="ark_exit_review_total_fee">ブロードキャスト手数料</string>
+    <string name="ark_exit_review_claim_fee">クレーム手数料</string>
+    <string name="ark_exit_fee_calculating">計算中…</string>
+    <string name="ark_exit_review_required">必要な手数料資金</string>
+    <string name="ark_exit_review_total_estimate">必要な追加資金</string>
+    <string name="ark_exit_review_available">利用可能資金</string>
+    <string name="ark_exit_emergency_fee_unfundable">退出ブロードキャスト手数料の見積もりには、利用可能な確認済みオンチェーン資金を超える資金が必要です。</string>
+    <string name="ark_exit_fee_requirement_note">手数料は退出するVTXOではなく、確認済みのオンチェーン残高から支払われます。不足している場合は、ArkのBTCアドレスに入金して確認を待ってください。</string>
+    <string name="ark_exit_backup_ack_warning">退出中は最新のデータベースバックアップを保持してください。シードフレーズだけでは進行中の退出を復元できません。</string>
+    <string name="ark_exit_backup_ack_check">リスクを了承します</string>
+    <string name="ark_exit_review_eta">完了まで</string>
+    <string name="ark_exit_review_irreversible">開始すると退出が登録され、ブロードキャスト前ならキャンセルできます。ブロードキャスト後は取り消せません。</string>
+    <string name="ark_exit_fee_unavailable">利用不可</string>
+    <string name="ark_exit_claim_review_title">クレームを確認</string>
+    <string name="ark_exit_no_outputs">使用可能な出力がありません</string>
+    <string name="ark_expired_required_status">期限切れVTXO - リフレッシュまたは退出</string>
+    <string name="ark_refresh_expired_note">期限切れVTXOは、スイープされる前なら協調リフレッシュに提出できます。ラウンドが拒否した場合は退出を使用してください。</string>
+    <string name="ark_open_lifecycle">VTXO / 退出</string>
+    <string name="ark_refresh_exit_button">VTXO</string>
+    <string name="ark_refresh_required_title">VTXOリフレッシュ</string>
+    <string name="ark_refresh_required_status">リフレッシュ期限</string>
+    <string name="ark_refresh_required_status_soon">リフレッシュ推奨</string>
+    <string name="ark_refresh_required_message">%1$d 個のVTXOがリフレッシュ期限です。期限切れまでまだ約144ブロックあります。ASPが繰り越せるうちに今すぐリフレッシュしてください。</string>
+    <string name="ark_refresh_required_message_soon">%1$d 個のVTXOはまもなくリフレッシュすることをおすすめします%2$s。これは任意の約72ブロック前の通知です。期限に達した後も、期限切れまで約144ブロックあります。</string>
+    <string name="ark_refresh_required_confirm">リフレッシュを開く</string>
+    <string name="ark_refresh_required_dismiss">後で</string>
+    <string name="ark_refresh_vtxo_pending_round">リフレッシュ待ち - 次のラウンド</string>
+    <string name="ark_refresh_vtxo_pending_scheduled">リフレッシュ待ち - ブロック %1$d</string>
+    <string name="ark_refresh_review_tip">チェーン先端</string>
+    <string name="ark_refresh_completed">VTXOのリフレッシュ完了</string>
+    <string name="ark_refresh_failed_format">VTXOのリフレッシュに失敗しました: %1$s</string>
+    <string name="ark_lifecycle_complete">完了</string>
+    <string name="ark_lifecycle_working">処理中…</string>
+    <string name="ark_refresh_working_body">ASPに送信中です。次のArkラウンドの待機には1分ほどかかる場合があります…</string>
+    <string name="ark_mailbox_recovery_completed">メールボックス復元完了</string>
+    <string name="ark_mailbox_recovery_no_report">メールボックス復元は実行されませんでした。フル同期を再試行してください。</string>
+    <string name="ark_mailbox_recovery_not_applied">メールボックスはVTXOを復元しましたが、表示されませんでした。フル同期を再試行してください。</string>
+    <string name="ark_mailbox_recovery_scan_failed">復元スキャンに失敗しました - 資金が欠けている可能性があります。フル同期を再試行してください。</string>
+    <string name="ark_mailbox_rescan_action">メールボックスを再スキャン</string>
+    <string name="ark_mailbox_rescan_subtitle">不足資金がないかASPメールボックスを確認します。</string>
+    <string name="ark_mailbox_rescan_result_title">前回のメールボックス再スキャン</string>
+    <string name="ark_mailbox_rescan_blocked">リフレッシュ、退出、または入金の進行中は再スキャンできません。</string>
+    <string name="ark_rebuild_session_action">セッションを再構築</string>
+    <string name="ark_rebuild_session_subtitle">シードのメールボックスからオフチェーンデータベースを再作成します。オンチェーンデータと履歴は保持されます。</string>
+    <string name="ark_rebuild_session_confirm_title">Arkセッションを再構築しますか？</string>
+    <string name="ark_rebuild_session_confirm_body">現在のセッションは先にバックアップされます。進行中の退出は再構築前に完了してください。復旧には1分ほどかかる場合があります。</string>
+    <string name="ark_mailbox_recovery_report_format">VTXO: 復元 %1$d、スキップ %2$d（使用済み/置換済み）、失敗 %3$d、外部 %4$d、退出済み %5$d</string>
+    <string name="ark_onchain_unavailable">Arkオンチェーンウォレットを利用できません - BTC入金を反映できません。Esploraを確認してリフレッシュしてください。</string>
+    <string name="ark_mailbox_recovery_failed_format">メールボックス復元に失敗しました: %1$s</string>
+    <string name="ark_db_backup_title">Arkバックアップ</string>
+    <string name="ark_db_backup_warning">ASPが利用可能な間はBIP39シードでArk資金を復元できます。ASPがオフラインになると、復元にはArk DBのバックアップが必要です。外部バックアップはウォレット削除や自動ワイプ後も残ります。</string>
+    <string name="ark_db_backup_encrypted_note">バックアップはこのウォレットのシードから派生した鍵で暗号化されます。</string>
+    <string name="full_backup_excludes_ark_db">フルバックアップにはArkデータベースが含まれません。Arkバックアップタブから個別にバックアップしてください。</string>
+    <string name="ark_db_auto_backup_title">自動バックアップ</string>
+    <string name="ark_db_auto_backup_subtitle">VTXOアクティビティ後に暗号化されたArk DBを外部フォルダへ自動スナップショットします。</string>
+    <string name="ark_db_auto_backup_last_never">スナップショットはまだありません</string>
+    <string name="ark_db_auto_backup_latest_title">最新スナップショット</string>
+    <string name="ark_db_auto_backup_detail_when">日時</string>
+    <string name="ark_db_auto_backup_detail_size">サイズ</string>
+    <string name="ark_db_auto_backup_detail_kept">保持</string>
+    <string name="ark_db_auto_backup_detail_kept_format">最新 + バックアップ</string>
+    <string name="ark_db_auto_backup_detail_files">ファイル</string>
+    <string name="ark_db_auto_backup_detail_files_latest">ibis-ark-db-latest.zip</string>
+    <string name="ark_db_auto_backup_detail_location">場所</string>
+    <string name="ark_db_auto_backup_location_external">外部フォルダ</string>
+    <string name="ark_db_auto_backup_folder_set">ディレクトリをリンクしました</string>
+    <string name="ark_db_auto_backup_folder_unset">フォルダが選択されていません: 自動バックアップは停止中です</string>
+    <string name="ark_db_auto_backup_folder_required">自動バックアップを有効にするには外部フォルダを選択してください</string>
+    <string name="ark_db_auto_backup_folder_pick">フォルダを選択</string>
+    <string name="ark_db_auto_backup_none">自動バックアップが見つかりません</string>
+    <string name="ark_db_auto_backup_failed">自動バックアップに失敗しました</string>
+    <string name="ark_db_auto_backup_failed_format">自動バックアップに失敗しました: %1$s</string>
+    <string name="ark_db_export_action">Ark DBをエクスポート</string>
+    <string name="ark_db_import_action">Ark DBをインポート</string>
+    <string name="ark_db_export_progress">Ark DBをエクスポート中…</string>
+    <string name="ark_db_import_progress">Ark DBをインポート中…</string>
+    <string name="ark_db_restore_progress">Ark DBを復元中…</string>
+    <string name="ark_db_rescan_progress">メールボックスを再スキャン中…</string>
+    <string name="ark_db_export_done">暗号化されたArk DBをエクスポートしました</string>
+    <string name="ark_db_import_done">Ark DBをインポートしました</string>
+    <string name="ark_db_export_empty">エクスポートするローカルArkデータがありません</string>
+    <string name="ark_db_export_failed">Ark DBのエクスポートに失敗しました</string>
+    <string name="ark_db_import_failed">Ark DBのインポートに失敗しました</string>
+    <string name="ark_db_import_empty">Ark DBファイルが空です</string>
+    <string name="ark_db_import_wrong_wallet">このバックアップは別のウォレットのものです</string>
+    <string name="ark_db_import_invalid">Arkバックアップが無効または破損しています</string>
+    <string name="ark_db_transfer_failed_format">Ark DB: %1$s</string>
+    <string name="ark_exit_status_in_progress">退出を実行中</string>
+    <string name="ark_connection_server_label">ASP</string>
+    <string name="ark_connection_esplora_label">Esplora</string>
+    <string name="ark_custom_esplora_invalid">Esplora URLが無効です</string>
+    <string name="ark_custom_esplora_https_required">クリアネットのEsploraはhttps://を使用する必要があります</string>
+    <string name="ark_custom_esplora_onion_scheme">オニオンEsploraはhttp://またはhttps://を使用する必要があります</string>
+    <string name="ark_custom_esplora_network_mismatch">EsploraとArkサーバーは異なるネットワークにあるようです</string>
+    <string name="spark_connection_server_name">Breez Spark SDK</string>
+    <string name="ark_connection_server_name">Arkサービスプロバイダー</string>
+    <string name="ark_transfer_l1_to_ark_destination_placeholder">任意のメモ - 入金先はこのウォレットに固定されています</string>
+    <string name="ark_transfer_deposit_destination">宛先</string>
+    <string name="ark_transfer_ark_deposit_address_label">Ark入金アドレス</string>
+    <string name="ark_transfer_deposit_destination_value">このウォレットのArk残高</string>
+    <string name="ark_transfer_withdrawal_fee">出金手数料</string>
+    <string name="ark_transfer_deposit_fee_note">Ark入金のLayer 1資金手数料</string>
+    <string name="ark_transfer_withdrawal_fee_note">ASPが設定する協調出金手数料</string>
+    <string name="ark_transfer_board_fee">Ark入金手数料</string>
+    <string name="ark_transfer_board_fee_note">入金のためのASPスイープ + サービス手数料</string>
+    <string name="ark_boarding_recover_to_l1">すべて回収</string>
+    <string name="ark_boarding_recover_selected_action">選択分を回収</string>
+    <string name="ark_boarding_recover_all_dialog_body">Ark の確認済みオンチェーン資金がすべて Layer 1 の受け取りアドレスに送金されます。</string>
+    <string name="ark_boarding_recover_dialog_title">L1へ復元</string>
+    <string name="ark_boarding_recover_dialog_body">Ark内の選択した確認済みオンチェーン資金は、Layer 1の受取アドレスに送金されます。</string>
+    <string name="ark_boarding_recover_dialog_address_label">宛先</string>
+    <string name="ark_boarding_recover_dialog_confirm">確認</string>
+    <string name="ark_boarding_recover_dialog_no_address">先にLayer 1アドレスを生成してください</string>
+    <string name="ark_boarding_recover_note">確認済みのオンチェーン資金をすべてLayer 1ウォレットに戻します。</string>
+    <string name="ark_manage_tab_boarding">入金</string>
+    <string name="ark_boarding_title">オンチェーン入金</string>
+    <string name="ark_boarding_empty">オンチェーン入金はありません</string>
+    <string name="ark_boarding_in_progress">ボーディング進行中</string>
+    <string name="ark_boarding_confs_unavailable">確認数を取得できません</string>
+    <string name="ark_boarding_checked_via_format">%1$s で確認</string>
+    <string name="ark_boarding_auto_title">自動入金</string>
+    <string name="ark_boarding_auto_note">確認済みの入金は、ASPの最低額に達すると自動的にArkへ入金されます。</string>
+    <string name="ark_boarding_disabled_exit">一方的退出の進行中は入金できません。</string>
+    <string name="ark_board_disabled_exit">一方的退出の進行中は入金できません。</string>
+    <string name="ark_board_failed_generic">入金に失敗しました</string>
+    <string name="ark_board_no_fallback_address">入金に失敗し、入金アドレスを利用できません</string>
+    <string name="ark_board_broadcast_mismatch">ブロードキャスト検証に失敗しました - 再試行</string>
+    <string name="ark_board_success_format">%1$s を入金しました</string>
+    <string name="ark_boarding_board_all">すべて入金</string>
+    <string name="ark_boarding_board_selected">選択分を入金</string>
+    <string name="ark_boarding_min_format">ASPの入金最低額: %1$s</string>
+    <string name="ark_boarding_below_min_actions_note">最低額に達するまで Ark のオンチェーンアドレスに BTC を入金するか、確認済みの資金を Layer 1 ウォレットに回収してください。</string>
+    <string name="ark_boarding_balance_banner_format">%1$s がオンチェーンで未入金</string>
+    <string name="ark_history_badge_recovered_l1">L1へ復元済み</string>
+    <string name="ark_history_title_recovered">復元済み</string>
+    <string name="ark_history_title_boarded">入金済み</string>
+    <string name="ark_history_recovered_to">復元先</string>
+    <string name="ark_recover_onchain_nothing">復元する確認済みオンチェーン入金はありません</string>
+    <string name="ark_recover_onchain_not_indexed">Arkのオンチェーンウォレットはこの入金をまだ認識していません - 再試行してください</string>
+    <string name="ark_recover_onchain_fee_too_high">手数料が残額をなくします - 手数料率を下げてください</string>
+    <string name="ark_recover_onchain_success_format">Layer 1へ復元しました · %1$s</string>
+    <string name="ark_recover_onchain_cleared">最低額未満の入金をクリアしました</string>
+    <string name="ark_recover_onchain_failed_format">復元に失敗しました: %1$s</string>
+    <string name="ark_recover_onchain_need_l1_address">先にLayer 1アドレスを生成してください</string>
+    <string name="ark_recover_onchain_timeout">復元がタイムアウトしました</string>
+    <string name="ark_recover_onchain_busy">Arkはビジーです - 再試行してください</string>
+    <string name="ark_boarding_recover_dialog_working">復元中…</string>
+    <string name="ark_search_history_placeholder">ラベル、ステータス、または支払いIDを検索…</string>
+    <string name="ark_loading_wallet_message">このウォレットのArkを読み込み中です</string>
+    <string name="ark_movement_lightning">Lightning</string>
+    <string name="ark_movement_refresh">Arkリフレッシュ</string>
+    <string name="ark_filter_ark_content_description">Ark送金をフィルター</string>
+    <string name="ark_filter_bitcoin_content_description">Bitcoin入出金をフィルター</string>
+    <string name="ark_deposit_note_title">メモ</string>
+    <string name="ark_withdrawal_note">協調出金はBitcoin上で宛先アドレスに決済されます。</string>
+    <string name="ark_review_fee_bitcoin">Bitcoinネットワーク手数料:</string>
+    <string name="ark_review_fee_lightning">Lightningネットワーク手数料:</string>
+    <string name="ark_refresh_round_txid_title">Arkラウンドトランザクション</string>
+    <string name="ark_refresh_round_txid_copy">Arkラウンドtxid</string>
+    <string name="ark_review_fee_refresh">リフレッシュ手数料:</string>
+    <string name="ark_review_fee_ark">Arkネットワーク手数料:</string>
+    <string name="ark_receive_tab_onchain">オンチェーン</string>
+    <string name="ark_receive_lightning_qr_cd">LightningインボイスQR</string>
+    <string name="ark_enter_amount">金額を入力</string>
+    <string name="ark_error_bolt12_fixed_amount">この BOLT12 オファーは固定額のため変更できません。</string>
+    <string name="ark_deposit_address_missing">Ark入金アドレスがありません</string>
+    <string name="ark_error_wallet_not_loaded">Arkウォレットが読み込まれていません</string>
+    <string name="ark_error_requires_bip39_wallet">ArkにはメインネットのBIP39シングルシグ送金ウォレットが必要です</string>
+    <string name="ark_error_unsupported_destination">サポートされていない宛先</string>
+    <string name="ark_error_different_server">Arkアドレスは別のサーバー用です</string>
+    <string name="ark_error_silent_payments">サイレントペイメントはサポートされていません</string>
+    <string name="ark_error_nothing_prepared">準備されたものはありません</string>
+    <string name="ark_error_amount_required">金額が必要です</string>
+    <string name="ark_error_exit_in_progress">退出を実行中です - しばらくしてから再試行してください</string>
+    <string name="ark_send_lightning_settled_detail">支払いが決済されました</string>
+    <string name="ark_send_lightning_in_progress">進行中 - まもなく決済されます</string>
+    <string name="ark_send_lightning_unknown">結果不明 - 履歴を確認してください</string>
+    <string name="ark_error_claim_preview_stale">クレームプレビューが変更されました - 新しい見積もりを取得してください</string>
+    <string name="ark_error_onchain_wallet_unavailable">オンチェーンウォレットを利用できません</string>
+    <string name="ark_error_passphrase_board_unavailable">BIP39パスフレーズウォレットではBTC->Ark入金を利用できません</string>
+    <string name="ark_esplora_fallback_format">Ark Esploraフォールバック: %1$s を使用</string>
+    <string name="ark_error_enter_amount_lightning_invoice">Lightningインボイスの金額を入力してください</string>
+    <string name="ark_error_insufficient_need_fee_format">残高不足（手数料込みで %1$s sats 必要）</string>
+    <string name="ark_error_insufficient_available_format">残高不足（利用可能: %1$s sats）</string>
+    <string name="ark_error_refresh_already_pending">選択した出力はすでにリフレッシュラウンドを待っています</string>
+    <string name="ark_error_no_vtxos_need_refresh">リフレッシュが必要なVTXOはありません</string>
+    <string name="ark_error_no_spendable_vtxos">使用可能なVTXOがありません</string>
+    <string name="ark_error_no_claimable_exits">クレーム可能な退出はありません</string>
+    <string name="ark_error_exit_cpfp_funding">退出のマイナー手数料には確認済みのオンチェーン資金が必要です。</string>
+    <string name="ark_error_exit_cpfp_funding_format">必要: %1$s sats。利用可能: %2$s sats。Arkのオンチェーン受取アドレスに %3$s sats を追加してください。</string>
+    <string name="ark_error_generic">Arkエラー</string>
+    <string name="ark_error_esplora_dns">EsploraのDNSに失敗しました - 別のネットワークを試すか、到達可能なEsplora URLを設定してください</string>
+    <string name="ark_error_chain_source">オンチェーンソースを利用できません - Esplora URL / ネットワークを確認してください</string>
+    <string name="ark_error_asp_unreachable">Arkサーバーに接続できません</string>
+    <string name="ark_error_fee_unavailable">手数料の見積もりを利用できません - 再試行してください</string>
+    <string name="ark_error_tor_bootstrap_timeout">onion EsploraのTor接続がタイムアウトしました</string>
+    <string name="ark_error_datadir_locked">Arkウォレットは前のセッションを終了中です - しばらくしてから再試行してください</string>
+    <string name="l2_error_silent_payments">Silent Paymentsはここでは未対応です</string>
+    <string name="l2_error_bitcoin_not_on_liquid">BitcoinアドレスはLiquid送金では未対応です</string>
+    <string name="l2_error_liquid_not_supported">Liquidのリクエストはここでは未対応です</string>
+    <string name="l2_error_liquid_mainnet_only">Liquidメインネットのみ対応しています。</string>
+    <string name="l2_error_spark_not_supported">Sparkのリクエストはここでは未対応です</string>
+    <string name="l2_error_ark_not_supported">Arkアドレスはここでは未対応です</string>
+    <string name="l2_error_amountless_invoice">金額なしのLightning Invoiceは未対応です</string>
+    <string name="l2_error_bolt12_not_on_spark">BOLT12 OfferはSpark送金では未対応です</string>
+    <string name="l2_error_bolt12_requires_cln">BOLT12 OfferにはCLN接続が必要です</string>
+    <string name="l2_hint_liquid">Liquid、BOLT 11/12、LNアドレスを入力</string>
+    <string name="l2_hint_spark">Spark、BOLT 11、LNURL、Bitcoinアドレスを入力</string>
+    <string name="l2_hint_ark">Bitcoin、Ark、BOLT 11/12、LNURLを入力</string>
+    <string name="l2_hint_any">Liquid、Spark、Ark、BOLT 11/12、LNアドレスを入力</string>
+    <string name="l2_hint_ln_node_cln" tools:ignore="Typos">BOLT11、BOLT12、LNURL、LNアドレスを入力</string>
+    <string name="l2_hint_ln_node_default" tools:ignore="Typos">BOLT11、LNURL、LNアドレスを入力</string>
+    <string name="spark_deposit_address_not_ready">Spark入金アドレスの準備ができていません</string>
+    <string name="spark_error_connection">Sparkへの接続に失敗しました</string>
+    <string name="spark_error_unavailable">Sparkサービスを利用できません</string>
+    <string name="spark_error_generic">Sparkリクエストに失敗しました</string>
+    <string name="spark_send_session_expired">Spark支払いの有効期限が切れました。もう一度確認してください。</string>
+    <string name="spark_send_self_payment">Sparkでは自分のアドレスへの送金はできません。小さなリーフを統合するには、すべてをLayer 1へSwapで出し、単一の入金としてSwapで戻してください。</string>
+    <string name="spark_transfer_withdrawal_failed">Sparkの出金に失敗しました</string>
+    <string name="spark_review_fee_spark">Sparkネットワーク手数料:</string>
+    <string name="spark_receive_title_spark">Sparkを受け取る</string>
+    <string name="common_lightning_invoice_qr">LightningインボイスQR</string>
+    <string name="spark_transfer_failed">転送に失敗しました</string>
+    <string name="spark_transfer_funding_prepare_failed">Layer 1の資金準備に失敗しました</string>
+    <string name="spark_withdrawal_method_onchain">On-chain Bitcoin出金</string>
+    <string name="spark_withdrawal_method_lightning">Lightning出金</string>
+    <string name="spark_withdrawal_method_spark">Spark転送</string>
+    <string name="spark_withdrawal_method_fallback">Spark出金</string>
+    <string name="swap_error_exceeds_btc">金額が利用可能なBTC残高を超えています</string>
+    <string name="swap_error_exceeds_lbtc">金額が利用可能なL-BTC残高を超えています</string>
+    <string name="swap_error_below_min_format">%1$sの最小額を下回っています</string>
+    <string name="swap_error_above_max_format">%1$sの最大額を上回っています</string>
+    <string name="common_none">なし</string>
+    <string name="swap_min_format">最小: %1$s</string>
+    <string name="swap_max_format">最大: %1$s</string>
+    <string name="swap_detail_id_format">ID: %1$s</string>
+    <string name="swap_detail_settlement_tx_format">決済TX: %1$s</string>
+    <string name="swap_detail_funding_tx_format">ファンディングTX: %1$s</string>
+    <string name="common_hide_details">詳細を隠す</string>
+    <string name="common_show_details">詳細を表示</string>
+    <string name="swap_est_receive">推定受取額</string>
+    <string name="common_settlement_txid">決済Txid</string>
+    <string name="swap_status_exact_prepared_format">%1$sの注文を準備しました。ファンディングはまだ開始されていません。</string>
+    <string name="swap_status_funding_in_flight_format">ファンディングが進行中の可能性があります。%1$sのステータスを確認しています。</string>
+    <string name="swap_status_funding_broadcast_format">ファンディングをブロードキャストしました。%1$sの支払いを待っています…</string>
+    <string name="swap_status_waiting_btc_deposit_format">%1$sへのBTC入金を待っています</string>
+    <string name="swap_status_waiting_lbtc_deposit_format">%1$sへのL-BTC入金を待っています</string>
+    <string name="wallet_kind_watch_only">閲覧のみ</string>
+    <string name="wallet_kind_private_key">秘密鍵</string>
+    <string name="common_never_synced">完全同期は未実行</string>
+    <string name="fee_rate_refresh">手数料を更新</string>
+    <string name="fee_rate_est_fee_format">推定手数料: %1$s</string>
+    <string name="fee_rate_maximum_format">最大: %1$s sat/vB</string>
+    <string name="fee_rate_minimum_format">最小: %1$s sat/vB</string>
+    <string name="fee_rate_below_min_format">手数料率が最小値（%1$s sat/vB）を下回っています</string>
+    <string name="common_liquid_qr">Liquid QR</string>
+    <string name="sign_inputs_label">入力</string>
+    <string name="wc_qr_enlarged_psbt">拡大PSBT QRコード</string>
+    <string name="wc_qr_psbt_tap_enlarge">PSBT QRコード - タップで拡大</string>
+    <string name="wc_qr_tap_enlarge">QRコード - タップで拡大</string>
+    <string name="fee_speed_fast">速い</string>
+    <string name="fee_speed_medium">普通</string>
+    <string name="fee_speed_slow">遅い</string>
+    <string name="layer1_address_not_ready">Layer 1アドレスが準備できていません</string>
+    <string name="ark_error_testnet_address">テストネットのArkアドレスはサポートされていません</string>
+    <string name="update_popup_changelog_show_more">さらに表示</string>
+    <string name="update_popup_changelog_show_less">表示を減らす</string>
+    <string name="wallet_settings_derivation_path">導出パス</string>
+    <string name="wallet_settings_derivation_path_invalid">導出パスが無効です</string>
+    <string name="wallet_settings_gap_limit">ギャップリミット</string>
+    <string name="wallet_settings_bitcoin_gap_limit">Bitcoin ギャップリミット</string>
+    <string name="biometric_enrollment_changed_use_pin" formatted="false">この端末の指紋が変更されました。PINを入力してロックを解除してください。</string>
+    <string name="biometric_enrollment_changed_title" formatted="false">指紋が変更されました</string>
+    <string name="biometric_enrollment_changed_message" formatted="false">この端末の指紋は、生体認証ロックの設定後に変更されています。心当たりがない場合、端末が侵害されている可能性があります。生体認証ロックは現在の指紋で再設定済みです。独立したフォールバックとして、セキュリティ設定でアプリのPINを設定してください。</string>
+    <string name="biometric_enrollment_changed_dismiss" formatted="false">理解しました</string>
+    <string name="key_material_unavailable" formatted="false">このウォレットの鍵情報は利用できません</string>
+    <string name="send_disable_multiple_recipients">複数宛先を無効化</string>
+    <string name="send_add_recipient">宛先を追加</string>
+    <string name="ark_exit_cancel_action">退出をキャンセル</string>
+    <string name="ark_exit_cancel_title">退出をキャンセルしますか？</string>
+    <string name="ark_exit_cancel_body">最後のトランザクションが未送信の場合に退出を取り消します。Barkがチェーン上で確認します。</string>
+    <string name="ark_exit_cancel_none">キャンセルするものはありません</string>
+    <string name="ark_exit_cancel_not_exiting">退出していません</string>
+    <string name="ark_exit_cancel_too_late">キャンセルするには遅すぎます</string>
+    <string name="ark_exit_cancel_broadcast">退出はすでにブロードキャスト済みです</string>
+    <string name="ark_error_session_db">Arkセッションデータベースを利用できません - 復元中</string>
+    <string name="ark_receive_title">Arkを受け取る</string>
+    <string name="ark_receive_no_request">リクエストは生成されていません</string>
+    <string name="ark_receive_request_copied">リクエストをコピーしました</string>
+    <string name="ark_receive_hidden">非表示</string>
+    <string name="ark_receive_generate_request">リクエストを生成</string>
+    <string name="ark_receive_generating">生成中…</string>
+    <string name="ark_receive_label_saved">ラベルを保存しました</string>
+    <string name="ark_receive_qr_cd">受取QR</string>
+    <string name="ark_send_multi_retry">残りを再試行</string>
+    <string name="ark_error_passphrase_exit_unavailable">退出の開始や進行にはオンチェーンウォレットが必要です - BIP39パスフレーズでは利用できません。既存の退出のクレームは引き続き可能です。</string>
+    <string name="receive_silent">Silent Payments</string>
+    <string name="receive_mode_standard">標準</string>
+    <string name="receive_mode_silent_short">Silent</string>
+    <string name="receive_silent_server_unavailable">現在のElectrumサーバーはSPスキャンに対応していないため、受取資金は検出されません。</string>
+    <string name="sp_scan_start_open_servers">サーバー設定を開く</string>
+    <string name="receive_silent_disclosure_message">Silent Paymentsを有効にするには、支払いを検出するためのSilent Payments対応Electrumサーバー（Frigate）が必要で、このウォレットのスキャンキーがそのサーバーと共有されます。サーバーは受取を閲覧・関連付けできますが、使用はできません。完全なプライバシーのためには自前のFrigate Electrumサーバーを実行してください。無効にすると新しいスキャンは停止しますが、検出済みの資金は使用できます。</string>
+    <string name="receive_silent_disclosure_ok">理解しました</string>
+    <string name="sp_scan_start_title">Silent Payments の開始ブロック</string>
+    <string name="sp_scan_start_tip_option">現在のブロック</string>
+    <string name="sp_scan_start_tip_format">現在のブロック（%1$d）</string>
+    <string name="sp_scan_start_custom_option">カスタム高</string>
+    <string name="sp_scan_start_custom_hint">ブロック高</string>
+    <string name="sp_scan_start_invalid">709632以上の高さを入力してください</string>
+    <string name="sp_scan_start_beyond_tip_format">現在のブロックは%1$dです</string>
+    <string name="sp_scan_start_manage_hint">後で「ウォレット管理 &gt; ウォレット設定」で変更できます。</string>
+    <string name="sp_scan_start_hint">スキャンを開始するブロック高。</string>
+    <string name="loc_7f2c91aa" formatted="false">12/24番目のチェックサム生成</string>
+    <string name="loc_3d8b44f1" formatted="false">有効な12番目または24番目のチェックサム語を見つけるには、11語または23語を入力してください。</string>
+    <string name="loc_51f0b823" formatted="false">12語シード</string>
+    <string name="loc_62d4e917" formatted="false">24語シード</string>
+    <string name="loc_c42d17b5" formatted="false">シードワード</string>
+    <string name="loc_2b7d93e0" formatted="false">単語をタップして選択</string>
+    <string name="loc_6e91a045" formatted="false">ランダムに選択</string>
+    <string name="loc_8d2f5b10" formatted="false">コピー / QR</string>
+    <string name="loc_1c4f82d7" formatted="false">もう一度選択</string>
+    <string name="loc_d5a03768" formatted="false">サイコロの乱数を使用</string>
+    <string name="loc_19e4a0d3" formatted="false">6面ダイスを5回振り、各結果を入力してください。結果はハッシュ化され、チェックサム語がランダムに選ばれます。</string>
+    <string name="loc_77b2e4f3" formatted="false">D6の出目、5桁以上（例: 63214）</string>
+    <string name="loc_f04c98ab" formatted="false">5桁以上、1〜6のみ入力</string>
+    <string name="loc_5a83d2c6" formatted="false">選択したシードフレーズ</string>
+    <string name="loc_93d6a8b2">不明な単語: %1$s</string>
+    <string name="loc_4b7e2c19" formatted="false">ダイスロールのエントロピー</string>
+    <string name="loc_71aa30d4" formatted="false">ダイスの出目を入力（例: 63214）</string>
+    <string name="ark_balance_jargon_deposit" formatted="false">入金</string>
+    <string name="ark_balance_jargon_withdrawal" formatted="false">出金</string>
+    <string name="ark_balance_jargon_deposit_all" formatted="false">すべて入金</string>
+    <string name="ark_balance_jargon_withdraw_all" formatted="false">すべて出金</string>
+    <string name="ark_balance_jargon_boarding" formatted="false">入金</string>
+    <string name="ark_balance_jargon_offboarding" formatted="false">出金</string>
+    <string name="ark_balance_jargon_offboard" formatted="false">出金</string>
+    <string name="ark_balance_jargon_board" formatted="false">入金</string>
+    <string name="ark_send_badge_ln_address" formatted="false">LNアドレス</string>
+    <string name="ark_transfer_sent_txid_format">%1$s を送金しました</string>
+    <string name="ark_transfer_funded_txid_format">%1$s を資金提供済み - 入金待ち</string>
+    <string name="ark_transfer_fee_rate_approx_format">≈ %1$s sat/vB</string>
+    <string name="tools_title">ツール</string>
+    <string name="tools_broadcast_desc">生トランザクションのhexまたは署名済みPSBTをブロードキャストします。</string>
+    <string name="tools_verify_message_title">メッセージ検証</string>
+    <string name="tools_verify_message_desc">BIP322 または BIP137 で署名されたメッセージをアドレスに対して検証します。</string>
+    <string name="tools_decoder_title">デコーダー</string>
+    <string name="tools_decoder_desc" tools:ignore="Typos">Bitcoinアドレス、URI、BOLT11請求書、BOLT12オファー、またはLNURLをデコードします。</string>
+    <string name="tools_sweep_desc">WIF秘密鍵の資金をアドレスまたは既存のウォレットに移行します。</string>
+    <string name="sweep_private_key_input">秘密鍵の入力</string>
+    <string name="sweep_wif_valid">有効なWIFキー</string>
+    <string name="sweep_wif_invalid">無効なWIFキー</string>
+    <string name="sweep_scanning">スキャン中…</string>
+    <string name="sweep_sweeping">スイープ中…</string>
+    <string name="sweep_calculating_fee">手数料を計算中…</string>
+    <string name="sweep_progress_scanning">%1$sをスキャン中…</string>
+    <string name="sweep_progress_checking">%1$sを確認中…</string>
+    <string name="sweep_progress_building">トランザクションを作成中…</string>
+    <string name="sweep_progress_sweeping">%1$sをスイープ中（%2$s sats）…</string>
+    <string name="tools_field_address">アドレス</string>
+    <string name="tools_field_message">メッセージ</string>
+    <string name="tools_field_signature">署名</string>
+    <string name="tools_field_address_placeholder">署名者のアドレス</string>
+    <string name="tools_field_message_placeholder">署名されたメッセージ本文</string>
+    <string name="tools_field_signature_placeholder">署名（base64）</string>
+    <string name="tools_broadcast_field_title">生のトランザクション</string>
+    <string name="tools_decoder_input_label">アドレス、BIP-21 URI、請求書、LNURL</string>
+    <string name="tools_verify_button">検証</string>
+    <string name="tools_result_valid">署名は有効です</string>
+    <string name="tools_result_invalid">署名が無効です</string>
+    <string name="tools_decoder_input_hint" tools:ignore="Typos">Bitcoinアドレス、BIP-21 URI、BOLT11/BOLT12請求書、LNURL、Liquid URIに対応。</string>
+    <string name="tools_decode_button">デコード</string>
+    <string name="tools_error_unrecognized">認識できない入力です</string>
+    <string name="tools_result_network">ネットワーク</string>
+    <string name="tools_result_type">タイプ</string>
+    <string name="tools_result_unknown">不明</string>
+    <string name="tools_result_address">アドレス</string>
+    <string name="tools_result_amount">金額</string>
+    <string name="tools_result_amount_sats">%1$s sats</string>
+    <string name="tools_result_label">ラベル</string>
+    <string name="tools_result_message">メッセージ</string>
+    <string name="tools_result_asset">アセットID</string>
+    <string name="tools_result_invoice">請求書</string>
+    <string name="tools_result_offer">オファー</string>
+    <string name="tools_result_url">URL</string>
+    <string name="tools_result_description">説明</string>
+    <string name="tools_result_payment_hash">支払いハッシュ</string>
+    <string name="tools_result_expiry">有効期限</string>
+    <string name="tools_type_bip21">BIP-21 URI</string>
+    <string name="tools_type_bitcoin_address">Bitcoinアドレス</string>
+    <string name="tools_type_liquid_address">Liquidアドレス</string>
+    <string name="tools_type_ark_address">Arkアドレス</string>
+    <string name="tools_type_spark_request">Spark支払いリクエスト</string>
+    <string name="tools_type_bolt11" tools:ignore="Typos">BOLT11請求書</string>
+    <string name="tools_type_bolt12">BOLT12オファー</string>
+    <string name="tools_type_lnurl">LNURL</string>
+    <string name="tools_addr_legacy" formatted="false">Legacy</string>
+    <string name="tools_addr_segwit" formatted="false">SegWit</string>
+    <string name="tools_addr_taproot" formatted="false">Taproot</string>
+    <string name="tools_addr_nested_segwit" formatted="false">Nested SegWit</string>
+    <string name="broadcast_use_original_psbt_note">可能な場合は元のPSBTフローを使用してください。</string>
+    <string name="broadcast_format_raw_hex">生トランザクションのhexを検出しました</string>
+    <string name="broadcast_format_psbt">署名済みPSBTを検出しました</string>
+    <string name="broadcast_format_invalid">認識できない形式です</string>
+    <string name="broadcast_review_title">デコードされた出力を確認</string>
+    <string name="broadcast_txid_format">Txid: %1$s</string>
+    <string name="broadcast_inputs_not_wallet">入力は読み込まれたウォレットのものではありません。</string>
+    <string name="broadcast_output_tag_own" formatted="false">[自分]</string>
+    <string name="broadcast_output_tag_external" formatted="false">[外部]</string>
+    <string name="broadcast_output_unparseable" formatted="false">&lt;scriptPubKeyを解析できません&gt;</string>
+    <string name="broadcast_external_outputs_warning">少なくとも1つの出力が読み込まれたウォレットのものではありません - 送信前に宛先を確認してください。</string>
+    <string name="broadcast_reviewed_checkbox">デコードされた出力を確認しました</string>
+    <string name="broadcast_decode_failed">このペイロードをデコードできませんでした。ブロードキャストは無効です。</string>
+    <string name="ark_error_load_failed">Arkウォレットの読み込みに失敗しました</string>
+    <string name="ark_refresh_stale_cleared">古い refresh を削除しました</string>
+    <string name="ark_refresh_none_stale">削除する古い refresh はありません</string>
+    <string name="ark_refresh_clear_stale">古い refresh を削除</string>
+    <string name="ark_claim_none_saved">保存された claim はありません</string>
+    <string name="ark_claim_discarded">保存された claim を削除しました</string>
+    <string name="ark_claim_discard_blocked">削除できません: claim はすでにブロードキャストされたか、その出力はもう claim できません。</string>
+    <string name="ark_claim_discard_verify_failed">保存された claim を今は確認できません。接続してから再試行してください。</string>
+    <string name="ark_claim_discard_saved">保存された claim を削除</string>
+    <string name="ark_claim_discard_title">保存された claim を削除しますか？</string>
+    <string name="ark_claim_discard_body">保存された claim は承認されておらず、オンチェーンにもありません。削除して新しい claim を作成しますか？この操作は元に戻せません。</string>
+    <string name="ark_exit_checkpoint_required">退出を開始する前にバックアップフォルダーをリンクしてください。シードフレーズでは進行中の退出を復元できません。</string>
+    <string name="ark_exit_remaining_title">残りのトランザクション</string>
+    <string name="ark_exit_remaining_hint">確認待ちの退出トランザクションです。親トランザクションが先に確認される必要があります。</string>
+    <string name="ark_exit_remaining_reload">トランザクションを再読み込み</string>
+    <string name="ark_exit_remaining_empty">すべての退出トランザクションが確認済みです。</string>
+    <string name="ark_exit_remaining_error">退出トランザクションを読み込めませんでした。</string>
+    <string name="ark_exit_remaining_vtxo_format">VTXO %1$s</string>
+    <string name="ark_detail_vtxo_id_title">VTXO ID</string>
+    <string name="ark_detail_vtxo_id_copy">VTXO IDをコピー</string>
+    <string name="ark_explorer_title">VTXOエクスプローラー</string>
+    <string name="ark_explorer_name">rbitcoin.space</string>
+    <string name="ark_exit_remaining_copy">トランザクションをコピー</string>
+    <string name="ark_exit_remaining_copied">トランザクションをコピーしました</string>
+    <string name="ark_exit_presign_title">事前署名した出口</string>
+    <string name="ark_exit_presign_hint">選択した VTXO の exit チェーンに CPFP 子を事前署名します (未選択なら利用可能な全 VTXO)。ブロードキャストはせず、後でコールドストレージや第三者から実行します。</string>
+    <string name="ark_exit_presign_working">exit tx に署名中…</string>
+    <string name="ark_exit_presign_retry">再試行</string>
+    <string name="ark_exit_presign_action">出口プランを事前署名</string>
+    <string name="ark_exit_presign_meta">署名 %1$s · 先端 %2$s · %3$s sat/vB</string>
+    <string name="ark_exit_presign_stale">チェーン先端が進んだか、署名済み VTXO がなくなりました。再署名してください。</string>
+    <string name="ark_exit_presign_full">完全に署名済み</string>
+    <string name="ark_exit_presign_partial">ウェーブ %1$d まで署名済み、残りは未資金</string>
+    <string name="ark_exit_presign_unsigned">未資金</string>
+    <string name="ark_exit_presign_nothing">パッケージ手数料に充てる確認済みオンチェーン資金がありません。オンチェーンウォレットへ入金して再署名してください。</string>
+    <string name="ark_exit_presign_wave">ウェーブ %1$d</string>
+    <string name="ark_exit_presign_in_mempool">mempool 内: %1$s</string>
+    <string name="ark_exit_presign_package_format">%1$s · 手数料 %2$s</string>
+    <string name="ark_exit_presign_copy_package">パッケージをコピー</string>
+    <string name="ark_exit_presign_regenerate">再署名</string>
+    <string name="ark_exit_presign_pending">進行中の出口を事前署名</string>
+    <string name="ark_exit_presign_copy">プランをコピー</string>
+    <string name="ark_exit_presign_export">プランをエクスポート</string>
+    <string name="ark_exit_presign_clear">消去</string>
+    <string name="ark_exit_presign_warning">ウェーブごとに submitpackage でブロードキャストし、承認を待ってください。後からのオンチェーン支出は未資金の子を無効にします。</string>
+    <string name="ark_exit_presign_failed">事前署名に失敗しました。再試行してください。</string>
+    <string name="ark_exit_presign_saved">出口プランを保存しました</string>
+    <string name="ark_exit_presign_save_failed">出口プランを保存できませんでした</string>
+    <string name="ark_exit_presign_instructions">ウェーブごとにブロードキャストします。各パッケージは手数料ゼロの exit tx と署名済み CPFP 子の組です。両方を hex で bitcoin-cli submitpackage に渡し、親を先にします。承認を待ってから次のウェーブへ。ウォレット操作後は再署名してください。</string>
+    <string name="ark_receive_invoice_expires_format">%1$s に失効</string>
+    <string name="ark_send_result_unknown">支払い結果が不明です。再試行する前に同期してください。</string>
+    <string name="ark_error_claim_sign_failed">署名済み claim をファイナライズできませんでした。</string>
+    <string name="liquid_receive_title">Liquid を受け取る</string>
+    <string name="multisig_wizard_title">新しい Multisig</string>
+    <string name="multisig_wizard_default_name">Multisig</string>
+    <string name="multisig_wizard_step_wallet">ウォレット</string>
+    <string name="multisig_wizard_step_keys">鍵</string>
+    <string name="multisig_wizard_step_review">確認</string>
+    <string name="multisig_wizard_name_label">ウォレット名</string>
+    <string name="multisig_wizard_script_type">スクリプト種別</string>
+    <string name="multisig_wizard_script_p2wsh_desc">Native SegWitアドレスはbc1qで始まります</string>
+    <string name="multisig_wizard_script_p2sh_desc">Nested SegWit アドレスは 3 で始まります</string>
+    <string name="multisig_wizard_script_p2tr_desc">Taproot アドレスは bc1p で始まります</string>
+    <string name="multisig_wizard_taproot_not_musig">Tapscript M-of-N のみ - MuSig やキー集約はありません。</string>
+    <string name="multisig_wizard_total">Cosigner</string>
+    <string name="multisig_wizard_threshold">必要な署名数</string>
+    <string name="multisig_wizard_duplicate_fingerprint">2 人の Cosigner が同じフィンガープリントを共有しています。</string>
+    <string name="multisig_wizard_path_mismatch">Cosigner のパスがこのスクリプト種別と一致しません。</string>
+    <string name="multisig_wizard_preview_failed">ディスクリプタを派生できませんでした。キーとスクリプト種別を確認してください。</string>
+    <string name="multisig_wizard_quorum_invalid">Cosigner の鍵、しきい値、重複キーを確認してください。</string>
+    <string name="multisig_wizard_local_key_mismatch">ローカル鍵がこのクォーラムと一致しません。</string>
+    <string name="multisig_wizard_create">ウォレットを作成</string>
+    <string name="multisig_wizard_cosigner_format">共同署名者 %1$d</string>
+    <string name="multisig_wizard_entry_method">設定方法</string>
+    <string name="multisig_wizard_entry_paste">設定をインポート</string>
+    <string name="multisig_wizard_entry_manual">手動設定</string>
+    <string name="multisig_wizard_config_label">ウォレット設定</string>
+    <string name="multisig_wizard_config_hint">Descriptor、BSMS、Caravan、または keystore JSON</string>
+    <string name="multisig_wizard_config_invalid">Multisig 設定ではありません。</string>
+    <string name="multisig_wizard_config_sortedmulti_a">sortedmulti_a は未対応です。multi_a クォーラムを使用してください。</string>
+    <string name="multisig_wizard_config_lines_detected">Cosigner の鍵を検出しました。使用するには手動に切り替えてください。</string>
+    <string name="multisig_wizard_scan_config">ウォレット設定をスキャン</string>
+    <string name="multisig_wizard_import_file">設定ファイルをインポート</string>
+    <string name="multisig_wizard_file_read_failed">ファイルの読み込みに失敗しました</string>
+    <string name="multisig_wizard_signing_title">署名</string>
+    <string name="multisig_wizard_signing_count_format">この端末で署名: 必要 %2$d のうち %1$d</string>
+    <string name="multisig_wizard_cosigner_keys_count_format">共签人キー: %1$d/%2$d</string>
+    <string name="multisig_wizard_add_seed">シードを追加</string>
+    <string name="multisig_wizard_add_wallet">端末のウォレットを追加</string>
+    <string name="multisig_wizard_signer">署名者</string>
+    <string name="multisig_wizard_watch_only">閲覧のみ</string>
+    <string name="multisig_wizard_no_signing_key">この端末に署名鍵はありません。</string>
+    <string name="multisig_wizard_signing_key_seed">署名鍵: シードフレーズ</string>
+    <string name="multisig_wizard_signing_key_wallet_format">署名鍵: %1$s</string>
+    <string name="multisig_wizard_remove_signing_key">署名鍵を削除</string>
+    <string name="multisig_wizard_add_seed_title">署名用シードを追加</string>
+    <string name="multisig_wizard_add_seed_help">自動的に対応する Cosigner に割り当てられます。シードはこの端末に保存されます。</string>
+    <string name="multisig_wizard_add_wallet_title">端末のウォレットを追加</string>
+    <string name="multisig_wizard_add_wallet_help">鍵がこのクォーラムに属するシードウォレットを選択してください。</string>
+    <string name="multisig_wizard_add_action">追加</string>
+    <string name="multisig_wizard_seed_not_in_quorum">このシードはこのウォレットのものではありません。</string>
+    <string name="multisig_wizard_wallet_not_in_quorum">このウォレットの鍵はこのクォーラムに属していません。</string>
+    <string name="multisig_wizard_signer_already_added">この Cosigner には既に署名鍵があります。</string>
+    <string name="multisig_wizard_seed_incomplete">完全なシードフレーズを入力してください。</string>
+    <string name="multisig_wizard_seed_invalid">シードフレーズが無効です。</string>
+    <string name="multisig_wizard_key_or_seed_hint">[フィンガープリント/パス]xpub またはシードフレーズ</string>
+    <string name="multisig_wizard_xpub_origin_required">xpub と一緒にフィンガープリントとパスを入力してください。</string>
+    <string name="multisig_wizard_review_no_keys">この端末に署名鍵はありません。</string>
+    <string name="multisig_wizard_review_no_keys_help">必要な署名は PSBT 交換で集めてください。</string>
+    <string name="multisig_wizard_review_local_keys_format">この端末の鍵: %1$d</string>
+    <string name="multisig_wizard_review_requirement_format">必要: %2$d のうち %1$d</string>
+    <string name="multisig_wizard_scan_cosigner">Cosigner をスキャン</string>
+    <string name="multisig_wizard_scan_error">Cosigner の鍵が見つかりません</string>
+    <string name="multisig_wizard_select_wallet">ウォレットを選択</string>
+    <string name="multisig_wizard_wallet_none">なし</string>
+    <string name="multisig_wizard_local_signer">ローカル署名者</string>
+    <string name="multisig_wizard_wallet_key_unavailable">このウォレットは鍵を提供できません。</string>
+    <string name="multisig_wizard_no_signer_wallets">この端末に適格なシードウォレットがありません。</string>
+    <string name="multisig_wizard_seed_label">シードフレーズ</string>
+    <string name="multisig_wizard_passphrase_label">BIP39 Passphrase</string>
+    <string name="multisig_wizard_account_index">アカウント</string>
+    <string name="multisig_wizard_device_key_format">Cosigner %1$s、パス m/%2$s</string>
+    <string name="multisig_wizard_review_policy">ポリシー</string>
+    <string name="multisig_wizard_review_cosigners">Cosigner</string>
+    <string name="multisig_wizard_this_device">(この端末)</string>
+    <string name="multisig_wizard_review_addresses">アドレス</string>
+    <string name="multisig_wizard_change_address">おつり 1</string>
+    <string name="multisig_wizard_receive_address_format">受取 %1$d</string>
+    <string name="multisig_wizard_verify_addresses">入金前に、各署名端末でこれらのアドレスを確認してください。</string>
+    <string name="multisig_wizard_descriptor">Descriptor</string>
+    <string name="multisig_wizard_discard_title">設定を破棄しますか?</string>
+    <string name="multisig_wizard_discard_message">入力したシードは消去されます。</string>
+    <string name="multisig_wizard_discard_confirm">破棄</string>
+    <string name="multisig_wizard_generate_action">シードを生成</string>
+    <string name="multisig_wizard_regenerate">再生成</string>
+    <string name="multisig_error_wallet_unavailable">ウォレットは利用できません</string>
+    <string name="multisig_error_wallet_ineligible">このウォレットは Multisig クォーラムの署名に使用できません</string>
+    <string name="multisig_error_no_seed">このウォレットには BIP39 シードがありません</string>
+    <string name="multisig_error_derive_failed">Cosigner の鍵を導出できませんでした</string>
+    <string name="multisig_error_descriptor_invalid">このマルチシグ記述子はサポートされていません</string>
+    <string name="multisig_error_duplicate">この Multisig ウォレットは既に存在します</string>
+    <string name="multisig_error_use_psbt">Multisig ウォレットでは PSBT 署名を使用してください</string>
+    <string name="multisig_error_no_active_wallet">アクティブなウォレットがありません</string>
+    <string name="multisig_error_session_missing">署名セッションが見つかりません</string>
+    <string name="multisig_error_combine_undecodable">結合した PSBT を検証できませんでした</string>
+    <string name="multisig_error_no_new_signatures">このファイルに新しい署名はありません</string>
+    <string name="multisig_error_import_partial_failed">部分署名のインポートに失敗しました</string>
+    <string name="multisig_error_partial_mismatch">このファイルは別のトランザクションのものです</string>
+    <string name="multisig_wizard_save_bsms">BSMS を保存</string>
+    <string name="multisig_wizard_save_caravan">Caravan を保存</string>
+    <string name="multisig_wizard_file_saved">ファイルを保存しました</string>
+    <string name="multisig_wizard_file_save_failed">ファイルの保存に失敗しました</string>
+    <string name="multisig_wizard_bsms_unavailable">BSMS は Cosigner ごとに異なるパスを表現できません。Caravan を使用してください。</string>
+    <string name="multisig_build_option">Multisig をインポート</string>
+    <string name="multisig_generate_entry">Multisig を生成</string>
+    <string name="multisig_import_title">Multisig をインポート</string>
+    <string name="multisig_wizard_unsorted_note">未ソートの multi() - Cosigner の順序を保持します</string>
+    <string name="multisig_wizard_taproot_export_note">Caravan は Taproot ディスクリプタに未対応です。</string>
+    <string name="multisig_generate_entry_desc">新しい Multisig ウォレットを生成し、設定をエクスポートします</string>
+    <string name="multisig_wizard_backed_up_all">すべてのシードフレーズをバックアップしました</string>
+    <string name="seed_qr_content_description">シードフレーズの QR コード</string>
+    <string name="descriptor_qr_content_description">Descriptor の QR コード</string>
+    <string name="multisig_wizard_caravan_unavailable">Caravan は未ソートの multi() クォーラムを表現できません。</string>
+    <string name="multisig_wizard_script_legacy_short_desc">アドレスは 3 で始まります</string>
+    <string name="tools_sign_message_title">メッセージに署名</string>
+    <string name="tools_sign_message_desc">BIP322 または BIP137 でメッセージに署名します。</string>
+    <string name="sign_message_wallet">ウォレット</string>
+    <string name="sign_message_no_wallet">対象のウォレットがありません</string>
+    <string name="sign_message_address_placeholder">ウォレットのアドレス</string>
+    <string name="sign_message_action">署名する</string>
+    <string name="sign_message_result">署名</string>
+    <string name="tools_result_valid_bip322_simple">署名は有効です (BIP322 simple)</string>
+    <string name="tools_result_valid_bip322_full">署名は有効です (BIP322 full)</string>
+    <string name="tools_result_valid_bip137">署名は有効です (BIP137)</string>
+    <string name="birthday_title">誕生高</string>
+    <string name="birthday_placeholder">任意</string>
+    <string name="birthday_hint">このウォレットの最初のトランザクションより前のブロック高。</string>
+    <string name="birthday_invalid">0 より大きく、チェーン先端以下の高さを入力してください。</string>
+    <string name="ark_receive_address_invalid">保存された Ark 受信アドレスはこのウォレットのものではありません。新しいアドレスを生成しました。</string>
+    <string name="ark_mailbox_rescan_result_at">スキャン日時: %1$s</string>
+    <string name="ark_error_session_busy">Ark がビジーです。しばらくしてからもう一度お試しください。</string>
+    <string name="payjoin_label">Payjoin</string>
+    <string name="settings_payjoin_title">Payjoin (BIP77)</string>
+    <string name="settings_payjoin_subtitle">OHTTP 経由の非同期共同トランザクション</string>
+    <string name="settings_payjoin_tor_title">Payjoin を Tor 経由でルーティング</string>
+    <string name="send_payjoin_detected">Payjoin (BIP77) エンドポイントを検出しました</string>
+    <string name="send_payjoin_required">受取人が Payjoin を必須としています (req-pj)</string>
+    <string name="send_payjoin_toggle">Payjoin で送金</string>
+    <string name="send_payjoin_action">Payjoin を送金</string>
+    <string name="send_payjoin_review_note">署名済みの元 PSBT を OHTTP で送信し、受取人の提案を待機します。</string>
+    <string name="payjoin_status_posting">元の PSBT を送信中...</string>
+    <string name="payjoin_status_waiting_proposal">受取人の提案を待機中...</string>
+    <string name="payjoin_status_proposal_ready">提案を受信しました - 承認してブロードキャスト</string>
+    <string name="payjoin_status_signing_proposal">Payjoin に署名してブロードキャスト中...</string>
+    <string name="payjoin_status_waiting_payer">送金者を待機中...</string>
+    <string name="payjoin_status_processing_original">Payjoin 提案を作成中...</string>
+    <string name="payjoin_status_proposal_sent">提案を送信済み - ブロードキャスト待機中</string>
+    <string name="payjoin_status_completed">Payjoin をブロードキャストしました</string>
+    <string name="payjoin_status_fallback_completed">フォールバックトランザクションをブロードキャストしました</string>
+    <string name="payjoin_status_expired">Payjoin セッションの有効期限が切れました</string>
+    <string name="payjoin_status_failed">Payjoin セッションに失敗しました</string>
+    <string name="payjoin_action_send_fallback">フォールバックをブロードキャスト</string>
+    <string name="payjoin_action_approve_proposal">承認してブロードキャスト</string>
+    <string name="payjoin_action_cancel_session">セッションをキャンセル</string>
+    <string name="payjoin_action_dismiss">閉じる</string>
+    <string name="payjoin_action_confirm_spend">支出を確認</string>
+    <string name="checksum_prefix_word_count">正確に %1$d 単語を入力してください - または %2$d 単語の完全なシードを貼り付けてください</string>
+    <string name="checksum_qr_failed">QR の生成に失敗しました - 代わりにフレーズをコピーしてください</string>
+    <string name="duress_invalid_words_format">無効な単語 - %1$s</string>
+    <string name="descriptor_with_origin">キー生成元付き出力ディスクリプタ</string>
+    <string name="descriptor_detected">出力ディスクリプタを検出しました</string>
+    <string name="payjoin_review_fee_change">手数料の変更</string>
+    <string name="payjoin_keep_open_hint">待機中は Ibis のロックを解除したままにするか、いつでもフォールバックを送信できます。</string>
+    <string name="receive_payjoin_toggle">Payjoin (BIP77)</string>
+    <string name="receive_payjoin_no_utxo_hint">入力を提供するには使用可能な UTXO が少なくとも 1 つ必要です</string>
+    <string name="receive_payjoin_creating">Payjoin セッションを作成中...</string>
+    <string name="receive_payjoin_new_session">新しいセッション</string>
+    <string name="receive_payjoin_session_ended">Payjoin セッションが終了しました - 新しいセッションを開始してください</string>
+    <string name="receive_payjoin_start_hint">Payjoin で受け取るにはセッションを開始してください</string>
+    <string name="utxo_payjoin_reserved_badge">Payjoin</string>
+    <string name="send_payjoin_sp_address_incompatible">サイレントペイメントアドレスでは Payjoin を利用できません</string>
+    <string name="send_payjoin_sp_utxo_incompatible">Payjoin ではサイレントペイメントの UTXO を使用できません</string>
+    <string name="receive_payjoin_sp_conflict_hint">Payjoin を使用するにはサイレントペイメントをオフにしてください</string>
+    <string name="payjoin_receipt_collaborative">Payjoin (BIP77)</string>
+    <string name="payjoin_receipt_fallback">フォールバックトランザクション</string>
+    <string name="payjoin_receipt_total_tx_fee">Tx 手数料合計</string>
+</resources>

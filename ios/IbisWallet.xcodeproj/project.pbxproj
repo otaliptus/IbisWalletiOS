@@ -1,0 +1,772 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0036F5A903EA2015688E5F83 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C9C7B674E8FA9A5E1FD41284 /* PrivacyInfo.xcprivacy */; };
+		026471F927E51C8E4441394B /* open_runde_semibold.otf in Resources */ = {isa = PBXBuildFile; fileRef = FC85434B7F45FB308E841A4B /* open_runde_semibold.otf */; };
+		05BCCE21268511B8AC7C3E10 /* open_runde_medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = BF0C5BF6698F0D72C8E99739 /* open_runde_medium.otf */; };
+		0AEA42B70136B12844101589 /* ElectrumFixture.swift in Sources */ = {isa = PBXBuildFile; fileRef = E82D6EA538E9B1D52934B583 /* ElectrumFixture.swift */; };
+		0C1D333E977D8969428355CC /* atkinson_hyperlegible_license.txt in Resources */ = {isa = PBXBuildFile; fileRef = C8F5F50BBEFD4171E9B10E83 /* atkinson_hyperlegible_license.txt */; };
+		111389D9107F5755B652523F /* IbisKit in Frameworks */ = {isa = PBXBuildFile; productRef = 591A710646AEC8D127A138C9 /* IbisKit */; };
+		1B283DB6BF3728CFDDFB7B87 /* LocalSpendingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60C6B0048588D8C8A0F87480 /* LocalSpendingTests.swift */; };
+		260DDB76A69DD2B527664B24 /* WalletUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B47E41073D50D3770C60EF31 /* WalletUITests.swift */; };
+		2A2FB6E2449002118F471AAA /* IbisKit in Frameworks */ = {isa = PBXBuildFile; productRef = E30F200C63BF5CDC170FE3A9 /* IbisKit */; };
+		325C077A093B6C506A9E023E /* open_runde_regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = F919115B76E27D0768F00337 /* open_runde_regular.otf */; };
+		38908CFB0A4C88AAC48D6122 /* SecurityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F18F12EE6A90AF57A2D6A27C /* SecurityTests.swift */; };
+		419ED1CC37625540A23189E7 /* BoltFixture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71EC262B5309609D5459DB95 /* BoltFixture.swift */; };
+		4BDBE9E43513F58FA920E048 /* ArkSDKTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF8DECF9FF5BA9DE805F97A4 /* ArkSDKTests.swift */; };
+		5BD4574A8B9FA5755114E01C /* atkinson_hyperlegible_regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AC9AF146F021FA0D82BEB3BB /* atkinson_hyperlegible_regular.ttf */; };
+		5BD9394F430472A58DA6FEC4 /* WalletRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3392B2605F38758C0855C995 /* WalletRecoveryTests.swift */; };
+		5CADDAA755AD8D1BAD531C8D /* ElectrumChain.swift in Sources */ = {isa = PBXBuildFile; fileRef = F43758C79CDD8A4DC31AA70C /* ElectrumChain.swift */; };
+		67A0149ADE21A8CB6C4E2AF6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B13872E58BFB19320B4B228F /* Assets.xcassets */; };
+		69CF1F79E395980FD7750C24 /* ConnectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 126B9B04713AE6746D26FBC1 /* ConnectionTests.swift */; };
+		6ED1C0449B401B0190D7978D /* ElectrumChain.swift in Sources */ = {isa = PBXBuildFile; fileRef = F43758C79CDD8A4DC31AA70C /* ElectrumChain.swift */; };
+		8A0046C34463F64188549B8E /* LiquidTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88E9CB055CD03828C19D98AD /* LiquidTests.swift */; };
+		A981A9F1D2026A4F4ABE1F6E /* open_runde_license.txt in Resources */ = {isa = PBXBuildFile; fileRef = 7953772C52B0A77BA27FE3A7 /* open_runde_license.txt */; };
+		AC29BAFE4502DD2F5F718CAA /* PayjoinMailbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8E057037482D507DE893D75 /* PayjoinMailbox.swift */; };
+		AED2830C000CCFE5FB022DB4 /* IbisWalletApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A838E4BD003FBC85E4C8385A /* IbisWalletApp.swift */; };
+		AF29C11A0C54494E3633DA2F /* IbisKit in Frameworks */ = {isa = PBXBuildFile; productRef = C8C838D7FA313FEBEF8094FA /* IbisKit */; };
+		CFC4BFC887DBBDEACC5BC9FD /* open_runde_bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 9EA0A594BD4C0A70F51B5014 /* open_runde_bold.otf */; };
+		DCADE4E0B776BAA1173506E4 /* atkinson_hyperlegible_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = ACF8BB43E0463E61573A222A /* atkinson_hyperlegible_bold.ttf */; };
+		DE97BD2F7638C7029A593330 /* ProviderTransportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98A7057EEB05E993C601A41E /* ProviderTransportTests.swift */; };
+		E1BC04EE1A3E97AEB8871367 /* LocalService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0F0D135171087044D19075C /* LocalService.swift */; };
+		F54A43887AEB1F80317058D4 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 69375D13A6CE38A887394788 /* InfoPlist.strings */; };
+		F591F234422BEE31DD346899 /* liquid-funding.txt in Resources */ = {isa = PBXBuildFile; fileRef = 7C2A120314A8EA5173CB0DE9 /* liquid-funding.txt */; };
+		FBD0BC625FA1E5B907C0CED9 /* ElectrumFixture.swift in Sources */ = {isa = PBXBuildFile; fileRef = E82D6EA538E9B1D52934B583 /* ElectrumFixture.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		2E10B45B8E6A69D9FD31082A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D5E970AA3BD9BC7DCFC8302E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D565148955C51A914A898886;
+			remoteInfo = IbisWallet;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		02F4F214F6875A68F8E3DFD3 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		1191F79029FD10B89BFAA052 /* IbisWallet.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = IbisWallet.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		126B9B04713AE6746D26FBC1 /* ConnectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionTests.swift; sourceTree = "<group>"; };
+		1D0C2BD78AFBB035B0BED135 /* IbisWalletUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = IbisWalletUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2B850E37330A4189EECCD0DA /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		3392B2605F38758C0855C995 /* WalletRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletRecoveryTests.swift; sourceTree = "<group>"; };
+		3400C24948347BA6D9226BD7 /* ios */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ios; path = .; sourceTree = SOURCE_ROOT; };
+		4A95B6EE4EBC50064B562ACC /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		60C6B0048588D8C8A0F87480 /* LocalSpendingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalSpendingTests.swift; sourceTree = "<group>"; };
+		6FA96BDC9A7A9A523A5D24FB /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		71EC262B5309609D5459DB95 /* BoltFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoltFixture.swift; sourceTree = "<group>"; };
+		7953772C52B0A77BA27FE3A7 /* open_runde_license.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = open_runde_license.txt; sourceTree = "<group>"; };
+		7B5FFE81C008329017AFCCBD /* IbisKitDeviceTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = IbisKitDeviceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7C2A120314A8EA5173CB0DE9 /* liquid-funding.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "liquid-funding.txt"; sourceTree = "<group>"; };
+		88E9CB055CD03828C19D98AD /* LiquidTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidTests.swift; sourceTree = "<group>"; };
+		98A7057EEB05E993C601A41E /* ProviderTransportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderTransportTests.swift; sourceTree = "<group>"; };
+		9EA0A594BD4C0A70F51B5014 /* open_runde_bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = open_runde_bold.otf; sourceTree = "<group>"; };
+		A838E4BD003FBC85E4C8385A /* IbisWalletApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IbisWalletApp.swift; sourceTree = "<group>"; };
+		AC9AF146F021FA0D82BEB3BB /* atkinson_hyperlegible_regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = atkinson_hyperlegible_regular.ttf; sourceTree = "<group>"; };
+		ACF8BB43E0463E61573A222A /* atkinson_hyperlegible_bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = atkinson_hyperlegible_bold.ttf; sourceTree = "<group>"; };
+		B13872E58BFB19320B4B228F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B3ACD495CBA538C40B6F6720 /* id */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = id; path = id.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		B47E41073D50D3770C60EF31 /* WalletUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletUITests.swift; sourceTree = "<group>"; };
+		BF0C5BF6698F0D72C8E99739 /* open_runde_medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = open_runde_medium.otf; sourceTree = "<group>"; };
+		C8F5F50BBEFD4171E9B10E83 /* atkinson_hyperlegible_license.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = atkinson_hyperlegible_license.txt; sourceTree = "<group>"; };
+		C9C7B674E8FA9A5E1FD41284 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		D0F0D135171087044D19075C /* LocalService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalService.swift; sourceTree = "<group>"; };
+		D8E057037482D507DE893D75 /* PayjoinMailbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PayjoinMailbox.swift; sourceTree = "<group>"; };
+		DA14E647D727A8D86E3561D7 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		DF1DEB6B6C2C742ED81AF4F9 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		E82D6EA538E9B1D52934B583 /* ElectrumFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElectrumFixture.swift; sourceTree = "<group>"; };
+		E8BCD721C900EF399D80AC74 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		EF8DECF9FF5BA9DE805F97A4 /* ArkSDKTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArkSDKTests.swift; sourceTree = "<group>"; };
+		F18F12EE6A90AF57A2D6A27C /* SecurityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityTests.swift; sourceTree = "<group>"; };
+		F43758C79CDD8A4DC31AA70C /* ElectrumChain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElectrumChain.swift; sourceTree = "<group>"; };
+		F652FC2F3E7A76449399A5BD /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		F919115B76E27D0768F00337 /* open_runde_regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = open_runde_regular.otf; sourceTree = "<group>"; };
+		FC85434B7F45FB308E841A4B /* open_runde_semibold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = open_runde_semibold.otf; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		063604485D213EEF4BE39D38 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AF29C11A0C54494E3633DA2F /* IbisKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A2596B72211A5A8E2F75348 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2A2FB6E2449002118F471AAA /* IbisKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA594F9DD2F54CE518674F17 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				111389D9107F5755B652523F /* IbisKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0EADA2BA22B5FB352332D672 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				EF8DECF9FF5BA9DE805F97A4 /* ArkSDKTests.swift */,
+				71EC262B5309609D5459DB95 /* BoltFixture.swift */,
+				F43758C79CDD8A4DC31AA70C /* ElectrumChain.swift */,
+				E82D6EA538E9B1D52934B583 /* ElectrumFixture.swift */,
+				D0F0D135171087044D19075C /* LocalService.swift */,
+				D8E057037482D507DE893D75 /* PayjoinMailbox.swift */,
+				98A7057EEB05E993C601A41E /* ProviderTransportTests.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		33808C8F2D1876227B47E828 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				60C6B0048588D8C8A0F87480 /* LocalSpendingTests.swift */,
+				F18F12EE6A90AF57A2D6A27C /* SecurityTests.swift */,
+				3392B2605F38758C0855C995 /* WalletRecoveryTests.swift */,
+				B47E41073D50D3770C60EF31 /* WalletUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		409C992E7AD0D97E7FA93689 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B13872E58BFB19320B4B228F /* Assets.xcassets */,
+				ACF8BB43E0463E61573A222A /* atkinson_hyperlegible_bold.ttf */,
+				C8F5F50BBEFD4171E9B10E83 /* atkinson_hyperlegible_license.txt */,
+				AC9AF146F021FA0D82BEB3BB /* atkinson_hyperlegible_regular.ttf */,
+				9EA0A594BD4C0A70F51B5014 /* open_runde_bold.otf */,
+				7953772C52B0A77BA27FE3A7 /* open_runde_license.txt */,
+				BF0C5BF6698F0D72C8E99739 /* open_runde_medium.otf */,
+				F919115B76E27D0768F00337 /* open_runde_regular.otf */,
+				FC85434B7F45FB308E841A4B /* open_runde_semibold.otf */,
+				C9C7B674E8FA9A5E1FD41284 /* PrivacyInfo.xcprivacy */,
+				69375D13A6CE38A887394788 /* InfoPlist.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		56E2AF277FD588FF18B4D98C = {
+			isa = PBXGroup;
+			children = (
+				5FC5A8974A160F86AD6EC874 /* App */,
+				DFC7C941068972CCE00BFC96 /* DeviceTests */,
+				B0323291730398A824740926 /* Launcher */,
+				ABFCD0049779D01B07D5CD7C /* Packages */,
+				782DB2D74BC34CCCA595C683 /* Tests */,
+				33808C8F2D1876227B47E828 /* UITests */,
+				E13DC14E47D738708720B4FC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5FC5A8974A160F86AD6EC874 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				409C992E7AD0D97E7FA93689 /* Resources */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		782DB2D74BC34CCCA595C683 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				0EADA2BA22B5FB352332D672 /* Support */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		ABFCD0049779D01B07D5CD7C /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				3400C24948347BA6D9226BD7 /* ios */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		B0323291730398A824740926 /* Launcher */ = {
+			isa = PBXGroup;
+			children = (
+				A838E4BD003FBC85E4C8385A /* IbisWalletApp.swift */,
+			);
+			path = Launcher;
+			sourceTree = "<group>";
+		};
+		DFC7C941068972CCE00BFC96 /* DeviceTests */ = {
+			isa = PBXGroup;
+			children = (
+				126B9B04713AE6746D26FBC1 /* ConnectionTests.swift */,
+				7C2A120314A8EA5173CB0DE9 /* liquid-funding.txt */,
+				88E9CB055CD03828C19D98AD /* LiquidTests.swift */,
+			);
+			path = DeviceTests;
+			sourceTree = "<group>";
+		};
+		E13DC14E47D738708720B4FC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7B5FFE81C008329017AFCCBD /* IbisKitDeviceTests.xctest */,
+				1191F79029FD10B89BFAA052 /* IbisWallet.app */,
+				1D0C2BD78AFBB035B0BED135 /* IbisWalletUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		331F595B927877DF6EB05BAD /* IbisWalletUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F0FA42B842E0544B4A041466 /* Build configuration list for PBXNativeTarget "IbisWalletUITests" */;
+			buildPhases = (
+				884BF6E680C255FE173C3E81 /* Sources */,
+				6A2596B72211A5A8E2F75348 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B1538F439357699195CAA4DD /* PBXTargetDependency */,
+			);
+			name = IbisWalletUITests;
+			packageProductDependencies = (
+				E30F200C63BF5CDC170FE3A9 /* IbisKit */,
+			);
+			productName = IbisWalletUITests;
+			productReference = 1D0C2BD78AFBB035B0BED135 /* IbisWalletUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		7B76E458558630C01D9328FE /* IbisKitDeviceTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DC7E0F74119BD7B082ECC96F /* Build configuration list for PBXNativeTarget "IbisKitDeviceTests" */;
+			buildPhases = (
+				A9E73A80969DC44C06F97629 /* Sources */,
+				61AF328E61567F3532468401 /* Resources */,
+				CA594F9DD2F54CE518674F17 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = IbisKitDeviceTests;
+			packageProductDependencies = (
+				591A710646AEC8D127A138C9 /* IbisKit */,
+			);
+			productName = IbisKitDeviceTests;
+			productReference = 7B5FFE81C008329017AFCCBD /* IbisKitDeviceTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		D565148955C51A914A898886 /* IbisWallet */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4FAC51E27A91BF348A316909 /* Build configuration list for PBXNativeTarget "IbisWallet" */;
+			buildPhases = (
+				BFF30A5C769B7FA064A36C4B /* Sources */,
+				1C17754175038D656EFD18DE /* Resources */,
+				063604485D213EEF4BE39D38 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = IbisWallet;
+			packageProductDependencies = (
+				C8C838D7FA313FEBEF8094FA /* IbisKit */,
+			);
+			productName = IbisWallet;
+			productReference = 1191F79029FD10B89BFAA052 /* IbisWallet.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D5E970AA3BD9BC7DCFC8302E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					331F595B927877DF6EB05BAD = {
+						TestTargetID = D565148955C51A914A898886;
+					};
+					D565148955C51A914A898886 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = ACA45BDBA76766FC1DD00274 /* Build configuration list for PBXProject "IbisWallet" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				de,
+				en,
+				es,
+				fr,
+				id,
+				ja,
+				"pt-BR",
+				ru,
+				"zh-Hans",
+			);
+			mainGroup = 56E2AF277FD588FF18B4D98C;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				48EB10F73A9592DADD49F99D /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E13DC14E47D738708720B4FC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D565148955C51A914A898886 /* IbisWallet */,
+				7B76E458558630C01D9328FE /* IbisKitDeviceTests */,
+				331F595B927877DF6EB05BAD /* IbisWalletUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1C17754175038D656EFD18DE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				67A0149ADE21A8CB6C4E2AF6 /* Assets.xcassets in Resources */,
+				F54A43887AEB1F80317058D4 /* InfoPlist.strings in Resources */,
+				0036F5A903EA2015688E5F83 /* PrivacyInfo.xcprivacy in Resources */,
+				DCADE4E0B776BAA1173506E4 /* atkinson_hyperlegible_bold.ttf in Resources */,
+				0C1D333E977D8969428355CC /* atkinson_hyperlegible_license.txt in Resources */,
+				5BD4574A8B9FA5755114E01C /* atkinson_hyperlegible_regular.ttf in Resources */,
+				CFC4BFC887DBBDEACC5BC9FD /* open_runde_bold.otf in Resources */,
+				A981A9F1D2026A4F4ABE1F6E /* open_runde_license.txt in Resources */,
+				05BCCE21268511B8AC7C3E10 /* open_runde_medium.otf in Resources */,
+				325C077A093B6C506A9E023E /* open_runde_regular.otf in Resources */,
+				026471F927E51C8E4441394B /* open_runde_semibold.otf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		61AF328E61567F3532468401 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F591F234422BEE31DD346899 /* liquid-funding.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		884BF6E680C255FE173C3E81 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5CADDAA755AD8D1BAD531C8D /* ElectrumChain.swift in Sources */,
+				FBD0BC625FA1E5B907C0CED9 /* ElectrumFixture.swift in Sources */,
+				1B283DB6BF3728CFDDFB7B87 /* LocalSpendingTests.swift in Sources */,
+				38908CFB0A4C88AAC48D6122 /* SecurityTests.swift in Sources */,
+				5BD9394F430472A58DA6FEC4 /* WalletRecoveryTests.swift in Sources */,
+				260DDB76A69DD2B527664B24 /* WalletUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A9E73A80969DC44C06F97629 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4BDBE9E43513F58FA920E048 /* ArkSDKTests.swift in Sources */,
+				419ED1CC37625540A23189E7 /* BoltFixture.swift in Sources */,
+				69CF1F79E395980FD7750C24 /* ConnectionTests.swift in Sources */,
+				6ED1C0449B401B0190D7978D /* ElectrumChain.swift in Sources */,
+				0AEA42B70136B12844101589 /* ElectrumFixture.swift in Sources */,
+				8A0046C34463F64188549B8E /* LiquidTests.swift in Sources */,
+				E1BC04EE1A3E97AEB8871367 /* LocalService.swift in Sources */,
+				AC29BAFE4502DD2F5F718CAA /* PayjoinMailbox.swift in Sources */,
+				DE97BD2F7638C7029A593330 /* ProviderTransportTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BFF30A5C769B7FA064A36C4B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AED2830C000CCFE5FB022DB4 /* IbisWalletApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B1538F439357699195CAA4DD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D565148955C51A914A898886 /* IbisWallet */;
+			targetProxy = 2E10B45B8E6A69D9FD31082A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		69375D13A6CE38A887394788 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				DA14E647D727A8D86E3561D7 /* de */,
+				02F4F214F6875A68F8E3DFD3 /* en */,
+				E8BCD721C900EF399D80AC74 /* es */,
+				F652FC2F3E7A76449399A5BD /* fr */,
+				B3ACD495CBA538C40B6F6720 /* id */,
+				DF1DEB6B6C2C742ED81AF4F9 /* ja */,
+				2B850E37330A4189EECCD0DA /* pt-BR */,
+				4A95B6EE4EBC50064B562ACC /* ru */,
+				6FA96BDC9A7A9A523A5D24FB /* zh-Hans */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		07DBE0B115B81BD908EEAF75 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+					"-lsqlite3",
+					"-lz",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = github.aeonbtc.ibiswallet.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = IbisWallet;
+			};
+			name = Debug;
+		};
+		1462689C524B41FF13E8CBF1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+					"-lsqlite3",
+					"-lz",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = github.aeonbtc.ibiswallet.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = IbisWallet;
+			};
+			name = Release;
+		};
+		66282DF37D876356F1C1C2C5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = Calculator;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/IbisWallet.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+					"-lsqlite3",
+					"-lz",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = github.aeonbtc.ibiswallet;
+				PRODUCT_NAME = IbisWallet;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		73D69D3B8F3AD729C649CB5D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 25;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C471DAEFA63A58EC1ABB27B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+					"-lsqlite3",
+					"-lz",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = github.aeonbtc.ibiswallet.devicetests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C8E1DF402981101B5F86BB7A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+					"-lsqlite3",
+					"-lz",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = github.aeonbtc.ibiswallet.devicetests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D7E19E0E3E33AE98BC1B7B48 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = Calculator;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/IbisWallet.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+					"-lsqlite3",
+					"-lz",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = github.aeonbtc.ibiswallet;
+				PRODUCT_NAME = IbisWallet;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D932830B759218219CF5831F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 25;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4FAC51E27A91BF348A316909 /* Build configuration list for PBXNativeTarget "IbisWallet" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				66282DF37D876356F1C1C2C5 /* Debug */,
+				D7E19E0E3E33AE98BC1B7B48 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		ACA45BDBA76766FC1DD00274 /* Build configuration list for PBXProject "IbisWallet" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				73D69D3B8F3AD729C649CB5D /* Debug */,
+				D932830B759218219CF5831F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DC7E0F74119BD7B082ECC96F /* Build configuration list for PBXNativeTarget "IbisKitDeviceTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C471DAEFA63A58EC1ABB27B4 /* Debug */,
+				C8E1DF402981101B5F86BB7A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F0FA42B842E0544B4A041466 /* Build configuration list for PBXNativeTarget "IbisWalletUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				07DBE0B115B81BD908EEAF75 /* Debug */,
+				1462689C524B41FF13E8CBF1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		48EB10F73A9592DADD49F99D /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		591A710646AEC8D127A138C9 /* IbisKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = IbisKit;
+		};
+		C8C838D7FA313FEBEF8094FA /* IbisKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = IbisKit;
+		};
+		E30F200C63BF5CDC170FE3A9 /* IbisKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = IbisKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = D5E970AA3BD9BC7DCFC8302E /* Project object */;
+}

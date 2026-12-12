@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#172027">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Ibis Wallet · iOS storyboard</title>
+  <link rel="icon" type="image/png" href="assets/ibis.png">
+  <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="screens.css">
+  <link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="menu-icon" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h12"/></symbol>
+    <symbol id="print-icon" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></symbol>
+    <symbol id="info-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3.5v-.25"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="16" rx="2"/><path d="M4 7v12q0 3 3 3h9"/></symbol>
+  </svg>
+  <a class="skip" href="#content">Skip to screens</a>
+  <aside id="sidebar" aria-label="Screen index">
+    <a class="brand" href="#all" aria-label="Ibis Wallet, all screens">
+      <span class="mark"><img src="assets/ibis.png" alt=""></span>
+      <span>Ibis Wallet<small>iOS storyboard</small></span>
+    </a>
+    <nav id="chapters" aria-label="Chapters"></nav>
+    <button class="guide" id="guide"><svg><use href="#info-icon"/></svg> About this guide</button>
+  </aside>
+  <button id="shade" hidden aria-label="Close screen index"></button>
+  <div id="workspace">
+    <header class="topbar">
+      <button id="menu" class="icon-button mobile" aria-controls="sidebar" aria-expanded="false" aria-label="Open screen index"><svg><use href="#menu-icon"/></svg></button>
+      <div class="search" role="search">
+        <svg><use href="#search-icon"/></svg>
+        <input id="query" type="search" autocomplete="off" spellcheck="false" aria-label="Find a screen or option" placeholder="Find a screen or option…">
+        <kbd>/</kbd>
+      </div>
+      <div class="tools">
+        <button id="print" title="Print the entire storyboard" aria-label="Print storyboard"><svg><use href="#print-icon"/></svg><span>Print</span></button>
+        <span class="version">iOS 18+ <b>·</b> v1.0</span>
+      </div>
+    </header>
+    <main id="content" tabindex="-1">
+      <noscript>Enable JavaScript locally to browse the storyboard. The reader runs entirely offline.</noscript>
+    </main>
+    <div id="announce" class="visually-hidden" role="status" aria-live="polite"></div>
+  </div>
+  <dialog id="guide-dialog" aria-labelledby="guide-title">
+    <form method="dialog"><button class="icon-button" aria-label="Close guide"><svg><use href="#close"/></svg></button></form>
+    <div class="eyebrow">Ibis Wallet · Build 25</div>
+    <h2 id="guide-title">Reading the storyboard</h2>
+    <p>Pick a screen to see where it opens, what each control does and which screen comes next. Search also finds options under a menu or below the fold. Use the picture arrows to see more of a long form.</p>
+    <p><strong>UI test</strong> means the app was operated in a simulator. <strong>SwiftUI preview</strong> shows the same app views with disposable sample data. <strong>Flow diagram</strong> describes a conditional state, private step or system prompt.</p>
+    <p>The donation screen shows the project’s real Bitcoin address. Never send funds to an address or QR code in this guide. Camera, biometrics, physical signers, NFC and live provider behavior need separate verification.</p>
+    <p>For a code comparison, search for a SwiftUI type or an Android route such as <strong>Screen.SignTransaction</strong>. Expand <strong>Find in source</strong> at the end of a screen to see the matching names.</p>
+    <p>This guide works offline. Selecting a link only moves around the guide. It cannot sign, send, reveal a key or change a wallet.</p>
+    <div class="shortcuts"><span><kbd>/</kbd> Search</span><span><kbd>←</kbd><kbd>→</kbd> Screens</span><span><kbd>Esc</kbd> Back</span></div>
+  </dialog>
+  <dialog id="zoom" aria-label="Enlarged simulator screen"></dialog>
+  <div id="print-book" aria-hidden="true"></div>
+  <script src="library.js"></script>
+  <script src="chapters/01-start.js"></script>
+  <script src="chapters/02-setup.js"></script>
+  <script src="chapters/03-wallets.js"></script>
+  <script src="chapters/04-bitcoin.js"></script>
+  <script src="chapters/05-tools.js"></script>
+  <script src="chapters/06-private.js"></script>
+  <script src="chapters/07-liquid.js"></script>
+  <script src="chapters/08-lightning.js"></script>
+  <script src="chapters/09-spark.js"></script>
+  <script src="chapters/10-ark.js"></script>
+  <script src="chapters/11-settings.js"></script>
+  <script src="chapters/12-security.js"></script>
+  <script src="chapters/13-exchange.js"></script>
+  <script src="android.js"></script>
+  <script src="reader.js"></script>
+  <script src="print.js"></script>
+</body>
+</html>

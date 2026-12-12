@@ -1,0 +1,4 @@
+framework module IbisPayjoin {
+    umbrella header "IbisPayjoin.h"
+    export *
+}

@@ -1,0 +1,10 @@
+.build/
+/output/pdf/
+/output/handoff/
+/output/recordings/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcresult
+Secrets.xcconfig
