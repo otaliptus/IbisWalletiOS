@@ -70,20 +70,25 @@ actor LiquidWallet {
         try await probe.verifyNetwork()
         try Task.checkCancellation()
         guard session == generation else { throw CancellationError() }
-        let url: String
-        if route.proxy != nil || server.useSsl {
-            let bridge = try ElectrumTunnel(server: server, route: route)
-            tunnel = bridge
-            let port = try await bridge.start()
-            guard session == generation else { throw CancellationError() }
-            url = "tcp://127.0.0.1:\(port)"
-        } else { url = endpoint }
-        try Task.checkCancellation()
-        let client = try LiquidWalletKit.ElectrumClient.fromUrl(electrumUrl: url)
-        try client.ping()
-        height = try client.tip().height()
-        self.client = client
-        peer = (server, route)
+        do {
+            let url: String
+            if route.proxy != nil || server.useSsl {
+                let bridge = try ElectrumTunnel(server: server, route: route)
+                tunnel = bridge
+                let port = try await bridge.start()
+                guard session == generation else { throw CancellationError() }
+                url = "tcp://127.0.0.1:\(port)"
+            } else { url = endpoint }
+            try Task.checkCancellation()
+            let client = try LiquidWalletKit.ElectrumClient.fromUrl(electrumUrl: url)
+            try client.ping()
+            height = try client.tip().height()
+            self.client = client
+            peer = (server, route)
+        } catch {
+            disconnect()
+            throw error
+        }
     }
 
     /// The confidential address is converted locally to its script. Only the

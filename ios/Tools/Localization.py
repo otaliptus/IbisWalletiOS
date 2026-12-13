@@ -43,6 +43,63 @@ STATE_FILES = {
 }
 
 
+def swift_strings(line):
+    """Yield plain (non-interpolated) Swift string literals on a line, including
+    literals nested inside \\(...) interpolations, without losing quote sync."""
+    i = 0
+    n = len(line)
+    while i < n:
+        ch = line[i]
+        if ch == "/" and i + 1 < n and line[i + 1] == "/":
+            break
+        if ch != '"':
+            i += 1
+            continue
+        i += 1
+        chars = []
+        interpolated = False
+        while i < n:
+            c = line[i]
+            if c == '"':
+                i += 1
+                if not interpolated:
+                    yield "".join(chars)
+                break
+            if c == "\\" and i + 1 < n:
+                nxt = line[i + 1]
+                if nxt == "(":
+                    interpolated = True
+                    i += 2
+                    depth = 1
+                    start = i
+                    while i < n and depth > 0:
+                        if line[i] == '"':
+                            # Skip nested string literal inside interpolation, scanning it via recursion.
+                            i += 1
+                            while i < n:
+                                if line[i] == "\\" and i + 1 < n:
+                                    i += 2
+                                elif line[i] == '"':
+                                    i += 1
+                                    break
+                                else:
+                                    i += 1
+                            continue
+                        if line[i] == "(":
+                            depth += 1
+                        elif line[i] == ")":
+                            depth -= 1
+                        i += 1
+                    yield from swift_strings(line[start : i - 1])
+                    continue
+                chars.append(c)
+                chars.append(nxt)
+                i += 2
+                continue
+            chars.append(c)
+            i += 1
+
+
 def ui_copy():
     """Find literal labels and alternatives. Add computed labels to the catalog explicitly."""
     keys = set(PERMISSIONS.values()) | {"Electrum server", "Custom", "Direct", "Low", "Medium", "High"}
@@ -52,8 +109,8 @@ def ui_copy():
             if line.lstrip().startswith("//"):
                 continue
             if view or LOCAL_CONTROLS.search(line) or path.name in STATE_FILES:
-                for match in STRINGS.finditer(line):
-                    value = match.group(1).strip()
+                for raw in swift_strings(line):
+                    value = raw.strip()
                     if not re.match(r'[A-Z]|^iOS |^\d+ attempts?$|^(blocks|selected|words)$', value) or value in LITERAL:
                         continue
                     if re.search(r'[{}\\]|\.swift|^https?://|^[A-Z_]+_[A-Z_]+$', value):

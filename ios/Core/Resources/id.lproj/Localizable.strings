@@ -108,6 +108,7 @@
 "Amount required" = "Jumlah diperlukan";
 "Amount, recipient, and fee were approved." = "Jumlah, penerima, dan biaya telah disetujui.";
 "Amountless Lightning invoices are not supported" = "Invoice Lightning tanpa jumlah tidak didukung";
+"An exit cannot be cancelled after broadcast." = "Proses keluar tidak dapat dibatalkan setelah disiarkan.";
 "Animated QR codes" = "Kode QR animasi";
 "Anyone tapping this phone can read the PSBT. Sharing stops automatically." = "Siapa pun yang mengetuk ponsel ini dapat membaca PSBT. Berbagi berhenti otomatis.";
 "Anyone with access to your device will be able to open the app. Wallet secrets will no longer use session wrapping and rely only on device encryption." = "Siapa pun dengan akses ke perangkat Anda dapat membuka aplikasi. Rahasia dompet tidak lagi menggunakan pembungkusan sesi dan hanya bergantung pada enkripsi perangkat.";
@@ -417,6 +418,7 @@
 "Check the key, network and derivation path." = "Periksa kunci, jaringan, dan jalur derivasi.";
 "Check the swap history for deposit confirmations and the provider’s payout." = "Periksa riwayat pertukaran untuk melihat konfirmasi setoran dan pembayaran penyedia.";
 "Check the transaction history before retrying. Later recipients were skipped." = "Periksa riwayat transaksi sebelum mencoba lagi. Penerima berikutnya dilewati.";
+"Check the transaction history first. A transaction already shared with the other participant may still be broadcast." = "Periksa riwayat transaksi dahulu. Transaksi yang telah dibagikan dengan pihak lain masih dapat disiarkan.";
 "Check the transaction history first. Only the previously approved transaction will be sent again." = "Periksa riwayat transaksi dahulu. Hanya transaksi yang telah disetujui yang dikirim ulang.";
 "Check this restored connection before sending credentials to the node." = "Periksa koneksi yang dipulihkan sebelum mengirim kredensial ke node.";
 "Check your seed words, their order and the seed format." = "Periksa kata-kata frasa benih, urutan, dan formatnya.";
@@ -714,6 +716,8 @@
 "Details" = "Rincian";
 "Detect, warn, and isolate dust TXs" = "Deteksi, peringatkan, dan isolasi TX debu";
 "Deutsch" = "Deutsch";
+"Dice only. Roll a fair six-sided die at least 100 times. No device randomness is mixed in." = "Hanya dadu. Lempar dadu enam sisi yang adil minimal 100 kali. Tidak ada keacakan perangkat yang dicampurkan.";
+"Dice only. Roll a fair six-sided die at least 50 times. No device randomness is mixed in." = "Hanya dadu. Lempar dadu enam sisi yang adil minimal 50 kali. Tidak ada keacakan perangkat yang dicampurkan.";
 "Dice roll entropy" = "Entropi lemparan dadu";
 "Dice rolls" = "Hasil lemparan dadu";
 "Direct" = "Langsung";
@@ -2365,6 +2369,7 @@
 "This sends your payout address to SideSwap. You will review the funding transaction before signing." = "Alamat pencairan Anda akan dikirim ke SideSwap. Anda akan meninjau transaksi pendanaan sebelum menandatangani.";
 "This server does not advertise silent payment support." = "Server ini tidak menyatakan dukungan untuk Silent Payments.";
 "This server only scans the default address. Switch servers to scan labeled addresses." = "Server ini hanya memindai alamat bawaan. Ganti server untuk memindai alamat berlabel.";
+"This signs transactions without broadcasting." = "Ini menandatangani transaksi tanpa menyiarkannya.";
 "This transaction cannot be replaced. It may not signal RBF or was already replaced in the mempool." = "Transaksi ini tidak dapat diganti. Mungkin tidak menandai RBF atau sudah diganti di mempool.";
 "This wallet Ark balance" = "Saldo Ark dompet ini";
 "This wallet added no signatures. Inputs may already be signed or belong to another wallet." = "Dompet ini tidak menambahkan tanda tangan. Input mungkin sudah ditandatangani atau milik dompet lain.";
@@ -2669,6 +2674,7 @@
 "[fingerprint/path]xpub or seed phrase" = "[fingerprint/path]xpub atau frasa seed";
 "[own]" = "[milik sendiri]";
 "address" = "alamat";
+"blocks" = "blok";
 "blockstream.info" = "blockstream.info";
 "cHNldP8…" = "cHNldP8…";
 "deposit" = "setor";

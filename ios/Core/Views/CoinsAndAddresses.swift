@@ -41,13 +41,14 @@ struct ActivityDetail: View {
     }
 
     private var feeActions: [FeeAction] {
-        guard model.bitcoin != nil, initial.rail == .bitcoin,
+        guard let engine = model.bitcoin, initial.rail == .bitcoin,
               let live = model.balance.history.first(where: { $0.id == initial.id }), live.pending else { return [] }
+        let canSpend = model.balance.coins.contains { $0.txid == live.id && !$0.confirmed }
         if live.sent {
+            if engine.spendsSilentInput(live.id) { return canSpend ? [.child] : [] }
             let canCancel = live.replaceable && live.outputs.contains { !$0.mine }
             return canCancel ? [.replace, .cancel] : [.replace]
         }
-        let canSpend = model.balance.coins.contains { $0.txid == live.id && !$0.confirmed }
         return canSpend ? [.child] : []
     }
 

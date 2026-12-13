@@ -63,7 +63,9 @@ extension NodeClient {
         async let summary = try? call("/v1/balance/blockchain")
         let unspent: JSONObject?
         do { unspent = try await call("/v1/utxos?min_confs=0&max_confs=9999999") }
-        catch { unspent = try? await call("/v2/wallet/utxos?min_confs=0&max_confs=9999999") }
+        catch {
+            unspent = try? await call("/v2/wallet/utxos", ["min_confs": 0, "max_confs": 9_999_999], verb: "POST")
+        }
         for row in unspent?.rows("utxos") ?? [] {
             let ref = row.object("outpoint")
             let id = ref.string("txid_str", ref.string("txid"))

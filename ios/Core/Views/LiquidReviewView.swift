@@ -68,19 +68,39 @@ struct LiquidReviewView: View {
         }
         .walletExport($file)
         .disabled(working)
+        .onChange(of: model.networkID) { confirming = false }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.data]) { result in
             do { combine(try WalletFile.read(result.get(), maximum: TransactionReview.maxBytes * 2)) }
             catch { model.report(error) }
         }
         .confirmationDialog(tr("Broadcast transaction?"), isPresented: $confirming, titleVisibility: .visible) {
-            Button(tr("Broadcast"), role: .destructive) { model.authorize(spend: true) { send() } }
+            Button(tr("Broadcast"), role: .destructive) {
+                let epoch = model.networkID
+                let walletID = model.current?.id
+                let expected = review
+                let session = model.liquid
+                model.authorize(spend: true) {
+                    send(epoch: epoch, walletID: walletID, expected: expected, session: session)
+                }
+            }
         } message: { Text(tr("This sends the reviewed transaction to the Liquid network.")) }
     }
 
     @ViewBuilder private var signing: some View {
         if model.current?.source.recovery != nil {
             Button(tr("Sign Transaction")) {
-                model.authorize(spend: true) { combine(nil) }
+                let epoch = model.networkID
+                let walletID = model.current?.id
+                let expected = review
+                let session = model.liquid
+                model.authorize(spend: true) {
+                    guard epoch == model.networkID, walletID == model.current?.id,
+                          !model.lockedWallet, model.liquid === session, review.id == expected.id else {
+                        model.report(WalletError.stale)
+                        return
+                    }
+                    combine(nil)
+                }
             }.buttonStyle(ActionStyle())
         }
         Panel("Import signed PSET") {
@@ -125,16 +145,20 @@ struct LiquidReviewView: View {
         }
     }
 
-    private func send() {
-        guard let session = model.liquid, !model.spending, model.status == .online else { return }
-        let epoch = model.networkID
+    private func send(epoch: UUID, walletID: UUID?, expected: LiquidReview, session: LiquidWallet?) {
+        guard let session, model.liquid === session, epoch == model.networkID, walletID == model.current?.id,
+              !model.lockedWallet, review.id == expected.id, !model.spending, model.status == .online else {
+            model.report(WalletError.stale)
+            return
+        }
         model.spending = true
         working = true
         Task {
-            defer { model.spending = false; working = false }
             do {
-                let id = try await session.broadcast(review, frozen: model.current?.unavailableCoins ?? [])
-                guard epoch == model.networkID else { return }
+                let id = try await session.broadcast(expected, frozen: model.current?.unavailableCoins ?? [])
+                model.spending = false
+                working = false
+                guard epoch == model.networkID, model.liquid === session, walletID == model.current?.id else { return }
                 result = id
                 model.updateWallet {
                     $0.pendingPSET = nil
@@ -142,7 +166,11 @@ struct LiquidReviewView: View {
                 }
                 model.resetDrafts()
                 model.syncLiquid()
-            } catch { if epoch == model.networkID { model.report(error as? WalletError ?? WalletError.network) } }
+            } catch {
+                model.spending = false
+                working = false
+                if epoch == model.networkID { model.report(error as? WalletError ?? WalletError.network) }
+            }
         }
     }
 }

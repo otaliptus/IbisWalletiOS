@@ -142,15 +142,9 @@ final class BitcoinWallet {
         let identifiers = Set(allowed.map(\.id))
         let outputs = wallet.listUnspent().map(\.outpoint)
         let sequence: UInt32 = policy.replaceByFee ? 0xfffffffd : 0xfffffffe
-        var builder = TxBuilder().feeRate(feeRate: feeRate).setExactSequence(nsequence: sequence)
-        if selected.isEmpty {
-            builder = builder.unspendable(unspendable: outputs.filter { !identifiers.contains($0.identifier) })
-        } else {
-            builder = builder.addUtxos(outpoints: outputs.filter { selected.contains($0.identifier) }).manuallySelectedOnly()
-        }
-        builder = try addingSilentInputs(to: builder, ids: identifiers, sequence: sequence)
         var drain = false
         var total: UInt64 = 0
+        var targets = [(Script, UInt64?)]()
         for recipient in recipients {
             guard let address = try? Address(address: recipient.address, network: .bitcoin) else {
                 throw WalletError.invalidAddress
@@ -159,16 +153,78 @@ final class BitcoinWallet {
             if let value = recipient.amount {
                 guard value > 0, value <= AmountUnit.maxMoney - total else { throw WalletError.invalidAmount }
                 total += value
-                builder = builder.addRecipient(script: script, amount: .fromSat(satoshi: value))
+                targets.append((script, value))
             } else {
                 guard !drain else { throw WalletError.invalidAmount }
                 drain = true
-                if selected.isEmpty { builder = builder.drainWallet() }
-                builder = builder.drainTo(script: script)
+                targets.append((script, nil))
             }
         }
+        func makeBuilder(silentIDs: Set<String>) throws -> TxBuilder {
+            var builder = TxBuilder().feeRate(feeRate: feeRate).setExactSequence(nsequence: sequence)
+            if selected.isEmpty {
+                builder = builder.unspendable(unspendable: outputs.filter { !identifiers.contains($0.identifier) })
+            } else {
+                builder = builder.addUtxos(outpoints: outputs.filter { selected.contains($0.identifier) }).manuallySelectedOnly()
+            }
+            builder = try addingSilentInputs(to: builder, ids: silentIDs, sequence: sequence)
+            for (script, value) in targets {
+                if let value {
+                    builder = builder.addRecipient(script: script, amount: .fromSat(satoshi: value))
+                } else {
+                    if selected.isEmpty { builder = builder.drainWallet() }
+                    builder = builder.drainTo(script: script)
+                }
+            }
+            return builder
+        }
+
         let preferChange = policy.consolidateChange && selected.isEmpty && allowed.contains(where: \.isChange)
-        let psbt = try finish(builder, preferChange: preferChange)
+        let psbt: Psbt
+        if !selected.isEmpty {
+            psbt = try finish(try makeBuilder(silentIDs: selected.intersection(identifiers)), preferChange: false)
+        } else if drain {
+            if preferChange {
+                let silentChange = Set(silentLedger.spendable.filter { $0.label == 0 && identifiers.contains($0.id) }.map(\.id))
+                do {
+                    psbt = try makeBuilder(silentIDs: silentChange).changePolicy(changePolicy: .onlyChange).finish(wallet: wallet)
+                } catch CreateTxError.InsufficientFunds, CreateTxError.NoUtxosSelected, CreateTxError.CoinSelection {
+                    psbt = try finish(try makeBuilder(silentIDs: identifiers), preferChange: false)
+                } catch CreateTxError.OutputBelowDustLimit { throw WalletError.invalidAmount }
+                catch { throw WalletError.invalidTransaction }
+            } else {
+                psbt = try finish(try makeBuilder(silentIDs: identifiers), preferChange: false)
+            }
+        } else {
+            // In automatic selection, avoid forcing foreign Silent Payment UTXOs
+            // into spends that descriptor coins can cover on their own.
+            let silentPool = silentLedger.spendable
+                .filter { identifiers.contains($0.id) }
+                .sorted { $0.amount > $1.amount }
+            let hasDescriptorCoins = outputs.contains { identifiers.contains($0.identifier) }
+            var built: Psbt?
+            if hasDescriptorCoins {
+                do { built = try finish(try makeBuilder(silentIDs: []), preferChange: preferChange) }
+                catch WalletError.insufficientFunds {}
+            }
+            if built == nil {
+                var chosen = Set<String>()
+                var lastError: Error = WalletError.insufficientFunds
+                for coin in silentPool {
+                    chosen.insert(coin.id)
+                    do {
+                        built = try finish(try makeBuilder(silentIDs: chosen), preferChange: preferChange)
+                        break
+                    } catch let error as WalletError where error == .insufficientFunds {
+                        lastError = error
+                    }
+                }
+                guard let built else { throw lastError }
+                psbt = built
+            } else {
+                psbt = built!
+            }
+        }
         var review = try TransactionReview(psbt: psbt, wallet: wallet)
         review.requestedRate = rate
         review.knowsRecipients = true
@@ -181,9 +237,11 @@ final class BitcoinWallet {
         for payment in silentLedger.spendable where ids.contains(payment.id) {
             guard let raw = silentLedger.transactions[payment.txid]?.bytes else { throw WalletError.stale }
             let previous = try Transaction(transactionBytes: raw)
+            // BDK expects witness-only satisfaction weight (P2TR key-path: 1 + 1 + 64 = 66 wu),
+            // and adds the 164 wu base TxIn header itself.
             result = try result.addForeignUtxoWithSequence(outpoint: payment.outpoint(),
                                                            psbtInput: payment.input(previous: previous),
-                                                           satisfactionWeight: 230, sequence: sequence)
+                                                           satisfactionWeight: 66, sequence: sequence)
         }
         return result
     }
@@ -241,9 +299,16 @@ final class BitcoinWallet {
         return try review.sign(using: wallet)
     }
 
+    func spendsSilentInput(_ txid: String) -> Bool {
+        silentLedger.coins.values.contains { $0.spentBy == txid }
+    }
+
     func recordBroadcast(_ transaction: Transaction, replacing: String? = nil, at date: Date = Date()) {
-        if let replacing, let id = try? Txid.fromString(hex: replacing) {
-            wallet.applyEvictedTxs(evictedTxs: [EvictedTx(txid: id, evictedAt: UInt64(date.timeIntervalSince1970))])
+        if let replacing {
+            if let id = try? Txid.fromString(hex: replacing) {
+                wallet.applyEvictedTxs(evictedTxs: [EvictedTx(txid: id, evictedAt: UInt64(date.timeIntervalSince1970))])
+            }
+            silentLedger.evict(replacing)
         }
         if !silentLedger.coins.isEmpty {
             let fee = try? wallet.calculateFee(tx: transaction).toSat()

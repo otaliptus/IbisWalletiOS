@@ -14,7 +14,7 @@ enum ServiceHost {
         while text.hasSuffix("/") { text.removeLast() }
         guard !text.contains("\\"), let url = URL(string: text, encodingInvalidCharacters: false),
               url.query == nil, url.fragment == nil, url.user == nil, url.password == nil,
-              let host = url.host, !host.isEmpty, (1...65535).contains(url.port ?? 443),
+              let host = url.host?.lowercased(), !host.isEmpty, !host.hasSuffix("."), (1...65535).contains(url.port ?? 443),
               url.scheme?.lowercased() == "https" ||
                 (url.scheme?.lowercased() == "http" && (host.hasSuffix(".onion") || ["localhost", "127.0.0.1"].contains(host))) else {
             throw WalletError.invalidRequest

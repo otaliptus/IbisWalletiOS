@@ -108,6 +108,7 @@
 "Amount required" = "Amount required";
 "Amount, recipient, and fee were approved." = "Amount, recipient, and fee were approved.";
 "Amountless Lightning invoices are not supported" = "Amountless Lightning invoices are not supported";
+"An exit cannot be cancelled after broadcast." = "An exit cannot be cancelled after broadcast.";
 "Animated QR codes" = "Animated QR codes";
 "Anyone tapping this phone can read the PSBT. Sharing stops automatically." = "Anyone tapping this phone can read the PSBT. Sharing stops automatically.";
 "Anyone with access to your device will be able to open the app. Wallet secrets will no longer use session wrapping and rely only on device encryption." = "Anyone with access to your device will be able to open the app. Wallet secrets will no longer use session wrapping and rely only on device encryption.";
@@ -417,6 +418,7 @@
 "Check the key, network and derivation path." = "Check the key, network and derivation path.";
 "Check the swap history for deposit confirmations and the provider’s payout." = "Check the swap history for deposit confirmations and the provider’s payout.";
 "Check the transaction history before retrying. Later recipients were skipped." = "Check the transaction history before retrying. Later recipients were skipped.";
+"Check the transaction history first. A transaction already shared with the other participant may still be broadcast." = "Check the transaction history first. A transaction already shared with the other participant may still be broadcast.";
 "Check the transaction history first. Only the previously approved transaction will be sent again." = "Check the transaction history first. Only the previously approved transaction will be sent again.";
 "Check this restored connection before sending credentials to the node." = "Check this restored connection before sending credentials to the node.";
 "Check your seed words, their order and the seed format." = "Check your seed words, their order and the seed format.";
@@ -714,6 +716,8 @@
 "Details" = "Details";
 "Detect, warn, and isolate dust TXs" = "Detect, warn, and isolate dust TXs";
 "Deutsch" = "Deutsch";
+"Dice only. Roll a fair six-sided die at least 100 times. No device randomness is mixed in." = "Dice only. Roll a fair six-sided die at least 100 times. No device randomness is mixed in.";
+"Dice only. Roll a fair six-sided die at least 50 times. No device randomness is mixed in." = "Dice only. Roll a fair six-sided die at least 50 times. No device randomness is mixed in.";
 "Dice roll entropy" = "Dice roll entropy";
 "Dice rolls" = "Dice rolls";
 "Direct" = "Direct";
@@ -2365,6 +2369,7 @@
 "This sends your payout address to SideSwap. You will review the funding transaction before signing." = "This sends your payout address to SideSwap. You will review the funding transaction before signing.";
 "This server does not advertise silent payment support." = "This server does not advertise silent payment support.";
 "This server only scans the default address. Switch servers to scan labeled addresses." = "This server only scans the default address. Switch servers to scan labeled addresses.";
+"This signs transactions without broadcasting." = "This signs transactions without broadcasting.";
 "This transaction cannot be replaced. It may not signal RBF or was already replaced in the mempool." = "This transaction cannot be replaced. It may not signal RBF or was already replaced in the mempool.";
 "This wallet Ark balance" = "This wallet Ark balance";
 "This wallet added no signatures. Inputs may already be signed or belong to another wallet." = "This wallet added no signatures. Inputs may already be signed or belong to another wallet.";
@@ -2669,6 +2674,7 @@
 "[fingerprint/path]xpub or seed phrase" = "[fingerprint/path]xpub or seed phrase";
 "[own]" = "[own]";
 "address" = "address";
+"blocks" = "blocks";
 "blockstream.info" = "blockstream.info";
 "cHNldP8…" = "cHNldP8…";
 "deposit" = "deposit";

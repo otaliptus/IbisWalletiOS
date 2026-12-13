@@ -1,3 +1,4 @@
+import BitcoinDevKit
 import BreezSdkSpark
 import Foundation
 
@@ -26,7 +27,10 @@ extension SparkReview {
               original.feePolicy == .feesIncluded, fresh.feePolicy == .feesIncluded,
               fresh.amount == original.amount, fresh.tokenIdentifier == nil,
               case let .bitcoinAddress(address, quote) = fresh.paymentMethod,
-              address.network == .bitcoin, address.address == target.destination,
+              address.network == .bitcoin,
+              let freshTarget = try? Address(address: address.address, network: .bitcoin).description,
+              let expectedTarget = try? Address(address: target.destination, network: .bitcoin).description,
+              freshTarget == expectedTarget,
               String(try speed.cost(quote)) == fee else { throw WalletError.stale }
         guard TimeInterval(quote.expiresAt) > now.timeIntervalSince1970 else { throw WalletError.expired }
         try checkFunding(available: fresh.amount, now: now)

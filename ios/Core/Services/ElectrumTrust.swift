@@ -36,17 +36,31 @@ extension WalletModel {
         guard let selected = preferences.bitcoinServer else { throw WalletError.offline }
         let tor = preferences.plan(selected, liquid: false).usesTor(selected)
         try validateTransferServer(selected, tor: tor, epoch: epoch)
-        let route = try await router.route(tor: tor)
-        try validateTransferServer(selected, tor: tor, epoch: epoch)
-        var settings = selected
-        if selected.useSsl {
-            let presented = try await ElectrumProbe.certificate(for: selected, route: route)
-            if selected.certificate != presented {
-                settings = try await reviewTransferCertificate(presented, for: selected, tor: tor, epoch: epoch)
+        let scoped = OnionRouter()
+        do {
+            let route = try await scoped.route(tor: tor)
+            try validateTransferServer(selected, tor: tor, epoch: epoch)
+            var settings = selected
+            if selected.useSsl {
+                let presented = try await ElectrumProbe.certificate(for: selected, route: route)
+                if selected.certificate != presented {
+                    settings = try await reviewTransferCertificate(presented, for: selected, tor: tor, epoch: epoch)
+                }
             }
+            try validateTransferServer(settings, tor: tor, epoch: epoch)
+            return BitcoinServer(settings: settings, route: route, ownedRouter: scoped)
+        } catch {
+            await scoped.stop()
+            throw error
         }
-        try validateTransferServer(settings, tor: tor, epoch: epoch)
-        return BitcoinServer(settings: settings, route: route)
+    }
+
+    func dismissCertificateReview(_ request: ElectrumTrustRequest) {
+        guard certificateReview?.id == request.id else { return }
+        certificateReview = nil
+        if request.transfer == nil, status == .offline {
+            Task { await router.stop() }
+        }
     }
 
     private func validateTransferServer(_ settings: ElectrumServer, tor: Bool, epoch: UUID) throws {

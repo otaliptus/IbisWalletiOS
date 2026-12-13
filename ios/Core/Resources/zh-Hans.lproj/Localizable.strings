@@ -108,6 +108,7 @@
 "Amount required" = "需要金额";
 "Amount, recipient, and fee were approved." = "金额、收款人和手续费已批准。";
 "Amountless Lightning invoices are not supported" = "不支持无金额的 Lightning Invoice";
+"An exit cannot be cancelled after broadcast." = "退出广播后无法取消。";
 "Animated QR codes" = "动态二维码";
 "Anyone tapping this phone can read the PSBT. Sharing stops automatically." = "轻触本机的任何人都可以读取PSBT。共享会自动停止。";
 "Anyone with access to your device will be able to open the app. Wallet secrets will no longer use session wrapping and rely only on device encryption." = "任何能访问你设备的人都能打开应用。钱包机密将不再使用会话封装，仅依赖设备加密。";
@@ -417,6 +418,7 @@
 "Check the key, network and derivation path." = "请检查密钥、网络和派生路径。";
 "Check the swap history for deposit confirmations and the provider’s payout." = "请在兑换历史中查看存款确认和提供商的付款情况。";
 "Check the transaction history before retrying. Later recipients were skipped." = "重试前请检查交易历史记录。后续收款人已跳过。";
+"Check the transaction history first. A transaction already shared with the other participant may still be broadcast." = "请先检查交易历史。已与对方共享的交易仍可能被广播。";
 "Check the transaction history first. Only the previously approved transaction will be sent again." = "请先检查交易历史。只会重新发送之前批准的那笔交易。";
 "Check this restored connection before sending credentials to the node." = "向节点发送凭据前，请检查恢复的连接。";
 "Check your seed words, their order and the seed format." = "请检查助记词、词序和格式。";
@@ -714,6 +716,8 @@
 "Details" = "详情";
 "Detect, warn, and isolate dust TXs" = "检测、警告并隔离粉尘交易";
 "Deutsch" = "Deutsch";
+"Dice only. Roll a fair six-sided die at least 100 times. No device randomness is mixed in." = "仅使用骰子。请至少投掷公平的六面骰子 100 次。不会混入设备随机性。";
+"Dice only. Roll a fair six-sided die at least 50 times. No device randomness is mixed in." = "仅使用骰子。请至少投掷公平的六面骰子 50 次。不会混入设备随机性。";
 "Dice roll entropy" = "骰子熵";
 "Dice rolls" = "掷骰结果";
 "Direct" = "直连";
@@ -2365,6 +2369,7 @@
 "This sends your payout address to SideSwap. You will review the funding transaction before signing." = "这会将你的收款地址发送给 SideSwap。签名前可核对入金交易。";
 "This server does not advertise silent payment support." = "此服务器未声明支持静默支付。";
 "This server only scans the default address. Switch servers to scan labeled addresses." = "此服务器仅扫描默认地址。请切换服务器以扫描带标签的地址。";
+"This signs transactions without broadcasting." = "这仅签署交易，不会广播。";
 "This transaction cannot be replaced. It may not signal RBF or was already replaced in the mempool." = "此交易无法替换。它可能未标记 RBF，或已在内存池中被替换。";
 "This wallet Ark balance" = "此钱包的 Ark 余额";
 "This wallet added no signatures. Inputs may already be signed or belong to another wallet." = "此钱包未添加任何签名。输入可能已签名或属于其他钱包。";
@@ -2669,6 +2674,7 @@
 "[fingerprint/path]xpub or seed phrase" = "[指纹/路径]xpub 或助记词";
 "[own]" = "[己方]";
 "address" = "地址";
+"blocks" = "个区块";
 "blockstream.info" = "blockstream.info";
 "cHNldP8…" = "cHNldP8…";
 "deposit" = "充值";

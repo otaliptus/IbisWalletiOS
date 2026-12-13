@@ -117,15 +117,18 @@ extension WalletModel {
             for relay in try servers.compatible(with: directory.host).shuffled() {
                 let tor = defaults || directory.onion || relay.onion
                 let offer: PayjoinUpdate
+                let scoped = OnionRouter()
                 do {
                     try Task.checkCancellation()
                     guard epoch == networkID, bitcoin === engine, preferences.payjoin else { throw WalletError.stale }
-                    let route = try await router.route(tor: tor)
+                    let route = try await scoped.route(tor: tor)
                     let transport = PayjoinTransport(relay: relay, route: route)
                     let key = try await transport.keys(directory: directory)
+                    await scoped.stop()
                     offer = try PayjoinProtocol.offer(address: address, amount: amount,
                                                       directory: directory.url.absoluteString, keys: key)
                 } catch {
+                    await scoped.stop()
                     guard epoch == networkID, !Task.isCancelled, preferences.payjoin else { throw WalletError.stale }
                     continue
                 }
@@ -170,6 +173,15 @@ extension WalletModel {
         var cancelled = session
         cancelled.end(.cancelled)
         try await persistPayjoin(cancelled, engine: engine, epoch: networkID, expected: session)
+    }
+
+    func discardPayjoinBroadcast(_ session: PayjoinSession) async throws {
+        guard let engine = bitcoin, session.finalTransaction != nil else { throw WalletError.stale }
+        stopPayjoin(session.id)
+        var cleared = session
+        cleared.finalTransaction = nil
+        cleared.broadcastingFallback = false
+        try await persistPayjoin(cleared, engine: engine, epoch: networkID, expected: session)
     }
 
     func dismissPayjoin(_ id: UUID) {

@@ -102,17 +102,23 @@ extension Vault {
         let database = try ArkDatabase.snapshot(at: folder)
         let cipher = try ArkArchive(phrase: phrase)
         let snapshot = record.arkSnapshot ?? ArkSnapshot()
+        var exportSnapshot = snapshot
         var sidecars = record.arkSidecars ?? [:]
         let hidden = record.hiddenIDs(on: .ark)
         if let movements = snapshot.movements {
             let visible = movements.filter { !hidden.contains(String($0.id)) }
+            exportSnapshot.setMovements(visible)
             sidecars[ArkArchive.historyName] = try JSONEncoder().encode(visible)
+        } else {
+            exportSnapshot.history.removeAll { hidden.contains($0.id) }
         }
-        return try cipher.encode(database: database, wallet: record.id, snapshot: snapshot, sidecars: sidecars)
+        return try cipher.encode(database: database, wallet: record.id, snapshot: exportSnapshot, sidecars: sidecars)
     }
 
     func stageArk(_ file: Data, current: WalletRecord, session: Session) throws -> WalletRecord {
         guard let phrase = current.source.recovery else { throw WalletError.unavailable }
+        guard current.arkBoardTransaction == nil, current.arkSignedClaim == nil else { throw WalletError.accountBusy }
+        try current.requireActiveExitsSettled()
         let root = try providerDirectory(for: current.id, rail: .ark, session: session)
         let contents = try ArkArchive(phrase: phrase).decode(file)
         let generation = UUID()

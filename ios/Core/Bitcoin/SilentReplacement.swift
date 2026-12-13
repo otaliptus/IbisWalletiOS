@@ -12,13 +12,12 @@ extension BitcoinWallet {
         guard !outputs.isEmpty, outputs.count <= 250, outputs.count == destinations.count,
               outputs.allSatisfy({ !$0.mine }), let fee = bump.fee else { throw WalletError.invalidTransaction }
         let curve = try Curve()
-        let addresses = outputs.compactMap { destinations[$0.destination] }
-        let before = try scratch.silentOutputs(oldInputs, recipients: addresses, curve: curve)
-        let after = try scratch.silentOutputs(bump.inputs, recipients: addresses, curve: curve)
+        let matched = try scratch.matchSilentOutputs(oldInputs, destinations: destinations, curve: curve)
+        let after = try scratch.silentOutputs(bump.inputs, recipients: matched.map(\.recipient), curve: curve)
         var replacements = [String: String]()
         var updated = [String: String]()
-        for (old, new) in zip(before, after) {
-            let from = try old.address()
+        for (old, new) in zip(matched, after) {
+            let from = old.address
             let to = try new.address()
             guard destinations[from] == old.recipient, replacements[from] == nil, updated[to] == nil else {
                 throw WalletError.invalidTransaction

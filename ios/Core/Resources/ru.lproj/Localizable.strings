@@ -108,6 +108,7 @@
 "Amount required" = "Требуется сумма";
 "Amount, recipient, and fee were approved." = "Сумма, получатель и комиссия подтверждены.";
 "Amountless Lightning invoices are not supported" = "Lightning-инвойсы без суммы не поддерживаются";
+"An exit cannot be cancelled after broadcast." = "Вывод нельзя отменить после отправки в сеть.";
 "Animated QR codes" = "Анимированные QR-коды";
 "Anyone tapping this phone can read the PSBT. Sharing stops automatically." = "Любой, кто приложит устройство, сможет прочитать PSBT. Раздача остановится автоматически.";
 "Anyone with access to your device will be able to open the app. Wallet secrets will no longer use session wrapping and rely only on device encryption." = "Любой, у кого есть доступ к вашему устройству, сможет открыть приложение. Секреты кошелька больше не будут использовать сессионное шифрование и будут защищены только шифрованием устройства.";
@@ -417,6 +418,7 @@
 "Check the key, network and derivation path." = "Проверьте ключ, сеть и путь деривации.";
 "Check the swap history for deposit confirmations and the provider’s payout." = "Проверьте подтверждения депозита и выплату провайдера в истории обменов.";
 "Check the transaction history before retrying. Later recipients were skipped." = "Перед повторной попыткой проверьте историю транзакций. Следующие получатели были пропущены.";
+"Check the transaction history first. A transaction already shared with the other participant may still be broadcast." = "Сначала проверьте историю транзакций. Транзакция, уже переданная другому участнику, всё ещё может быть отправлена в сеть.";
 "Check the transaction history first. Only the previously approved transaction will be sent again." = "Сначала проверьте историю транзакций. Повторно будет отправлена только ранее одобренная транзакция.";
 "Check this restored connection before sending credentials to the node." = "Проверьте восстановленное подключение перед отправкой учётных данных узлу.";
 "Check your seed words, their order and the seed format." = "Проверьте слова сид-фразы, их порядок и формат фразы.";
@@ -714,6 +716,8 @@
 "Details" = "Подробности";
 "Detect, warn, and isolate dust TXs" = "Поиск, предупреждение и изоляция dust";
 "Deutsch" = "Deutsch";
+"Dice only. Roll a fair six-sided die at least 100 times. No device randomness is mixed in." = "Только кубик. Бросьте обычный шестигранный кубик не менее 100 раз. Случайность устройства не добавляется.";
+"Dice only. Roll a fair six-sided die at least 50 times. No device randomness is mixed in." = "Только кубик. Бросьте обычный шестигранный кубик не менее 50 раз. Случайность устройства не добавляется.";
 "Dice roll entropy" = "Энтропия бросков кубиков";
 "Dice rolls" = "Броски кубика";
 "Direct" = "Напрямую";
@@ -2365,6 +2369,7 @@
 "This sends your payout address to SideSwap. You will review the funding transaction before signing." = "Адрес выплаты будет передан SideSwap. Вы проверите транзакцию пополнения перед подписанием.";
 "This server does not advertise silent payment support." = "Сервер не заявляет о поддержке Silent Payments.";
 "This server only scans the default address. Switch servers to scan labeled addresses." = "Этот сервер сканирует только адрес по умолчанию. Смените сервер для сканирования адресов с метками.";
+"This signs transactions without broadcasting." = "Транзакции будут подписаны без отправки в сеть.";
 "This transaction cannot be replaced. It may not signal RBF or was already replaced in the mempool." = "Эту транзакцию нельзя заменить. Возможно, она не сигнализирует RBF или уже заменена в mempool.";
 "This wallet Ark balance" = "Баланс Ark этого кошелька";
 "This wallet added no signatures. Inputs may already be signed or belong to another wallet." = "Этот кошелёк не добавил подписей. Возможно, входы уже подписаны или принадлежат другому кошельку.";
@@ -2669,6 +2674,7 @@
 "[fingerprint/path]xpub or seed phrase" = "[отпечаток/путь]xpub или сид-фраза";
 "[own]" = "[свой]";
 "address" = "адрес";
+"blocks" = "блоков";
 "blockstream.info" = "blockstream.info";
 "cHNldP8…" = "cHNldP8…";
 "deposit" = "депозит";

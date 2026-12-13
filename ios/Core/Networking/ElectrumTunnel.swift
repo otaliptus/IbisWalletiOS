@@ -10,6 +10,8 @@ final class ElectrumTunnel: @unchecked Sendable {
     private let parameters: NWParameters
     private var ready: CheckedContinuation<UInt16, Error>?
     private var streams: [UUID: (NWConnection, NWConnection)] = [:]
+    private var started = false
+    private var closed = false
 
     init(server: ElectrumServer, route: Route) throws {
         _ = try server.endpoint()
@@ -27,35 +29,45 @@ final class ElectrumTunnel: @unchecked Sendable {
     }
 
     func start() async throws -> UInt16 {
-        try await withCheckedThrowingContinuation { continuation in
-            queue.async { [self] in
-                ready = continuation
-                listener.newConnectionHandler = { [weak self] local in
-                    guard let self, self.streams.count < 4 else { local.cancel(); return }
-                    self.accept(local)
-                }
-                listener.stateUpdateHandler = { [weak self] state in
-                    guard let self else { return }
-                    switch state {
-                    case .ready:
-                        guard let port = self.listener.port else { self.stop(); return }
-                        self.ready?.resume(returning: port.rawValue)
-                        self.ready = nil
-                    case .failed, .cancelled: self.stop()
-                    default: break
+        try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                queue.async { [self] in
+                    guard !closed, !started, !Task.isCancelled else {
+                        continuation.resume(throwing: Task.isCancelled ? CancellationError() : WalletError.network)
+                        return
+                    }
+                    started = true
+                    ready = continuation
+                    listener.newConnectionHandler = { [weak self] local in
+                        guard let self, !self.closed, self.streams.count < 4 else { local.cancel(); return }
+                        self.accept(local)
+                    }
+                    listener.stateUpdateHandler = { [weak self] state in
+                        guard let self else { return }
+                        switch state {
+                        case .ready:
+                            guard !self.closed, let port = self.listener.port else { self.stop(); return }
+                            self.ready?.resume(returning: port.rawValue)
+                            self.ready = nil
+                        case .failed, .cancelled: self.stop()
+                        default: break
+                        }
+                    }
+                    listener.start(queue: queue)
+                    queue.asyncAfter(deadline: .now() + 10) { [weak self] in
+                        if self?.ready != nil { self?.stop() }
                     }
                 }
-                listener.start(queue: queue)
-                queue.asyncAfter(deadline: .now() + 10) { [weak self] in
-                    if self?.ready != nil { self?.stop() }
-                }
             }
+        } onCancel: {
+            self.close()
         }
     }
 
     func close() { queue.async { [self] in stop() } }
 
     private func stop() {
+        closed = true
         ready?.resume(throwing: WalletError.network)
         ready = nil
         listener.cancel()
@@ -70,7 +82,7 @@ final class ElectrumTunnel: @unchecked Sendable {
         for connection in [local, upstream] {
             connection.stateUpdateHandler = { [weak self] state in
                 switch state {
-                case .waiting(.tls), .failed, .cancelled: self?.remove(id)
+                case .waiting, .failed, .cancelled: self?.remove(id)
                 default: break
                 }
             }

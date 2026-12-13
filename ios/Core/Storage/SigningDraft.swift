@@ -6,6 +6,7 @@ extension WalletRecord {
     mutating func saveSigningDraft(_ review: TransactionReview?) {
         pendingPSBT = review?.psbt
         pendingReplacement = review?.replacing
+        pendingPreviousFee = review?.previousFee
         pendingFeePackage = review?.feePackage
         pendingRate = review?.requestedRate
         pendingSilent = review?.knowsRecipients == true ? review?.silentRecipients : nil
@@ -31,6 +32,7 @@ extension WalletRecord {
         guard let pendingPSBT else { throw WalletError.stale }
         var review = try TransactionReview.decode(Data(pendingPSBT.utf8), wallet: engine.wallet)
         review.replacing = pendingReplacement
+        review.previousFee = pendingPreviousFee
         review.feePackage = pendingFeePackage
         review.requestedRate = pendingRate
         review.silentRecipients = pendingSilent ?? [:]

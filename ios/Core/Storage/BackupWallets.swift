@@ -89,7 +89,10 @@ extension WalletBackup {
             wallet.liquidGap = UInt32(min(5000, max(1, liquid)))
         }
         wallet.layerIndices = settings["iosLayerIndices"] as? [String: UInt32] ?? [:]
-        if let millis = metadata["createdAt"] as? Double { wallet.created = Date(timeIntervalSince1970: millis / 1000) }
+        if let rawMillis = metadata["createdAt"] as? Double, rawMillis.isFinite {
+            let clamped = min(max(rawMillis, -8_640_000_000_000_000), 8_640_000_000_000_000)
+            wallet.created = Date(timeIntervalSince1970: clamped / 1000)
+        }
         let frozen = settings["frozenUtxos"] as? [String] ?? []
         wallet.restoreFrozen(frozen + (settings["liquidFrozenUtxos"] as? [String] ?? []))
         wallet.restoreLayers(settings)
@@ -136,9 +139,13 @@ extension WalletBackup {
             let history = wallet[history: rail]
             if history != HistoryMetadata() { entry[field] = try json(history) }
         }
+        let createdMs = wallet.created.timeIntervalSince1970 * 1000
+        let safeCreatedMs = createdMs.isFinite
+            ? Int64(min(max(createdMs, -8_640_000_000_000_000), 8_640_000_000_000_000))
+            : 0
         var metadata: Object = [
             "name": wallet.name, "network": "BITCOIN", "walletKind": "BITCOIN",
-            "createdAt": Int64(wallet.created.timeIntervalSince1970 * 1000),
+            "createdAt": safeCreatedMs,
             "isWatchOnly": !wallet.source.canSign, "isLocked": false,
             "gapLimit": wallet.gap, "policyType": "SINGLE_SIG", "seedFormat": "BIP39",
         ]
@@ -198,10 +205,13 @@ extension WalletBackup {
                 let pair = try wallet.source.descriptors()
                 addressType = pair.singleType ?? .segwit
                 if signing != nil {
-                    let account = try pair.portableAccount()
-                    metadata["masterFingerprint"] = account.fingerprint
-                    metadata["derivationPath"] = account.path
-                    keys["extendedPrivateKey"] = account.key
+                    if let account = try? pair.portableAccount() {
+                        metadata["masterFingerprint"] = account.fingerprint
+                        metadata["derivationPath"] = account.path
+                        keys["extendedPrivateKey"] = account.key
+                    } else {
+                        keys["extendedPrivateKey"] = try pair.portableSignedDescriptor()
+                    }
                 } else {
                     keys["extendedPublicKey"] = try pair.portableDescriptor()
                 }
@@ -212,7 +222,8 @@ extension WalletBackup {
         settings["iosReceiveIndex"] = wallet.receiveIndex
         settings["iosAccountIndices"] = wallet.accountIndices
         settings["iosLayerIndices"] = wallet.layerIndices
-        if let gap = wallet.liquidGap { settings["liquidGapLimit"] = gap }
+        if case .liquid = wallet.source {}
+        else if let gap = wallet.liquidGap { settings["liquidGapLimit"] = gap }
         settings["liquidFrozenUtxos"] = nil
         wallet.writeLayers(to: &settings)
         settings["frozenUtxos"] = wallet.frozen.sorted()

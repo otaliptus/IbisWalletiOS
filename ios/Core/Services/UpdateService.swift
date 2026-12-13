@@ -22,16 +22,19 @@ extension WalletModel {
             if let last = lastVersionCheck, Date().timeIntervalSince(last) < 86400 { return }
         }
         updateStatus = .checking
+        let scoped = OnionRouter()
         do {
             let tor = serviceUsesTor
-            let route = try await router.route(tor: tor)
+            let route = try await scoped.route(tor: tor)
             try Task.checkCancellation()
             let release = try await AppRelease.fetch(route: route)
+            await scoped.stop()
             try Task.checkCancellation()
             guard self.session?.id == session.id else { return }
             lastVersionCheck = Date()
             updateStatus = release.map(UpdateStatus.available) ?? .current
         } catch {
+            await scoped.stop()
             if self.session?.id == session.id {
                 updateStatus = Task.isCancelled ? .idle : .failed
             }

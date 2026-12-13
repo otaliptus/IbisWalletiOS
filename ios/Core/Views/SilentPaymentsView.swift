@@ -50,8 +50,9 @@ struct SilentPaymentsView: View {
     private var payload: String? {
         let destination = selected?.address ?? address
         guard !destination.isEmpty else { return nil }
-        if amount.trimmed.isEmpty { return destination }
-        guard let sats = try? model.preferences.unit.parse(amount) else { return nil }
+        let normalized = amount.trimmed.replacingOccurrences(of: ",", with: ".")
+        if normalized.isEmpty { return destination }
+        guard let sats = try? model.preferences.unit.parse(normalized) else { return nil }
         return PaymentRequest(rail: .bitcoin, destination: destination, amount: sats).uri
     }
 

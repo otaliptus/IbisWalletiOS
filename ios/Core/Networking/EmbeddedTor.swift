@@ -13,8 +13,10 @@ actor TorPool {
     private let connect: @Sendable () async throws -> Route
     private let pause: @Sendable () async -> Void
     private var leases = Set<UUID>()
+    private var readyRoute: Route?
     private var bootstrap: Task<Route, Error>?
     private var pausing: Task<Void, Never>?
+    private var waiters = [UUID: (lease: UUID, reply: CheckedContinuation<Route, Error>)]()
 
     init(connect: @escaping @Sendable () async throws -> Route, pause: @escaping @Sendable () async -> Void) {
         self.connect = connect
@@ -22,22 +24,85 @@ actor TorPool {
     }
 
     func route(for id: UUID) async throws -> Route {
+        try Task.checkCancellation()
         leases.insert(id)
-        if let bootstrap { return try await bootstrap.value }
-        let bootstrap = Task { [pausing, connect] in
-            await pausing?.value
-            try Task.checkCancellation()
-            return try await connect()
+        if let readyRoute { return readyRoute }
+        if bootstrap == nil {
+            let task = Task { [pausing, connect] in
+                await pausing?.value
+                try Task.checkCancellation()
+                return try await connect()
+            }
+            bootstrap = task
+            Task {
+                let result = await task.result
+                self.finishBootstrap(task: task, result: result)
+            }
         }
-        self.bootstrap = bootstrap
-        return try await bootstrap.value
+        let waitID = UUID()
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                if Task.isCancelled {
+                    continuation.resume(throwing: CancellationError())
+                    return
+                }
+                guard leases.contains(id) else {
+                    continuation.resume(throwing: CancellationError())
+                    return
+                }
+                if let readyRoute {
+                    continuation.resume(returning: readyRoute)
+                    return
+                }
+                waiters[waitID] = (id, continuation)
+            }
+        } onCancel: {
+            Task { await self.cancelWaiter(waitID) }
+        }
+    }
+
+    private func finishBootstrap(task: Task<Route, Error>, result: Result<Route, Error>) {
+        guard bootstrap == task else { return }
+        let pending = waiters
+        waiters.removeAll()
+        switch result {
+        case .success(let route):
+            if leases.isEmpty {
+                bootstrap = nil
+                readyRoute = nil
+                for entry in pending.values { entry.reply.resume(throwing: CancellationError()) }
+            } else {
+                readyRoute = route
+                for entry in pending.values {
+                    if leases.contains(entry.lease) { entry.reply.resume(returning: route) }
+                    else { entry.reply.resume(throwing: CancellationError()) }
+                }
+            }
+        case .failure(let error):
+            bootstrap = nil
+            readyRoute = nil
+            for entry in pending.values { entry.reply.resume(throwing: error) }
+        }
+    }
+
+    private func cancelWaiter(_ waitID: UUID) {
+        guard let entry = waiters.removeValue(forKey: waitID) else { return }
+        entry.reply.resume(throwing: CancellationError())
     }
 
     func release(_ id: UUID) async {
-        guard leases.remove(id) != nil, leases.isEmpty, let pending = bootstrap else { return }
+        for (waitID, entry) in waiters where entry.lease == id {
+            waiters.removeValue(forKey: waitID)
+            entry.reply.resume(throwing: CancellationError())
+        }
+        guard leases.remove(id) != nil, leases.isEmpty else { return }
+        readyRoute = nil
+        guard let pending = bootstrap else { return }
         bootstrap = nil
         pending.cancel()
+        let prior = pausing
         let stop = Task { [pause] in
+            await prior?.value
             _ = await pending.result
             await pause()
         }

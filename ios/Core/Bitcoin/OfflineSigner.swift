@@ -26,6 +26,8 @@ struct OfflineSigner {
         guard inputs.count == details.count else { throw WalletError.invalidTransaction }
 
         var total: UInt64 = 0
+        var missingNonWitness = false
+        var allTaproot = true
         for (detail, input) in zip(details, inputs) {
             guard TransactionReview.signsAllOutputs(detail.sighashType) else { throw WalletError.signerSighash }
             let previous: TxOut
@@ -36,15 +38,26 @@ struct OfflineSigner {
                     throw WalletError.signerPreviousOutput
                 }
                 previous = outputs[index]
-            } else if let output = detail.witnessUtxo,
-                      Self.commitsAmount(output.scriptPubkey.toBytes(), redeem: detail.redeemScript?.toBytes()) {
-                previous = output
+            } else if let output = detail.witnessUtxo {
+                let script = output.scriptPubkey.toBytes()
+                if Self.commitsAllInputAmounts(script) {
+                    missingNonWitness = true
+                    previous = output
+                } else if Self.isSegwitV0(script, redeem: detail.redeemScript?.toBytes()) {
+                    throw WalletError.signerNeedsParents
+                } else {
+                    throw WalletError.signerPreviousOutput
+                }
             } else {
                 throw WalletError.signerPreviousOutput
             }
+            if !Self.commitsAllInputAmounts(previous.scriptPubkey.toBytes()) { allTaproot = false }
             guard previous.value.toSat() <= AmountUnit.maxMoney - total else { throw WalletError.invalidAmount }
             total += previous.value.toSat()
         }
+        // Only BIP 341 (Taproot) commits to every input's amount. Mixing a
+        // witnessUtxo-only Taproot input with any non-Taproot input is unsafe.
+        guard !missingNonWitness || allTaproot else { throw WalletError.signerNeedsParents }
         let paid = review.outputs.reduce(UInt64(0)) { $0 + $1.amount }
         guard total >= paid, total - paid == review.fee else { throw WalletError.signerPreviousOutput }
         try Self.checkFee(total - paid, inputs: total, weight: transaction.weight())
@@ -62,13 +75,20 @@ struct OfflineSigner {
               fee <= max(50_000, inputs / 10), fee <= weight * 250 else { throw WalletError.signerHighFee }
     }
 
-    /// A legacy input needs its full previous transaction. Native and nested
-    /// witness signatures commit to the amount supplied by the coordinator.
-    static func commitsAmount(_ script: Data, redeem: Data?) -> Bool {
+    /// Only BIP 341 Taproot signatures commit to all input amounts and scripts.
+    static func commitsAllInputAmounts(_ script: Data) -> Bool {
+        ScriptKind(script) == .p2tr
+    }
+
+    /// SegWit v0 inputs commit only to their own amount (CVE-2020-14199), so
+    /// offline signing requires nonWitnessUtxo for every non-Taproot input.
+    static func isSegwitV0(_ script: Data, redeem: Data?) -> Bool {
         switch ScriptKind(script) {
-        case .p2wpkh, .p2wsh, .p2tr: true
-        case .p2sh: redeem.map { [.p2wpkh, .p2wsh].contains(ScriptKind($0)) } ?? false
-        case .p2pkh, .unknown: false
+        case .p2wpkh, .p2wsh: return true
+        case .p2sh:
+            guard let redeem, [.p2wpkh, .p2wsh].contains(ScriptKind(redeem)) else { return false }
+            return script.dropFirst(2).prefix(20) == BitcoinEncoding.hash160(redeem)
+        case .p2pkh, .p2tr, .unknown: return false
         }
     }
 }

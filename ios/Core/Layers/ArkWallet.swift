@@ -68,9 +68,18 @@ actor ArkWallet {
 
     func open(phrase: RecoveryPhrase, endpoints: ArkEndpoints, directory: URL, birthday: UInt32?,
               history: ArkKeyHistory, relay: ArkEsploraRelay? = nil) async throws {
-        guard !closing, handles == nil, opening == nil else { throw WalletError.unavailable }
+        guard !closing, handles == nil, opening == nil else {
+            relay?.close()
+            throw WalletError.unavailable
+        }
         explorerRelay = relay
-        let credentials = try ArkCredentials(phrase)
+        let credentials: ArkCredentials
+        do { credentials = try ArkCredentials(phrase) }
+        catch {
+            explorerRelay?.close()
+            explorerRelay = nil
+            throw error
+        }
         let task = Task<Handles, Swift.Error> {
             let onchain: OnchainWallet?
             let config = endpoints.config
@@ -117,8 +126,15 @@ actor ArkWallet {
         }
         opening = task
         defer { opening = nil }
-        let result = try await task.value
-        guard !closing else { throw WalletError.cancelled }
+        let result: Handles
+        do {
+            result = try await task.value
+            guard !closing else { throw WalletError.cancelled }
+        } catch {
+            explorerRelay?.close()
+            explorerRelay = nil
+            throw error
+        }
         handles = result
         recovery = result.initialRecovery
         recoveryGap = history.recoveryGap

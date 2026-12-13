@@ -16,6 +16,10 @@
 		<data>
 		fpq+aVn+Pg1B/+KX5c6ynL1XpQ4=
 		</data>
+		<key>PrivacyInfo.xcprivacy</key>
+		<data>
+		Zh1jqdlR8SVcJaRN5GIH94ChflU=
+		</data>
 	</dict>
 	<key>files2</key>
 	<dict>
@@ -31,6 +35,13 @@
 			<key>hash2</key>
 			<data>
 			eoDILIRTlRTXEcCsSpECNjcEte7LP4H+K4utaTcj9wQ=
+			</data>
+		</dict>
+		<key>PrivacyInfo.xcprivacy</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			jIFZC6dbPD33/6sfLfWSprW+vEz5BcQZOHakX0BG5WI=
 			</data>
 		</dict>
 	</dict>

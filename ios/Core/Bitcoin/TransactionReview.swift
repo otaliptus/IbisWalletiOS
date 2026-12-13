@@ -57,6 +57,7 @@ struct TransactionReview: Identifiable {
     let txid: String
     let finalized: Bool
     var replacing: String?
+    var previousFee: UInt64?
     var feePackage: FeePackage?
     var requestedRate: Double?
     var silentRecipients = [String: String]()
@@ -196,6 +197,7 @@ struct TransactionReview: Identifiable {
         var result = try Self(transaction: signed, wallet: wallet, psbt: nil, finalized: true, knownFee: fee)
         result.signatures = signatures?.complete
         result.replacing = replacing
+        result.previousFee = previousFee
         result.feePackage = feePackage
         result.requestedRate = requestedRate
         result.silentRecipients = silentRecipients
@@ -217,6 +219,7 @@ struct TransactionReview: Identifiable {
         // Finalization can strip key origins from an offline return.
         if signed.finalized, let signatures { signed.signatures = signatures.complete }
         signed.replacing = replacing
+        signed.previousFee = previousFee
         signed.feePackage = feePackage
         signed.requestedRate = requestedRate
         signed.silentRecipients = silentRecipients

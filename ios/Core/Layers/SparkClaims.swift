@@ -183,7 +183,11 @@ extension SparkWallet {
 
     func refund(_ deposit: SparkDeposit, address: String, rate: UInt64) async throws -> String {
         guard (1...10_000).contains(rate), deposit.canRefund else { throw WalletError.invalidAmount }
-        let destination = try Address(address: address, network: .bitcoin)
+        let parsed = try PaymentRequest.parse(address)
+        guard parsed.rail == .bitcoin, parsed.amount == nil, parsed.payjoin == nil else {
+            throw WalletError.invalidAddress
+        }
+        let destination = try Address(address: parsed.destination, network: .bitcoin)
         let request = RefundDepositRequest(txid: deposit.txid, vout: deposit.vout,
                                            destinationAddress: destination.description, fee: .rate(satPerVbyte: rate))
         try await checkCurrent(deposit)

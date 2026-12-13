@@ -19,11 +19,13 @@ private final class PayjoinHandle {
     deinit { ibis_pj_free(pointer) }
 
     func decode<T: Decodable>() throws -> T {
-        var count = 0
-        guard let bytes = ibis_pj_bytes(pointer, &count), (1...32 * 1024 * 1024).contains(count) else {
-            throw WalletError.invalidRequest
+        let copy: Data = try withExtendedLifetime(self) {
+            var count = 0
+            guard let bytes = ibis_pj_bytes(pointer, &count), (1...32 * 1024 * 1024).contains(count) else {
+                throw WalletError.invalidRequest
+            }
+            return Data(bytes: bytes, count: count)
         }
-        let copy = Data(bytes: bytes, count: count)
         return try JSONDecoder().decode(T.self, from: copy)
     }
 }

@@ -31,7 +31,7 @@ struct ElectrumTrustView: View {
                 .disabled(model.committing)
                 .accessibilityIdentifier("server.trust")
             }
-            .toolbar { Button(tr("Cancel")) { model.certificateReview = nil } }
+            .toolbar { Button(tr("Cancel")) { model.dismissCertificateReview(request) } }
             .confirmationDialog(tr("Replace the saved certificate?"), isPresented: $replacing, titleVisibility: .visible) {
                 Button(tr("Trust and connect"), role: .destructive) { accept() }
                 Button(tr("Cancel"), role: .cancel) {}

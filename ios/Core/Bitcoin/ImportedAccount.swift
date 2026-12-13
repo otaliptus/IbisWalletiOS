@@ -24,6 +24,8 @@ struct ImportedAccount {
             }
             bare = String(bare[bare.index(after: end)...]).trimmed
         }
+        // Reject SLIP-132 multisig keys (Ypub/Zpub/Yprv/Zprv) from single-sig import.
+        guard !["Ypub", "Zpub", "Yprv", "Zprv"].contains(where: bare.hasPrefix) else { throw WalletError.invalidKey }
         let version: AddressType? = bare.hasPrefix("z") ? .segwit : bare.hasPrefix("y") ? .nested : nil
         let normalized = try origin.map { try AccountKey.originPath($0, key: bare) }
         let purpose = normalized?.split(separator: "/").dropFirst().first?.filter { $0 != "'" }

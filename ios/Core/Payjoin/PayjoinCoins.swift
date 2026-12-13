@@ -78,13 +78,14 @@ extension BitcoinWallet {
     func payjoinOriginal(_ request: PaymentRequest, rate: Double, selected: Set<String>,
                          record: WalletRecord, policy: CoinPolicy) throws -> TransactionReview {
         guard supportsPayjoin, record.source == source, request.payjoin != nil,
-              request.rail == .bitcoin, !request.destination.hasPrefix("sp1") else { throw WalletError.unavailable }
+              request.rail == .bitcoin, !request.destination.lowercased().hasPrefix("sp1") else { throw WalletError.unavailable }
+        let target = try Address(address: request.destination, network: .bitcoin).description
         _ = try PayjoinProtocol.inspect(request)
         let excluded = record.unavailableCoins.union(silentLedger.coins.keys)
-        let send = Recipient(address: request.destination, amount: request.amount)
+        let send = Recipient(address: target, amount: request.amount)
         let review = try prepare([send], rate: rate, selected: selected, frozen: excluded, policy: policy)
         let payment = review.outputs.filter { !$0.mine }
-        guard payment.count == 1, payment.first?.destination == request.destination else { throw WalletError.invalidAddress }
+        guard payment.count == 1, payment.first?.destination == target else { throw WalletError.invalidAddress }
         return review
     }
 }

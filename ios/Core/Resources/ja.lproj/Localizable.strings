@@ -108,6 +108,7 @@
 "Amount required" = "金額が必要です";
 "Amount, recipient, and fee were approved." = "金額、受取人、手数料が承認されました。";
 "Amountless Lightning invoices are not supported" = "金額なしのLightning Invoiceは未対応です";
+"An exit cannot be cancelled after broadcast." = "送信後は退出をキャンセルできません。";
 "Animated QR codes" = "アニメーション QR コード";
 "Anyone tapping this phone can read the PSBT. Sharing stops automatically." = "この端末にかざした誰でもPSBTを読み取れます。共有は自動的に停止します。";
 "Anyone with access to your device will be able to open the app. Wallet secrets will no longer use session wrapping and rely only on device encryption." = "この端末にアクセスできる人は誰でもアプリを開けるようになります。ウォレットのシークレットはセッションラップを使用せず、端末の暗号化のみに依存します。";
@@ -417,6 +418,7 @@
 "Check the key, network and derivation path." = "鍵、ネットワーク、導出パスを確認してください。";
 "Check the swap history for deposit confirmations and the provider’s payout." = "交換履歴で入金の承認状況と提供者からの支払いを確認してください。";
 "Check the transaction history before retrying. Later recipients were skipped." = "再試行の前に取引履歴を確認してください。後続の宛先はスキップされました。";
+"Check the transaction history first. A transaction already shared with the other participant may still be broadcast." = "まず取引履歴を確認してください。相手と共有済みの取引はその後も送信される可能性があります。";
 "Check the transaction history first. Only the previously approved transaction will be sent again." = "まず取引履歴を確認してください。承認済みの取引だけを再送信します。";
 "Check this restored connection before sending credentials to the node." = "ノードに認証情報を送信する前に、復元した接続先を確認してください。";
 "Check your seed words, their order and the seed format." = "シードの単語、順序、形式を確認してください。";
@@ -714,6 +716,8 @@
 "Details" = "詳細";
 "Detect, warn, and isolate dust TXs" = "ダストTXを検出・警告・分離";
 "Deutsch" = "Deutsch";
+"Dice only. Roll a fair six-sided die at least 100 times. No device randomness is mixed in." = "サイコロのみを使用します。公平な六面サイコロを少なくとも100回振ってください。端末の乱数は混ぜられません。";
+"Dice only. Roll a fair six-sided die at least 50 times. No device randomness is mixed in." = "サイコロのみを使用します。公平な六面サイコロを少なくとも50回振ってください。端末の乱数は混ぜられません。";
 "Dice roll entropy" = "ダイスロールのエントロピー";
 "Dice rolls" = "サイコロの出目";
 "Direct" = "直接";
@@ -2365,6 +2369,7 @@
 "This sends your payout address to SideSwap. You will review the funding transaction before signing." = "受取先アドレスを SideSwap に送信します。署名前に入金取引を確認します。";
 "This server does not advertise silent payment support." = "このサーバーは Silent Payments への対応を表明していません。";
 "This server only scans the default address. Switch servers to scan labeled addresses." = "このサーバーは既定のアドレスのみをスキャンします。ラベル付きのアドレスをスキャンするには、サーバーを変更してください。";
+"This signs transactions without broadcasting." = "取引に署名しますが、ネットワークには送信しません。";
 "This transaction cannot be replaced. It may not signal RBF or was already replaced in the mempool." = "このトランザクションは置換できません。RBFをシグナルしていないか、すでにmempoolで置換されています。";
 "This wallet Ark balance" = "このウォレットのArk残高";
 "This wallet added no signatures. Inputs may already be signed or belong to another wallet." = "このウォレットは署名を追加しませんでした。入力はすでに署名済みか、別のウォレットのものかもしれません。";
@@ -2669,6 +2674,7 @@
 "[fingerprint/path]xpub or seed phrase" = "[フィンガープリント/パス]xpub またはシードフレーズ";
 "[own]" = "[自分の]";
 "address" = "アドレス";
+"blocks" = "ブロック";
 "blockstream.info" = "blockstream.info";
 "cHNldP8…" = "cHNldP8…";
 "deposit" = "入金";

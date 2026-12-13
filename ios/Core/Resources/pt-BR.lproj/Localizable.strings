@@ -108,6 +108,7 @@
 "Amount required" = "Valor obrigatório";
 "Amount, recipient, and fee were approved." = "Valor, destinatário e taxa aprovados.";
 "Amountless Lightning invoices are not supported" = "Faturas Lightning sem valor não são suportadas";
+"An exit cannot be cancelled after broadcast." = "Uma saída não pode ser cancelada após a transmissão.";
 "Animated QR codes" = "Códigos QR animados";
 "Anyone tapping this phone can read the PSBT. Sharing stops automatically." = "Quem aproximar um telefone poderá ler o PSBT. O compartilhamento para sozinho.";
 "Anyone with access to your device will be able to open the app. Wallet secrets will no longer use session wrapping and rely only on device encryption." = "Qualquer pessoa com acesso ao seu dispositivo pode abrir o aplicativo. Os segredos da carteira deixarão de usar a proteção de sessão e dependerão apenas da criptografia do dispositivo.";
@@ -417,6 +418,7 @@
 "Check the key, network and derivation path." = "Confira a chave, a rede e o caminho de derivação.";
 "Check the swap history for deposit confirmations and the provider’s payout." = "Veja as confirmações do depósito e o pagamento do provedor no histórico de trocas.";
 "Check the transaction history before retrying. Later recipients were skipped." = "Confira o histórico de transações antes de tentar novamente. Os destinatários seguintes foram ignorados.";
+"Check the transaction history first. A transaction already shared with the other participant may still be broadcast." = "Confira primeiro o histórico de transações. Uma transação já compartilhada com o outro participante ainda pode ser transmitida.";
 "Check the transaction history first. Only the previously approved transaction will be sent again." = "Confira primeiro o histórico de transações. Apenas a transação já aprovada será reenviada.";
 "Check this restored connection before sending credentials to the node." = "Verifique a conexão restaurada antes de enviar as credenciais ao nó.";
 "Check your seed words, their order and the seed format." = "Confira as palavras da sua frase-semente, a ordem e o formato.";
@@ -714,6 +716,8 @@
 "Details" = "Detalhes";
 "Detect, warn, and isolate dust TXs" = "Detectar, avisar e isolar TXs dust";
 "Deutsch" = "Alemão";
+"Dice only. Roll a fair six-sided die at least 100 times. No device randomness is mixed in." = "Apenas dados. Role um dado justo de seis faces pelo menos 100 vezes. Nenhuma aleatoriedade do dispositivo é misturada.";
+"Dice only. Roll a fair six-sided die at least 50 times. No device randomness is mixed in." = "Apenas dados. Role um dado justo de seis faces pelo menos 50 vezes. Nenhuma aleatoriedade do dispositivo é misturada.";
 "Dice roll entropy" = "Entropia de rolagens de dados";
 "Dice rolls" = "Rolagens de dados";
 "Direct" = "Direta";
@@ -2365,6 +2369,7 @@
 "This sends your payout address to SideSwap. You will review the funding transaction before signing." = "Seu endereço de recebimento será enviado à SideSwap. Você revisará a transação de depósito antes de assinar.";
 "This server does not advertise silent payment support." = "Este servidor não anuncia suporte a Silent Payments.";
 "This server only scans the default address. Switch servers to scan labeled addresses." = "Este servidor só verifica o endereço padrão. Troque de servidor para verificar endereços com etiquetas.";
+"This signs transactions without broadcasting." = "Isso assina as transações sem transmiti-las.";
 "This transaction cannot be replaced. It may not signal RBF or was already replaced in the mempool." = "Esta transação não pode ser substituída. Pode não sinalizar RBF ou já ter sido substituída no mempool.";
 "This wallet Ark balance" = "Saldo Ark desta carteira";
 "This wallet added no signatures. Inputs may already be signed or belong to another wallet." = "Esta carteira não adicionou assinaturas. As entradas podem já estar assinadas ou pertencer a outra carteira.";
@@ -2669,6 +2674,7 @@
 "[fingerprint/path]xpub or seed phrase" = "[impressão/caminho]xpub ou frase de seed";
 "[own]" = "[próprio]";
 "address" = "endereço";
+"blocks" = "blocos";
 "blockstream.info" = "blockstream.info";
 "cHNldP8…" = "cHNldP8…";
 "deposit" = "depósito";

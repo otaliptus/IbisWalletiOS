@@ -70,6 +70,8 @@ struct SparkReceiveView: View {
                 .foregroundStyle(Ibis.green)
                 .task(id: item.request) {
                     guard kind == .lightning, receipt?.request == item.request else { return }
+                    do { try await Task.sleep(for: .milliseconds(2_500)) } catch { return }
+                    guard receipt?.request == item.request else { return }
                     clearRequest(item)
                 }
         } else if let expiry = item.expiry {

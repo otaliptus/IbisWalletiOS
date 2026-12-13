@@ -30,7 +30,7 @@ struct Route: Equatable, Sendable {
     }
 
     func validate(_ url: URL, websocket: Bool = false) throws {
-        guard let host = url.host?.lowercased(), !host.isEmpty, url.user == nil, url.password == nil,
+        guard let host = url.host?.lowercased(), !host.isEmpty, !host.hasSuffix("."), url.user == nil, url.password == nil,
               url.fragment == nil, url.port.map({ (1...65535).contains($0) }) ?? true else {
             throw WalletError.network
         }
@@ -50,18 +50,25 @@ actor OnionRouter {
     private var lease: UUID?
 
     func route(tor: Bool) async throws -> Route {
-        guard tor else { return .direct }
+        guard tor else {
+            await stop()
+            return .direct
+        }
         try Task.checkCancellation()
         let id = lease ?? UUID()
         lease = id
         let route: Route
         do { route = try await TorPool.shared.route(for: id) }
         catch {
-            if lease == id { await stop() }
-            throw WalletError.network
+            if lease == id { lease = nil }
+            await TorPool.shared.release(id)
+            throw error is CancellationError ? error : WalletError.network
         }
-        guard lease == id else { throw CancellationError() }
-        try Task.checkCancellation()
+        guard lease == id, !Task.isCancelled else {
+            if lease == id { lease = nil }
+            await TorPool.shared.release(id)
+            throw CancellationError()
+        }
         return route
     }
 

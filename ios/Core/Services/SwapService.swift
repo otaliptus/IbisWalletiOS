@@ -16,15 +16,24 @@ extension WalletModel {
     var sideSwapRoute: SideSwapRoute { preferences.swapRoute ?? .disabled }
     var swapHistory: [SideSwapOrder] { current?.swaps ?? [] }
 
-    func swapClient() async throws -> SideSwapClient {
+    func withSwapClient<Output>(_ operation: (SideSwapClient) async throws -> Output) async throws -> Output {
         let mode = sideSwapRoute
         guard mode != .disabled, !lockedWallet else { throw WalletError.offline }
         let epoch = networkID
         await disconnectTask?.value
         guard networkID == epoch else { throw WalletError.stale }
-        let route = try await router.route(tor: mode == .tor)
-        guard networkID == epoch, sideSwapRoute == mode else { throw WalletError.stale }
-        return try SideSwapClient(route: route, mode: mode)
+        let scoped = OnionRouter()
+        do {
+            let route = try await scoped.route(tor: mode == .tor)
+            guard networkID == epoch, sideSwapRoute == mode else { throw WalletError.stale }
+            let client = try SideSwapClient(route: route, mode: mode)
+            let result = try await operation(client)
+            await scoped.stop()
+            return result
+        } catch {
+            await scoped.stop()
+            throw error
+        }
     }
 
     private func swapSession(_ epoch: UUID, _ id: UUID, _ mode: SideSwapRoute) throws {
@@ -102,13 +111,14 @@ extension WalletModel {
         let mode = sideSwapRoute
         let (destination, index) = try await swapDestination(request, record: current)
         try swapSession(epoch, current.id, mode)
-        let client = try await swapClient()
-        let live = try await client.terms(request.direction)
-        try swapSession(epoch, current.id, mode)
-        let available = rail == .bitcoin ? balance.total : liquidSnapshot.assets[LiquidAsset.bitcoin] ?? 0
-        guard request.amount ?? available <= available else { throw WalletError.insufficientFunds }
-        let quote = try live.quote(amount: request.amount ?? available)
-        var order = try await client.create(quote, destination: destination)
+        var order = try await withSwapClient { client in
+            let live = try await client.terms(request.direction)
+            try swapSession(epoch, current.id, mode)
+            let available = rail == .bitcoin ? balance.total : liquidSnapshot.assets[LiquidAsset.bitcoin] ?? 0
+            guard request.amount ?? available <= available else { throw WalletError.insufficientFunds }
+            let quote = try live.quote(amount: request.amount ?? available)
+            return try await client.create(quote, destination: destination)
+        }
         try swapSession(epoch, current.id, mode)
         try Self.checkSwapAddress(order.depositAddress, on: rail)
         guard !swapHistory.contains(where: { $0.id == order.id || $0.depositAddress == order.depositAddress }) else {
@@ -148,13 +158,15 @@ extension WalletModel {
               rail == saved.direction.funding, !saved.discarded, saved.deposits.isEmpty else { throw WalletError.stale }
         let epoch = networkID
         let mode = sideSwapRoute
-        let client = try await swapClient()
-        var order = try await client.status(saved)
-        try swapSession(epoch, current.id, mode)
-        guard order.deposits.isEmpty else { throw WalletError.stale }
-        let terms = try await client.terms(order.direction)
-        try swapSession(epoch, current.id, mode)
-        order.quote = try terms.quote(amount: saved.quote.amount)
+        var order = try await withSwapClient { client in
+            var order = try await client.status(saved)
+            try swapSession(epoch, current.id, mode)
+            guard order.deposits.isEmpty else { throw WalletError.stale }
+            let terms = try await client.terms(order.direction)
+            try swapSession(epoch, current.id, mode)
+            order.quote = try terms.quote(amount: saved.quote.amount)
+            return order
+        }
         let funding: SwapFunding
         if let data = saved.signedProposal, saved.fundingID != nil {
             if let bitcoin, rail == .bitcoin {
@@ -183,7 +195,7 @@ extension WalletModel {
         guard let current, !spending else { throw WalletError.stale }
         let epoch = networkID
         let mode = sideSwapRoute
-        var live = try await swapClient().status(saved)
+        var live = try await withSwapClient { try await $0.status(saved) }
         try swapSession(epoch, current.id, mode)
         if let id = live.fundingID, live.deposits.contains(where: { $0.txid == id }) {
             live.signedProposal = nil
@@ -205,13 +217,15 @@ extension WalletModel {
               swapHistory.contains(order), !order.discarded, order.deposits.isEmpty,
               order.canFund || order.signedProposal != nil else { throw WalletError.stale }
         spending = true
-        defer { spending = false }
-        let client = try await swapClient()
-        let live = try await client.status(order)
-        guard live.deposits.isEmpty else { throw WalletError.stale }
-        let terms = try await client.terms(order.direction)
-        let now = try terms.quote(amount: order.quote.amount)
-        guard now.credit >= order.quote.credit, now.service <= order.quote.service else { throw WalletError.stale }
+        var clearSpending = true
+        defer { if clearSpending { spending = false } }
+        try await withSwapClient { client in
+            let live = try await client.status(order)
+            guard live.deposits.isEmpty else { throw WalletError.stale }
+            let terms = try await client.terms(order.direction)
+            let now = try terms.quote(amount: order.quote.amount)
+            guard now.credit >= order.quote.credit, now.service <= order.quote.service else { throw WalletError.stale }
+        }
         try swapSession(review.epoch, review.walletID, review.route)
         try review.funding.verify(order)
         let unavailable = current.unavailableCoins(except: .swap(order.id))
@@ -260,6 +274,8 @@ extension WalletModel {
         sent.signedProposal = nil
         if rail == .bitcoin { sent.fundingInputs = [] }
         try await replaceSwap(sent, expected: pending)
+        clearSpending = false
+        spending = false
         if rail == .liquid { selectedCoins = []; syncLiquid() }
         return hash
     }

@@ -58,11 +58,12 @@ struct Calculator {
                 repeated = (operation, second)
                 show(operation.evaluate(first, second))
                 self.operation = nil
-                typed = ""
             } else if let (prior, second) = repeated {
                 show(prior.evaluate(value, second))
-                typed = ""
+            } else {
+                startsNewOperand = true
             }
+            typed = ""
             return candidate.nonempty
         default:
             if let next = Operation(rawValue: key) {

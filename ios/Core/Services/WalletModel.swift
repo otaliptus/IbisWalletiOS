@@ -165,7 +165,8 @@ final class WalletModel: ObservableObject {
     private var saveTask: Task<Void, Never>?
     private var revision: UInt64 = 0
     @Published private(set) var committing = false
-    private var backgrounded: Date?
+    private var backgrounded: (date: Date, uptime: TimeInterval)?
+    private var pendingStart = false
     private var unlocked = Set<UUID>()
     var queuedURL: URL?
     @Published var incomingPayment: IncomingPayment?
@@ -235,6 +236,7 @@ final class WalletModel: ObservableObject {
     }
 
     func start(skipCloak: Bool = false) async {
+        pendingStart = false
         do {
             let access = try await vault.configuration()
             configuration = access
@@ -439,9 +441,16 @@ final class WalletModel: ObservableObject {
         wallet.lock != nil && !unlocked.contains(wallet.id)
     }
 
+    func verifyWalletPIN(_ pin: String, for record: WalletRecord) async throws -> Bool {
+        guard let session, let verifier = record.lock else { return false }
+        return try await vault.verifyWalletPIN(pin, walletID: record.id, expected: verifier, session: session)
+    }
+
     func withAccess(to record: WalletRecord, perform: @escaping () -> Void) {
-        guard let verifier = record.lock, isLocked(record) else { perform(); return }
-        challenge = Challenge(title: record.name, verify: { verifier.unwrap($0) != nil }) {
+        guard record.lock != nil, isLocked(record) else { perform(); return }
+        challenge = Challenge(title: record.name, verify: { [self] pin in
+            try await self.verifyWalletPIN(pin, for: record)
+        }) {
             self.unlocked.insert(record.id)
             if self.profile.currentID == record.id {
                 do { try self.activate() } catch { self.report(error); return }
@@ -463,7 +472,9 @@ final class WalletModel: ObservableObject {
     func authorize(spend: Bool = false, perform: @escaping () -> Void) {
         guard let session else { return }
         if spend, let pin = preferences.spendPin {
-            challenge = Challenge(title: "Spend PIN", verify: { pin.unwrap($0) != nil }, accept: perform)
+            challenge = Challenge(title: "Spend PIN", verify: { [vault] entered in
+                try await vault.verifySpendPIN(entered, expected: pin, session: session)
+            }, accept: perform)
         } else if spend ? preferences.biometricSpend : configuration?.biometrics == true {
             Task {
                 let context = LAContext()
@@ -497,7 +508,7 @@ final class WalletModel: ObservableObject {
         guard self.session?.id == session.id else { throw WalletError.locked }
         configuration = updated
         if case .cloak = change, UIApplication.shared.supportsAlternateIcons {
-            try await UIApplication.shared.setAlternateIconName(updated.cloak ? "Calculator" : nil)
+            try? await UIApplication.shared.setAlternateIconName(updated.cloak ? "Calculator" : nil)
         }
     }
 
@@ -548,10 +559,23 @@ final class WalletModel: ObservableObject {
         receiveAddress = ""
         profile = (configuration?.appearance ?? LockAppearance()).lockedProfile
         home()
+        let showCalculator = configuration?.cloak == true
         Task {
             await saveTask?.value
+            await disconnectTask?.value
             await vault.lock()
-            await start()
+            if foreground && UIApplication.shared.isProtectedDataAvailable {
+                await start()
+            } else {
+                pendingStart = true
+                if showCalculator { phase = .calculator }
+            }
+        }
+    }
+
+    func protectedDataAvailable() {
+        if pendingStart || phase == .failure || (phase == .starting && session == nil) {
+            Task { await start() }
         }
     }
 
@@ -561,18 +585,33 @@ final class WalletModel: ObservableObject {
             beginBackgroundSync()
             if !allowBackgroundWork { stopWalletUpdates() }
             if configuration?.clipboardMode.clearsInBackground == true { IbisClipboard.clear() }
+            let hasAppLock = configuration?.hasPIN == true || configuration?.biometrics == true || configuration?.cloak == true
+            if !hasAppLock {
+                if !unlocked.isEmpty {
+                    unlocked.removeAll()
+                    if current?.lock != nil { try? activate() }
+                }
+                return
+            }
             guard (configuration?.lockSeconds ?? 0) >= 0 else { return }
-            guard configuration?.hasPIN == true || configuration?.biometrics == true || configuration?.cloak == true ||
-                    !unlocked.isEmpty else { return }
-            backgrounded = Date()
+            backgrounded = (Date(), ProcessInfo.processInfo.systemUptime)
             if configuration?.lockSeconds == 0 { backgrounded = nil; lock() }
         } else if scene == .active {
             let resumed = !foreground
             foreground = true
             finishBackgroundSync()
-            if let date = backgrounded {
+            if pendingStart || phase == .failure {
+                if UIApplication.shared.isProtectedDataAvailable {
+                    Task { await start() }
+                }
+                return
+            }
+            if let stamp = backgrounded {
                 backgrounded = nil
-                if Date().timeIntervalSince(date) >= Double(configuration?.lockSeconds ?? 0) { lock(); return }
+                let limit = Double(configuration?.lockSeconds ?? 0)
+                let wall = Date().timeIntervalSince(stamp.date)
+                let monotonic = ProcessInfo.processInfo.systemUptime - stamp.uptime
+                if wall < 0 || wall >= limit || monotonic >= limit { lock(); return }
             }
             if resumed, phase == .wallet, status == .online {
                 startWalletUpdates()

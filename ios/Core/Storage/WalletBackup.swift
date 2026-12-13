@@ -31,6 +31,27 @@ enum WalletBackup {
                         for (rail, _) in HistoryMetadata.backupFields {
                             result.wallets[i][history: rail].merge(wallet[history: rail])
                         }
+                        if let incoming = wallet.silentLedger?.labels, !incoming.isEmpty {
+                            var ledger = result.wallets[i].silentLedger ?? SilentLedger()
+                            for label in incoming {
+                                if let existing = ledger.labels.firstIndex(where: { $0.id == label.id }) {
+                                    if !ledger.labels.contains(where: {
+                                        $0.id != label.id && $0.name.caseInsensitiveCompare(label.name) == .orderedSame
+                                    }) {
+                                        ledger.labels[existing].name = label.name
+                                    }
+                                } else if ledger.labels.count < SilentLedger.maxLabels,
+                                          !ledger.labels.contains(where: {
+                                              $0.name.caseInsensitiveCompare(label.name) == .orderedSame
+                                          }) {
+                                    ledger.labels.append(label)
+                                    ledger.nextLabelID = max(ledger.nextLabelID ?? 0, label.id)
+                                    ledger.scanHeight = nil
+                                }
+                            }
+                            ledger.labels.sort { $0.id < $1.id }
+                            result.wallets[i].silentLedger = ledger
+                        }
                     }
                     continue
                 }

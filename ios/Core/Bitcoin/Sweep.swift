@@ -16,22 +16,25 @@ struct Sweep: Identifiable {
     static func scan(wif: String, destination: String, rate: Double, server: BitcoinServer,
                      progress: @escaping @MainActor (AddressType) -> Void) async throws -> [Self] {
         let key = try Base58Check.wif(wif)
-        _ = try Address(address: destination, network: .bitcoin)
+        let target = try Address(address: destination, network: .bitcoin).description
         _ = try BitcoinWallet.rate(rate)
         var results = [Self]()
+        var foundUnspendable = false
         let scripts = key.compressed ? AddressType.allCases : [.legacy]
         for type in scripts {
             try Task.checkCancellation()
             await progress(type)
             let engine = try BitcoinWallet(source: .wif(wif, type))
             let address = try engine.receive(index: 0).address
-            guard address != destination else { throw WalletError.invalidAddress }
+            guard address != target else { throw WalletError.invalidAddress }
             let request = try engine.wallet.startSyncWithRevealedSpks().build()
             let update = try await server.synchronize(request)
             try engine.wallet.applyUpdate(update: update)
             guard !engine.coins().isEmpty else { continue }
-            results.append(try Self(engine: engine, type: type, destination: destination, rate: rate))
+            do { results.append(try Self(engine: engine, type: type, destination: target, rate: rate)) }
+            catch WalletError.insufficientFunds, WalletError.invalidAmount { foundUnspendable = true }
         }
+        if results.isEmpty && foundUnspendable { throw WalletError.insufficientFunds }
         return results
     }
 
@@ -39,14 +42,15 @@ struct Sweep: Identifiable {
         self.engine = engine
         self.type = type
         self.rate = rate
+        let target = try Address(address: destination, network: .bitcoin).description
         address = try engine.receive(index: 0).address
-        guard address != destination else { throw WalletError.invalidAddress }
-        let recipient = Recipient(address: destination, amount: nil)
+        guard address != target else { throw WalletError.invalidAddress }
+        let recipient = Recipient(address: target, amount: nil)
         let selection = Set(engine.coins().map(\.id))
         guard !selection.isEmpty else { throw WalletError.insufficientFunds }
         let review = try engine.prepare([recipient], rate: rate, selected: selection, frozen: [], policy: CoinPolicy())
         guard review.outputs.count == 1, let out = review.outputs.first, let fee = review.fee,
-              !out.mine, out.destination == destination, selection == Set(review.inputs) else {
+              !out.mine, out.destination == target, selection == Set(review.inputs) else {
             throw WalletError.invalidTransaction
         }
         amount = out.amount
@@ -71,7 +75,8 @@ extension TransactionReview {
             throw WalletError.invalidTransaction
         }
         let intended = try feePackage?.childFee(vsize: vsize, rate: rate) ?? UInt64(ceil(Double(vsize) * rate))
-        let cap = max(vsize, intended) * 10
+        let replacementFloor = replacing != nil ? previousFee.map { $0 <= AmountUnit.maxMoney - vsize ? $0 + vsize : AmountUnit.maxMoney } ?? 0 : 0
+        let cap = max(max(vsize, intended), replacementFloor) * 10
         guard fee <= cap else { throw WalletError.invalidAmount }
     }
 }

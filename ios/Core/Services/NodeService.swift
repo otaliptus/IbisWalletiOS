@@ -52,6 +52,8 @@ extension WalletModel {
                 try await refreshNode(client, epoch: epoch)
             } catch {
                 guard epoch == networkID else { return }
+                await router.stop()
+                guard epoch == networkID else { return }
                 nodeClient = nil
                 status = .failed
                 report(error as? WalletError ?? WalletError.network)
@@ -59,13 +61,18 @@ extension WalletModel {
         }
     }
 
-    func syncNode() {
-        guard let client = nodeClient, status == .online else { return }
+    func syncNode(force: Bool = false) {
+        guard let client = nodeClient, !spending, !committing,
+              force ? status.active : status == .online else { return }
+        if force { networkTask?.cancel() }
         let epoch = networkID
         status = .syncing
         networkTask = Task {
             do { try await refreshNode(client, epoch: epoch) }
+            catch is CancellationError { return }
             catch {
+                guard networkID == epoch else { return }
+                await router.stop()
                 guard networkID == epoch else { return }
                 status = .failed
                 nodeClient = nil
@@ -124,13 +131,14 @@ extension WalletModel {
         }
         spending = true
         Task {
-            defer { spending = false }
             do {
                 try await action(client)
+                spending = false
                 guard networkID == epoch else { return }
                 completed()
-                syncNode()
+                syncNode(force: true)
             } catch {
+                spending = false
                 if networkID == epoch { report(error as? WalletError ?? WalletError.network) }
             }
         }

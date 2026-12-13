@@ -118,18 +118,24 @@ struct MessageProof {
         let payload = full || simple ? String(value.dropFirst(3)) : value
         guard let bytes = Data(base64Encoded: payload), !bytes.isEmpty else { return nil }
         if full {
-            guard let tx = try? Transaction(transactionBytes: bytes), tx.input().count == 1,
-                  let input = tx.input().first else { return nil }
-            let sig = input.scriptSig.toBytes()
-            // Exact reconstruction also checks the prevout, version, sequence, outputs and lock time.
-            guard bytes == toSign(script: sig, witness: input.witness),
-                  (try? verify(scriptSig: sig, witness: input.witness, full: true)) == true else { return nil }
-            return .full
+            return verifyFull(bytes) ? .full : nil
         }
         if let stack = try? witnessStack(bytes),
            (try? verify(scriptSig: Data(), witness: stack, full: false)) == true { return .simple }
-        if !simple, (try? legacy(bytes)) == true { return .legacy }
+        if !simple {
+            if verifyFull(bytes) { return .full }
+            if (try? legacy(bytes)) == true { return .legacy }
+        }
         return nil
+    }
+
+    private func verifyFull(_ bytes: Data) -> Bool {
+        guard let tx = try? Transaction(transactionBytes: bytes), tx.input().count == 1,
+              let input = tx.input().first else { return false }
+        let sig = input.scriptSig.toBytes()
+        // Exact reconstruction also checks the prevout, version, sequence, outputs and lock time.
+        return bytes == toSign(script: sig, witness: input.witness)
+            && (try? verify(scriptSig: sig, witness: input.witness, full: true)) == true
     }
 
     private func matches(key: Data) throws -> Bool {

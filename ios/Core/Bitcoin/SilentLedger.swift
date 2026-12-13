@@ -59,6 +59,7 @@ struct SilentLedger: Codable, Equatable {
     var approvedServer: String?
     var scanHeight: UInt32?
     var requestedStart: UInt32?
+    var nextLabelID: UInt32?
     var labels: [SilentLabel] = []
     var coins = [String: SilentCoin]()
     var transactions = [String: Activity]()
@@ -70,11 +71,12 @@ struct SilentLedger: Codable, Equatable {
     mutating func addLabel(_ name: String, receiver: SilentReceiver) throws {
         let value = try validLabel(name)
         guard labels.count < Self.maxLabels else { throw WalletError.labelLimit }
-        let last = labels.map(\.id).max() ?? 0
+        let last = max(nextLabelID ?? 0, max(labels.map(\.id).max() ?? 0, coins.values.compactMap(\.label).max() ?? 0))
         guard last < UInt32(Int32.max) else { throw WalletError.invalidAmount }
         let id = last + 1
         let address = try receiver.labeled(id).value
         labels.append(SilentLabel(id: id, name: value, address: address, created: Date()))
+        nextLabelID = id
         scanHeight = nil
     }
 
@@ -94,7 +96,18 @@ struct SilentLedger: Codable, Equatable {
         guard !coins.values.contains(where: { $0.label == id && $0.spentBy == nil }) else {
             throw WalletError.labelInUse
         }
+        nextLabelID = max(nextLabelID ?? 0, id)
         labels.removeAll { $0.id == id }
+    }
+
+    mutating func evict(_ txid: String) {
+        for (key, coin) in coins where coin.spentBy == txid {
+            coins[key]?.spentBy = nil
+        }
+        for (key, coin) in coins where coin.txid == txid && coin.height == nil {
+            coins[key]?.missing = true
+        }
+        transactions[txid] = nil
     }
 
     /// Unavailable transactions are retried for seven days after the last
@@ -172,8 +185,11 @@ struct SilentLedger: Codable, Equatable {
             result.total += item.amount
             if item.height != nil { result.confirmed += item.amount }
         }
+        let activeTxIDs = Set(coins.values.filter { !$0.missing }.flatMap { coin -> [String] in
+            coin.spentBy.map { [coin.txid, $0] } ?? [coin.txid]
+        })
         let known = Dictionary(uniqueKeysWithValues: result.history.enumerated().map { ($1.id, $0) })
-        for item in transactions.values {
+        for item in transactions.values where activeTxIDs.contains(item.id) {
             if let index = known[item.id] {
                 result.history[index].delta += item.delta
                 result.history[index].memo = item.memo

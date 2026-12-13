@@ -14,6 +14,7 @@ struct PayjoinSessionCard: View {
         case pay = "Sign and broadcast Payjoin"
         case fallback = "Broadcast original transaction"
         case retry = "Retry exact broadcast"
+        case discard = "Discard local retry"
         case cancel = "Cancel session"
 
         var explanation: String {
@@ -22,6 +23,7 @@ struct PayjoinSessionCard: View {
             case .pay: "This sends the reviewed amount and your share of the fee."
             case .fallback: "This sends the original Bitcoin transaction. The Payjoin may already be in progress."
             case .retry: "Check the transaction history first. Only the previously approved transaction will be sent again."
+            case .discard: "Check the transaction history first. A transaction already shared with the other participant may still be broadcast."
             case .cancel: "This releases the reserved inputs. A transaction already shared with the other participant may still be broadcast."
             }
         }
@@ -74,7 +76,7 @@ struct PayjoinSessionCard: View {
         .confirmationDialog(tr(action?.rawValue ?? "Confirm"), isPresented: Binding(
             get: { action != nil }, set: { if !$0 { action = nil } }
         ), titleVisibility: .visible, presenting: action) { choice in
-            Button(tr(choice.rawValue), role: choice == .cancel ? .destructive : nil) { authorize(choice) }
+            Button(tr(choice.rawValue), role: choice == .cancel || choice == .discard ? .destructive : nil) { authorize(choice) }
         } message: { choice in Text(tr(choice.explanation)) }
     }
 
@@ -92,6 +94,8 @@ struct PayjoinSessionCard: View {
         if session.finalTransaction != nil {
             Button(tr("Retry exact broadcast")) { action = .retry }
                 .buttonStyle(ActionStyle()).disabled(model.status != .online)
+            Button(tr("Discard local retry"), role: .destructive) { action = .discard }
+                .buttonStyle(ActionStyle(filled: false, destructive: true))
         } else {
             if let review, waitingForUser {
                 Divider()
@@ -151,6 +155,7 @@ struct PayjoinSessionCard: View {
                     case .sign, .pay: try await model.approvePayjoin(expected.id)
                     case .fallback: try await model.submitPayjoinFallback(expected.id)
                     case .retry: try await model.retryPayjoinBroadcast(expected.id)
+                    case .discard: try await model.discardPayjoinBroadcast(expected)
                     case .cancel: try await model.cancelPayjoin(expected)
                     }
                 } catch { model.report(error) }

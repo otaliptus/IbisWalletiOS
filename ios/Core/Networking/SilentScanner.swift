@@ -238,13 +238,21 @@ struct SilentScanner {
                 spendingID = entry.tx_hash
                 break
             }
-            if let old = item.spentBy, spendingID == nil {
-                // A just-broadcast transaction may not be indexed yet. Retain
-                // the local reservation during propagation.
-                if let activity = result.transactions[old], activity.pending,
-                   let time = activity.timestamp, time.timeIntervalSinceNow > -3600 { continue }
-                result.coins[item.id]?.spentBy = nil
-                result.transactions[old] = nil
+            if let old = item.spentBy {
+                if let spendingID, spendingID != old {
+                    if !result.coins.values.contains(where: { !$0.missing && $0.spentBy == old }) {
+                        result.transactions[old] = nil
+                    }
+                } else if spendingID == nil {
+                    // A just-broadcast transaction may not be indexed yet. Retain
+                    // the local reservation during propagation.
+                    if let activity = result.transactions[old], activity.pending,
+                       let time = activity.timestamp, time.timeIntervalSinceNow > -3600 { continue }
+                    result.coins[item.id]?.spentBy = nil
+                    if !result.coins.values.contains(where: { !$0.missing && $0.spentBy == old }) {
+                        result.transactions[old] = nil
+                    }
+                }
             }
         }
         return result

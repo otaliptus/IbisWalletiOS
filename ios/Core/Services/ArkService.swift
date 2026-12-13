@@ -44,6 +44,7 @@ extension WalletModel {
         let epoch = networkID
         status = plan.onion ? .tor : .connecting
         networkTask = Task {
+            var startedRelay: ArkEsploraRelay?
             do {
                 await disconnectTask?.value
                 guard networkID == epoch else { return }
@@ -55,9 +56,11 @@ extension WalletModel {
                 let folder = try await vault.arkDirectory(for: current, session: session)
                 guard networkID == epoch else { return }
                 let relay = try plan.onion ? ArkEsploraRelay(upstream: selected, route: route) : nil
+                startedRelay = relay
                 let base = try await relay?.start() ?? selected.absoluteString
                 guard networkID == epoch else { relay?.close(); return }
                 let endpoints = try ArkEndpoints(server: plan.server, explorer: base)
+                startedRelay = nil
                 try await wallet.open(phrase: phrase, endpoints: endpoints, directory: folder, birthday: current.birthday,
                                       history: ArkKeyHistory(record: current), relay: relay)
                 guard networkID == epoch else { return }
@@ -75,8 +78,10 @@ extension WalletModel {
                     }
                 }
             } catch {
+                startedRelay?.close()
                 guard networkID == epoch else { return }
                 await wallet.disconnect()
+                await router.stop()
                 guard networkID == epoch else { return }
                 ark = nil
                 activeArkExplorer = nil

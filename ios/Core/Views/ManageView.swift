@@ -177,8 +177,10 @@ struct WalletSettingsView: View {
     }
 
     private func confirmWalletPIN() {
-        guard let pin = wallet.lock else { return }
-        model.challenge = WalletModel.Challenge(title: "Wallet PIN", verify: { pin.unwrap($0) != nil }) {
+        guard wallet.lock != nil else { return }
+        model.challenge = WalletModel.Challenge(title: "Wallet PIN", verify: { pin in
+            try await model.verifyWalletPIN(pin, for: wallet)
+        }) {
             setPIN(nil)
         }
     }
@@ -208,6 +210,7 @@ struct WalletSettingsView: View {
                 throw WalletError.invalidRequest
             }
             record.gap = gap
+            if case .liquid = record.source { record.liquidGap = gap }
             if record.source.isBitcoin {
                 guard let birthday = WalletBirthday(birthday, tip: model.bitcoinTip) else { throw WalletError.invalidBirthday }
                 record.birthday = birthday.height

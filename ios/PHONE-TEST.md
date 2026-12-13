@@ -10,7 +10,7 @@ For a wired preview on a Mac, connect the unlocked phone and open [QuickTime Pla
 
 ## Bitcoin server checks without funds
 
-1. Open **Server Settings → Bitcoin** and use the pencil beside **SethForPrivacy (Tor)**. Tap **Test connection**. Cancel while Tor connects, then try again. A new TLS certificate should prompt for review. An unreachable server should return an error and leave the editor usable.
+1. Open **Server Settings → Bitcoin** and use the pencil beside **SethForPrivacy (Tor)**. Tap **Test connection**. Cancel while Tor connects, then try again. A new TLS certificate should stop at review with an inline notice directing you to connect in Server Settings first. An unreachable server should return an error and leave the editor usable.
 2. Dismiss the editor and repeat with **Bull Bitcoin**. Test it with **Use Tor** enabled. Only try a direct connection if you want the provider to see your IP address. Restore your original setting afterward.
 3. Switch back to SethForPrivacy. The app should stay open through every switch. Testing a saved server should leave any existing wallet connection intact. There is no need to approve a new certificate, start a wallet sync or make a payment.
 

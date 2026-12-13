@@ -158,11 +158,15 @@ extension SparkWallet {
         var options: SendPaymentOptions?
         let fee: U128
         let description: String
+        var canonicalDestination = input
         switch quote.paymentMethod {
         case let .bitcoinAddress(address, fees):
-            let expected = try Address(address: input, network: .bitcoin).scriptPubkey()
+            let expectedAddress = try Address(address: input, network: .bitcoin)
             let supplied = try Address(address: address.address, network: .bitcoin).scriptPubkey()
-            guard supplied.toBytes() == expected.toBytes(), token == nil else { throw WalletError.invalidTransaction }
+            guard supplied.toBytes() == expectedAddress.scriptPubkey().toBytes(), token == nil else {
+                throw WalletError.invalidTransaction
+            }
+            canonicalDestination = expectedAddress.description
             for item in SparkSpeed.allCases { quotes[item] = try item.cost(fees) }
             fee = try SparkToken.number(String(speed.cost(fees)), allowZero: true)
             description = "Bitcoin"
@@ -186,7 +190,7 @@ extension SparkWallet {
         case .crossChainAddress: throw WalletError.unavailable
         }
         let net = try SparkReview.net(gross: gross, fee: fee, drain: first.drain)
-        let recipient = SparkRecipient(destination: input, amount: net, drain: first.drain)
+        let recipient = SparkRecipient(destination: canonicalDestination, amount: net, drain: first.drain)
         let result = SparkReview(recipients: [recipient], token: token, fee: String(describing: fee), method: description,
                                  expires: expires, operation: .standard(quote, options), speeds: quotes, memo: memo)
         try register(result.id)

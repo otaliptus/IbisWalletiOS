@@ -32,6 +32,15 @@ extension WalletRecord {
 
     func requireSettledExits() throws {
         if arkSignedClaim != nil || arkExitRegistrationPending == true ||
+            arkSnapshot?.requiresExitDatabase == true ||
+            arkRollback?.registrationPending == true ||
+            arkRollback?.snapshot?.requiresExitDatabase == true {
+            throw WalletError.arkExitPending
+        }
+    }
+
+    func requireActiveExitsSettled() throws {
+        if arkSignedClaim != nil || arkExitRegistrationPending == true ||
             arkSnapshot?.requiresExitDatabase == true {
             throw WalletError.arkExitPending
         }

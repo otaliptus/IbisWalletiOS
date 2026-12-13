@@ -35,8 +35,11 @@ struct NWCConnection {
         _ = try curve.publicKey(secret)
         _ = try curve.point(Data([2]) + peer)
         let relays: [URL] = try items.filter { $0.name == "relay" }.map { item in
-            guard let text = item.value, let url = URL(string: text), url.scheme?.lowercased() == "wss",
-                  url.host?.nonempty != nil, url.user == nil, url.password == nil, url.fragment == nil else {
+            guard let text = item.value, let url = URL(string: text),
+                  let host = url.host?.lowercased(), !host.isEmpty, !host.hasSuffix("."),
+                  let scheme = url.scheme?.lowercased(),
+                  scheme == "wss" || (scheme == "ws" && host.hasSuffix(".onion")),
+                  url.user == nil, url.password == nil, url.fragment == nil else {
                 throw WalletError.invalidRequest
             }
             return url
@@ -148,12 +151,16 @@ extension NodeConfiguration {
     }
 
     func baseURL() throws -> URL {
-        guard !host.isEmpty, host.utf8.count < 256, (1...65535).contains(port),
+        guard !host.isEmpty, !host.hasSuffix("."), host.utf8.count < 256, (1...65535).contains(port),
               host.rangeOfCharacter(from: CharacterSet(charactersIn: "/\\@?#%").union(.whitespacesAndNewlines)) == nil
         else { throw WalletError.invalidAddress }
-        let name = host.contains(":") && !host.hasPrefix("[") ? "[\(host)]" : host
+        let stripped = host.hasPrefix("[") && host.hasSuffix("]") ? String(host.dropFirst().dropLast()) : host
+        guard !stripped.isEmpty, !stripped.hasSuffix(".") else { throw WalletError.invalidAddress }
+        let name = stripped.contains(":") ? "[\(stripped)]" : stripped
         guard let url = URL(string: "\(useTls ? "https" : "http")://\(name):\(port)"),
-              url.host?.lowercased() == name.lowercased(), url.port == port else { throw WalletError.invalidAddress }
+              let parsed = url.host?.lowercased(),
+              parsed == stripped.lowercased() || parsed == name.lowercased(),
+              url.port == port else { throw WalletError.invalidAddress }
         return url
     }
 

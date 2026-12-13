@@ -37,8 +37,8 @@ enum ArkBackupFolder {
                 guard try url.resourceValues(forKeys: [.isSymbolicLinkKey]).isSymbolicLink != true else { return }
                 let latest = url.appending(component: "ibis-ark-db-latest.zip")
                 let previous = url.appending(component: "ibis-ark-db-previous.zip")
-                if manager.fileExists(atPath: latest.path) {
-                    let old = try WalletFile.read(latest, maximum: ArkArchive.maxBytes)
+                if manager.fileExists(atPath: latest.path),
+                   let old = try? WalletFile.read(latest, maximum: ArkArchive.maxBytes) {
                     if old == bytes { written = true; return }
                     // A corrupt or unrelated file must never displace a valid previous copy.
                     if (try? cipher.open(old)) != nil {
@@ -55,11 +55,16 @@ enum ArkBackupFolder {
 }
 
 extension Vault {
-    func writeArkBackup(_ record: WalletRecord, session: Session, exits: Set<String>) throws -> ArkBackupState {
+    func writeArkBackup(_ record: WalletRecord, session: Session, exits: Set<String>) async throws -> ArkBackupState {
         guard let bookmark = record.arkBackupFolder, let phrase = record.source.recovery else { throw WalletError.arkArchiveFolder }
         let data = try exportArk(record, session: session)
         try Task.checkCancellation()
-        try ArkBackupFolder.write(data, wallet: record.id, bookmark: bookmark, cipher: ArkArchive(phrase: phrase))
-        return ArkBackupState(written: Date(), size: data.count, digest: record.arkBackupFingerprint, exits: exits)
+        let walletID = record.id
+        let fingerprint = record.arkBackupFingerprint
+        let cipher = try ArkArchive(phrase: phrase)
+        try await Task.detached(priority: .utility) {
+            try ArkBackupFolder.write(data, wallet: walletID, bookmark: bookmark, cipher: cipher)
+        }.value
+        return ArkBackupState(written: Date(), size: data.count, digest: fingerprint, exits: exits)
     }
 }

@@ -45,9 +45,23 @@ actor SparkFundingSigner: CpfpSigner {
         var spends = Set<String>()
         for (index, input) in tx.input().enumerated() {
             let ref = input.previousOutput
-            let owned = wallet.getUtxo(op: ref) != nil || details[index].witnessUtxo.map {
-                wallet.isMine(script: $0.scriptPubkey)
-            } == true
+            let detail = details[index]
+            let prevoutScript: Script?
+            if let utxo = wallet.getUtxo(op: ref) {
+                prevoutScript = utxo.txout.scriptPubkey
+            } else if let witness = detail.witnessUtxo {
+                prevoutScript = witness.scriptPubkey
+            } else if let parent = detail.nonWitnessUtxo,
+                      parent.computeTxid() == ref.txid,
+                      parent.output().indices.contains(Int(ref.vout)) {
+                prevoutScript = parent.output()[Int(ref.vout)].scriptPubkey
+            } else {
+                prevoutScript = nil
+            }
+            let owned = wallet.getUtxo(op: ref) != nil
+                || prevoutScript.map { wallet.isMine(script: $0) } == true
+                || !detail.bip32Derivation.isEmpty
+                || !detail.tapKeyOrigins.isEmpty
             if owned {
                 guard allowed.contains(ref.identifier), !unavailable.contains(ref.identifier) else {
                     throw WalletError.invalidTransaction
@@ -97,7 +111,11 @@ extension SparkWallet {
 
     func quoteExit(destination: String, rate: UInt64, selected: [Coin], recoverableOnly: Bool,
                    leafIDs: [String], walletID: UUID) async throws -> SparkExitQuote {
-        let target = try Address(address: destination, network: .bitcoin).description
+        let parsed = try PaymentRequest.parse(destination)
+        guard parsed.rail == .bitcoin, parsed.amount == nil, parsed.payjoin == nil else {
+            throw WalletError.invalidAddress
+        }
+        let target = try Address(address: parsed.destination, network: .bitcoin).description
         guard (1...AmountUnit.maxMoney).contains(rate), selected.allSatisfy({ $0.sparkWeight != nil }),
               Set(leafIDs).count == leafIDs.count else { throw WalletError.invalidRequest }
         // Exit state is fetched by a real sync, not by a cached heartbeat.
@@ -125,7 +143,8 @@ extension SparkWallet {
     func buildExit(_ quote: SparkExitQuote, record: WalletRecord) async throws -> SparkExitPlan {
         try quote.validate(in: record)
         try consume(quote.id)
-        let signer = SparkFundingSigner(record: record, funding: quote.funding, feeBudget: quote.prepared.totalFeeSats)
+        let l1FeeBudget = quote.prepared.cpfpFeeSats + quote.prepared.fanoutFeeSats
+        let signer = SparkFundingSigner(record: record, funding: quote.funding, feeBudget: l1FeeBudget)
         let inputs = try quote.funding.map { try $0.fundingInput() }
         let params = RecoverFundsRequest(prepared: quote.prepared, fundingInputs: inputs)
         let result = try await active().recoverFunds(request: params, signer: inputs.isEmpty ? nil : signer)

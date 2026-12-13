@@ -140,7 +140,7 @@ extension ArkWallet {
               !ids.isEmpty, (1...100_000).contains(rate), Set(ids).count == ids.count else {
             throw WalletError.invalidRequest
         }
-        _ = try Address(address: request.destination, network: .bitcoin)
+        let target = try Address(address: request.destination, network: .bitcoin).description
         let selected = Set(ids)
         let exits = try await wallet.listClaimableExits().filter { selected.contains($0.vtxoId) && $0.isClaimable }
         guard Set(exits.map(\.vtxoId)) == selected else { throw WalletError.stale }
@@ -148,9 +148,9 @@ extension ArkWallet {
             guard exit.amountSats <= AmountUnit.maxMoney - sum else { throw WalletError.invalidAmount }
             return sum + exit.amountSats
         }
-        let pending = try await wallet.drainExits(vtxoIds: ids, drainAll: false, address: request.destination,
+        let pending = try await wallet.drainExits(vtxoIds: ids, drainAll: false, address: target,
                                                   feeRateSatPerVb: rate)
-        let review = try ArkClaim(pending, ids: ids, destination: request.destination, gross: total)
+        let review = try ArkClaim(pending, ids: ids, destination: target, gross: total)
         try register(review.id)
         return review
     }

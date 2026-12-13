@@ -38,6 +38,7 @@ struct HistorySearch {
         addAddress(item.counterparty)
         addAddress(metadata.paymentRecipients[id])
         addAddress(metadata.depositAddresses[id])
+        if let reference = item.onchainID { addAddress(metadata.depositAddresses[reference]) }
         if let swap = metadata.swapDetails[id] {
             fields.append(swap.swapId)
             addAddress(swap.depositAddress)

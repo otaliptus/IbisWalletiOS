@@ -67,14 +67,38 @@ actor Vault {
         directory.appendingPathComponent(decoy ? "secondary.ibis" : "primary.ibis")
     }
 
+    private var sentinel: URL { directory.appendingPathComponent(".installed") }
+
+    private func markInstalled() {
+        let manager = FileManager.default
+        if !manager.fileExists(atPath: sentinel.path) {
+            var folder = directory
+            try? manager.createDirectory(at: folder, withIntermediateDirectories: true)
+            var values = URLResourceValues()
+            values.isExcludedFromBackup = true
+            try? folder.setResourceValues(values)
+            try? Data("1".utf8).write(to: sentinel, options: .atomic)
+        }
+    }
+
     private func loadPolicy() throws -> AccessPolicy {
+        let manager = FileManager.default
+        let hasVaultFiles = manager.fileExists(atPath: file(decoy: false).path)
+            || manager.fileExists(atPath: file(decoy: true).path)
+            || manager.fileExists(atPath: sentinel.path)
         if let data = try keys.get(policyID, reason: nil) {
-            let policy = try JSONDecoder().decode(AccessPolicy.self, from: data)
-            lastAppearance = policy.appearance ?? LockAppearance()
-            return policy
+            if hasVaultFiles {
+                markInstalled()
+                let policy = try JSONDecoder().decode(AccessPolicy.self, from: data)
+                lastAppearance = policy.appearance ?? LockAppearance()
+                return policy
+            }
+            // Keychain items outlive app deletion on iOS. An empty sandbox with
+            // no vault files or sentinel means the app was freshly reinstalled.
+            try keys.delete(nil)
         }
         // Never overwrite an existing encrypted wallet on an unexpected missing-key result.
-        guard !FileManager.default.fileExists(atPath: file(decoy: false).path) else { throw WalletError.storage }
+        guard !manager.fileExists(atPath: file(decoy: false).path) else { throw WalletError.storage }
         let policy = try AccessPolicy(unprotectedKey: Cryptography.random(32))
         try store(policy)
         return policy
@@ -82,6 +106,7 @@ actor Vault {
 
     private func store(_ policy: AccessPolicy) throws {
         try keys.put(JSONEncoder().encode(policy), id: policyID, biometric: false)
+        markInstalled()
         lastAppearance = policy.appearance ?? LockAppearance()
     }
 
@@ -101,10 +126,22 @@ actor Vault {
         return try open(key, decoy: false)
     }
 
-    func openBiometric(reason: String) throws -> Opened {
+    func openBiometric(reason: String) async throws -> Opened {
+        let initial = try loadPolicy()
+        guard !initial.failures.locked(), let id = initial.biometricID else { throw WalletError.declined }
+        let key: Data?
+        if let device = keys as? DeviceKeychain {
+            key = try await withCheckedThrowingContinuation { continuation in
+                DispatchQueue.global(qos: .userInitiated).async {
+                    do { continuation.resume(returning: try device.get(id, reason: reason)) }
+                    catch { continuation.resume(throwing: error) }
+                }
+            }
+        } else {
+            key = try keys.get(id, reason: reason)
+        }
         var policy = try loadPolicy()
-        guard !policy.failures.locked(), let id = policy.biometricID,
-              let key = try keys.get(id, reason: reason) else { throw WalletError.declined }
+        guard !policy.failures.locked(), policy.biometricID == id, let key else { throw WalletError.declined }
         let result = try open(key, decoy: false)
         policy.failures = FailureCounter()
         try store(policy)
@@ -129,7 +166,8 @@ actor Vault {
 
     func checkCloak(_ value: String) throws -> Bool {
         var policy = try loadPolicy()
-        guard currentID == nil, !value.isEmpty, let cloak = policy.cloak else { return false }
+        guard currentID == nil, value.isASCIIDigits, (4...12).contains(value.count),
+              let cloak = policy.cloak else { return false }
         // Android checks the wipe code before the calculator code, with the
         // main PIN's lockout. Ordinary calculations never count as app unlocks.
         let wipe = PINEnvelope.probe(policy.wipe, pin: value)
@@ -226,15 +264,50 @@ actor Vault {
         guard session.id == currentID else { throw WalletError.locked }
         var policy = try loadPolicy()
         if policy.pin == nil && !session.decoy { return policy.biometricID == nil }
-        var failures = policy.confirmationFailures ?? FailureCounter()
+        var failures = (session.decoy ? policy.decoyConfirmationFailures : policy.confirmationFailures) ?? FailureCounter()
         guard !failures.locked(), let pin else { return false }
         let wrapped = session.decoy ? policy.duress : policy.pin
         let accepted = wrapped?.unwrap(pin) == session.key
-        if accepted { policy.confirmationFailures = nil }
+        if accepted {
+            if session.decoy { policy.decoyConfirmationFailures = nil }
+            else { policy.confirmationFailures = nil }
+        } else {
+            failures.record()
+            if session.decoy { policy.decoyConfirmationFailures = failures }
+            else { policy.confirmationFailures = failures }
+        }
+        try store(policy)
+        return accepted
+    }
+
+    func verifySpendPIN(_ pin: String, expected: PINEnvelope, session: Session) throws -> Bool {
+        guard session.id == currentID else { throw WalletError.locked }
+        var policy = try loadPolicy()
+        var failures = policy.spendFailures ?? FailureCounter()
+        guard !failures.locked() else { return false }
+        let accepted = expected.unwrap(pin) != nil
+        if accepted { policy.spendFailures = nil }
         else {
             failures.record()
-            policy.confirmationFailures = failures
+            policy.spendFailures = failures
         }
+        try store(policy)
+        return accepted
+    }
+
+    func verifyWalletPIN(_ pin: String, walletID: UUID, expected: PINEnvelope, session: Session) throws -> Bool {
+        guard session.id == currentID else { throw WalletError.locked }
+        var policy = try loadPolicy()
+        var table = policy.walletFailures ?? [:]
+        var failures = table[walletID] ?? FailureCounter()
+        guard !failures.locked() else { return false }
+        let accepted = expected.unwrap(pin) != nil
+        if accepted { table[walletID] = nil }
+        else {
+            failures.record()
+            table[walletID] = failures
+        }
+        policy.walletFailures = table.isEmpty ? nil : table
         try store(policy)
         return accepted
     }
@@ -301,6 +374,7 @@ actor Vault {
         if policy.pin == nil && policy.biometricID == nil {
             guard policy.duress == nil else { throw WalletError.invalidPin }
             policy.unprotectedKey = session.key
+            if policy.cloak == nil && policy.lockSeconds == -1 { policy.lockSeconds = 0 }
         } else { policy.unprotectedKey = nil }
         do { try store(policy) }
         catch {

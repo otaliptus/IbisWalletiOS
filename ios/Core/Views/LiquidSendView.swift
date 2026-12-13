@@ -14,7 +14,8 @@ struct LiquidSendView: View {
 
     private var assets: [String] {
         let known = [LiquidAsset.bitcoin, LiquidAsset.tether]
-        return known + model.liquidSnapshot.assets.keys.filter { !known.contains($0) }.sorted()
+        let extras = Set(model.liquidSnapshot.assets.keys).union(form.entries.map(\.asset))
+        return known + extras.filter { !known.contains($0) }.sorted()
     }
 
     var body: some View {
@@ -119,7 +120,8 @@ struct LiquidSendView: View {
 
     private func apply(_ payment: PaymentRequest, id: UUID) {
         let asset = payment.assetID ?? LiquidAsset.bitcoin
-        guard payment.rail == .liquid, assets.contains(asset), let i = form.entries.firstIndex(where: { $0.id == id }) else {
+        let validAsset = assets.contains(asset) || (asset.utf8.count == 64 && Data(hex: asset)?.count == 32)
+        guard payment.rail == .liquid, validAsset, let i = form.entries.firstIndex(where: { $0.id == id }) else {
             model.report(WalletError.invalidRequest)
             return
         }

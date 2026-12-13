@@ -46,7 +46,9 @@ extension WalletBackup {
             }
             let address = try receiver.labeled(id).value
             guard address == item.string("address").lowercased() else { throw WalletError.invalidFile }
-            let date = Date(timeIntervalSince1970: (item["createdAt"] as? Double ?? 0) / 1000)
+            let rawMillis = item["createdAt"] as? Double ?? 0
+            let millis = rawMillis.isFinite ? min(max(rawMillis, -8_640_000_000_000_000), 8_640_000_000_000_000) : 0
+            let date = Date(timeIntervalSince1970: millis / 1000)
             state.labels.append(SilentLabel(id: id, name: name, address: address, created: date))
         }
         state.labels.sort { $0.id < $1.id }
@@ -96,8 +98,9 @@ extension WalletBackup {
         }
         guard let state = wallet.silentLedger else { return }
         settings["silentPaymentLabels"] = state.labels.map { label -> Object in
-            ["label": label.id, "name": label.name, "address": label.address,
-             "createdAt": Int64(label.created.timeIntervalSince1970 * 1000)]
+            let ms = label.created.timeIntervalSince1970 * 1000
+            let safeMs = ms.isFinite ? Int64(clamping: Int64(min(max(ms, -8_640_000_000_000_000), 8_640_000_000_000_000))) : 0
+            return ["label": label.id, "name": label.name, "address": label.address, "createdAt": safeMs]
         }
         settings["silentPaymentReceiveMode"] = state.enabled
         settings["silentPaymentReceiveTouched"] = true
@@ -140,28 +143,65 @@ extension WalletRecord {
     /// Android stores the silent address and amount. Reproduce the original
     /// output keys before trusting that metadata to change a replacement.
     func destinationsForBump(_ id: String, in engine: BitcoinWallet) throws -> [String: String]? {
-        if let local = silentRecipients?[id] { return local }
-        guard let androidExtras, !hiddenIDs(on: .bitcoin).contains(id),
-              let extra = try JSONSerialization.jsonObject(with: androidExtras) as? WalletBackup.Object,
-              let entries = extra.object("walletSettings").object("silentPaymentDestinations")[id] as? [WalletBackup.Object],
+        let lowerID = id.lowercased()
+        if let local = silentRecipients?[lowerID] ?? silentRecipients?[id] { return local }
+        guard let androidExtras, !hiddenIDs(on: .bitcoin).contains(lowerID),
+              let extra = try JSONSerialization.jsonObject(with: androidExtras) as? WalletBackup.Object else { return nil }
+        let destinations = extra.object("walletSettings").object("silentPaymentDestinations")
+        guard let entries = (destinations[lowerID]
+                ?? destinations.first(where: { $0.key.lowercased() == lowerID })?.value) as? [WalletBackup.Object],
               (1...250).contains(entries.count) else { return nil }
-        let txid = try Txid.fromString(hex: id)
+        let txid = try Txid.fromString(hex: lowerID)
         guard let parent = engine.wallet.txDetails(txid: txid), parent.chainPosition.height == nil else {
             throw WalletError.stale
         }
         let scratch = try engine.replacementWallet(for: txid)
         let inputs = parent.tx.input().map { $0.previousOutput.identifier }
-        let addresses = entries.map { $0.string("address") }
-        let derived = try scratch.silentOutputs(inputs, recipients: addresses, curve: Curve())
-        let outputs = parent.tx.output().map { TransferOutput($0, wallet: engine.wallet) }
-        var result = [String: String]()
-        for (entry, output) in zip(entries, derived) {
-            let key = try output.address()
-            guard result[key] == nil, let amount = entry["amountSats"] as? UInt64, amount > 0,
-                  outputs.contains(where: { !$0.mine && $0.destination == key && $0.amount == amount }) else {
+        let curve = try Curve()
+        let keys = try scratch.silentInputs(inputs, curve: curve)
+        let scalars = try keys.map { try $0.taproot ? curve.evenSecret($0.secret) : $0.secret }
+        let sum = try curve.sumSecrets(scalars)
+        let hash = try SilentPayment.inputHash(inputs, sum: curve.publicKey(sum))
+        let factor = try curve.multipliedSecret(sum, by: hash)
+
+        struct PendingEntry {
+            let silent: SilentAddress
+            let amount: UInt64
+        }
+        var grouped = [Data: [PendingEntry]]()
+        var scanOrder = [Data]()
+        for entry in entries {
+            guard let amount = entry["amountSats"] as? UInt64, amount > 0 else {
                 throw WalletError.invalidTransaction
             }
-            result[key] = output.recipient
+            let silent = try SilentAddress(entry.string("address"), curve: curve)
+            if grouped[silent.scan] == nil { scanOrder.append(silent.scan) }
+            grouped[silent.scan, default: []].append(PendingEntry(silent: silent, amount: amount))
+        }
+        var externalOutputs = parent.tx.output().map { TransferOutput($0, wallet: engine.wallet) }.filter { !$0.mine }
+        var result = [String: String]()
+        for scan in scanOrder {
+            var remaining = grouped[scan] ?? []
+            guard remaining.count <= SilentPayment.maxGroup else { throw WalletError.invalidAmount }
+            let shared = try curve.multiply(scan, by: factor)
+            for counter in 0..<UInt32(remaining.count) {
+                let tweak = try SilentPayment.scalar(shared, counter)
+                var matchedPair: (entryIndex: Int, outputIndex: Int, key: String, recipient: String)?
+                for (entryIndex, candidate) in remaining.enumerated() {
+                    let point = try curve.addPublicTweak(tweak, to: candidate.silent.spend)
+                    let script = SilentPayment.taprootPrefix + Data(point.dropFirst())
+                    let key = try Address.fromScript(script: Script(rawOutputScript: script), network: .bitcoin).description
+                    guard result[key] == nil else { continue }
+                    if let outputIndex = externalOutputs.firstIndex(where: { $0.destination == key && $0.amount == candidate.amount }) {
+                        matchedPair = (entryIndex, outputIndex, key, candidate.silent.value)
+                        break
+                    }
+                }
+                guard let matchedPair else { throw WalletError.invalidTransaction }
+                remaining.remove(at: matchedPair.entryIndex)
+                externalOutputs.remove(at: matchedPair.outputIndex)
+                result[matchedPair.key] = matchedPair.recipient
+            }
         }
         return result
     }

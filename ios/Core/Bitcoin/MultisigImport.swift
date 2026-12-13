@@ -61,8 +61,19 @@ struct MultisigImport {
         }
         guard let quorum = try policy(field("Policy") ?? text) else { throw WalletError.invalidPolicy }
         let script = try scriptType(field("Format"))
-        let path = field("Derivation") ?? MultisigScript.native.path()
-        let keys = try lines.filter { $0.contains("pub") }.map { try account($0, fallbackPath: path) }
+        var currentPath = script.path()
+        var keys = [AccountKey]()
+        for line in lines where !line.hasPrefix("#") {
+            let lower = line.lowercased()
+            if lower.hasPrefix("derivation:") {
+                let value = String(line.dropFirst("derivation:".count)).trimmed
+                if !value.isEmpty { currentPath = value }
+                continue
+            }
+            if line.hasPrefix("[") || (try? groups(#"^[0-9a-fA-F]{8}\s*[:=]\s*[xyzYZ]pub"#, in: line))?.isEmpty == false {
+                keys.append(try account(line, fallbackPath: currentPath))
+            }
+        }
         guard keys.count == quorum.total else { throw WalletError.invalidPolicy }
         let source = try script.source(threshold: quorum.required, accounts: keys, sorted: true, signers: signers)
         return try Self(name: field("Name"), source: source)
@@ -103,13 +114,14 @@ struct MultisigImport {
             throw WalletError.invalidPolicy
         }
         let script = try scriptType(first(json, "addressType", "scriptType", "script_type", "format"))
-        let sorted = json["sorted"] as? Bool ?? first(json, "policyType", "policy_type")?.lowercased().contains("sorted") ?? true
+        let policyType = first(json, "policyType", "policy_type")?.lowercased()
+        let sorted = json["sorted"] as? Bool ?? policyType.map { !$0.contains("unsorted") && $0.contains("sorted") } ?? true
         let accounts = try keys.map { entry -> AccountKey in
             guard let key = first(entry, "xpub", "extendedPublicKey", "bip32Xpub", "ExtPubKey") else {
                 throw WalletError.invalidKey
             }
             let fingerprint = first(entry, "xfp", "fingerprint", "masterFingerprint", "master_fingerprint", "MasterFingerprint")
-            let path = first(entry, "bip32Path", "path", "derivationPath", "derivation") ?? MultisigScript.native.path()
+            let path = first(entry, "bip32Path", "path", "derivationPath", "derivation") ?? script.path()
             return try .watch(key, fingerprint: fingerprint ?? "00000000", path: path)
         }
         let source = try script.source(threshold: threshold, accounts: accounts, sorted: sorted, signers: signers)
@@ -119,7 +131,9 @@ struct MultisigImport {
     private static func scriptType(_ text: String?) throws -> MultisigScript {
         let value = text?.uppercased().replacingOccurrences(of: "_", with: "-") ?? "P2WSH"
         if value.contains("P2TR") || value.contains("TAPROOT") { return .taproot }
-        if value.contains("P2SH-P2WSH") || value.contains("NESTED") { return .nested }
+        if (value.contains("P2SH") && (value.contains("P2WSH") || value.contains("WSH"))) || value.contains("NESTED") {
+            return .nested
+        }
         if value.contains("P2SH") || value.contains("LEGACY") { return .legacy }
         if value.contains("P2WSH") || value.contains("NATIVE") { return .native }
         throw WalletError.invalidPolicy

@@ -72,11 +72,21 @@ extension BitcoinWallet {
             topUp.requireSelection = false
             let candidates = all.filter { $0.txid != id && silentLedger.coins[$0.id] == nil }
             let extras = try topUp.eligible(candidates, frozen: frozen, selected: [], feeRate: rate)
+                .sorted {
+                    if $0.confirmed != $1.confirmed { return $0.confirmed }
+                    return $0.value > $1.value
+                }
             guard !extras.isEmpty else { throw WalletError.insufficientFunds }
-            do { return try build(required + extras) }
-            catch CreateTxError.InsufficientFunds, CreateTxError.OutputBelowDustLimit, CreateTxError.CoinSelection {
-                throw WalletError.insufficientFunds
+            var chosen = required
+            for extra in extras {
+                chosen.append(extra)
+                do { return try build(chosen) }
+                catch CreateTxError.InsufficientFunds, CreateTxError.OutputBelowDustLimit, CreateTxError.CoinSelection,
+                      WalletError.insufficientFunds {
+                    continue
+                }
             }
+            throw WalletError.insufficientFunds
         }
     }
 }

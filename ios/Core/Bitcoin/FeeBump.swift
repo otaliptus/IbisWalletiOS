@@ -65,6 +65,7 @@ extension BitcoinWallet {
         }
         next.knowsRecipients = action == .cancel || silentRecipients != nil
         next.replacing = id
+        next.previousFee = previousFee
         next.requestedRate = rate
         return next
     }

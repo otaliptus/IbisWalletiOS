@@ -74,12 +74,19 @@ extension WalletModel {
             update = try PayjoinProtocol.contribute(events: prior.events, selection: selection)
         } else {
             // Respect the original transport even after a preference change.
-            let route = try await router.route(tor: prior.tor)
-            try Task.checkCancellation()
-            guard epoch == networkID, bitcoin === engine else { throw WalletError.stale }
-            let relay = try PayjoinEndpoint(prior.relay)
-            update = try await PayjoinTransport(relay: relay, route: route)
-                .exchange(sender: prior.sender, events: prior.events)
+            let scoped = OnionRouter()
+            do {
+                let route = try await scoped.route(tor: prior.tor)
+                try Task.checkCancellation()
+                guard epoch == networkID, bitcoin === engine else { throw WalletError.stale }
+                let relay = try PayjoinEndpoint(prior.relay)
+                update = try await PayjoinTransport(relay: relay, route: route)
+                    .exchange(sender: prior.sender, events: prior.events)
+                await scoped.stop()
+            } catch {
+                await scoped.stop()
+                throw error
+            }
         }
         try Task.checkCancellation()
         guard epoch == networkID, bitcoin === engine, payjoin(prior.id)?.phase == prior.phase else {

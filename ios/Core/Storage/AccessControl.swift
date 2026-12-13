@@ -80,6 +80,9 @@ struct AccessPolicy: Codable {
     // In-session confirmation uses a separate backoff. Only a failed unlock
     // should contribute to the automatic erase threshold.
     var confirmationFailures: FailureCounter?
+    var decoyConfirmationFailures: FailureCounter?
+    var spendFailures: FailureCounter?
+    var walletFailures: [UUID: FailureCounter]?
     var cloak: PINEnvelope?
     var cloakFailures = FailureCounter()
     var appearance: LockAppearance?
@@ -115,7 +118,7 @@ protocol KeyStorage {
     func delete(_ id: String?) throws
 }
 
-struct DeviceKeychain: KeyStorage {
+struct DeviceKeychain: KeyStorage, Sendable {
     private let service: String
 
     init(namespace: String = "vault.v1") {

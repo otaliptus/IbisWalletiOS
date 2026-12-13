@@ -111,6 +111,54 @@ enum SilentPayment {
         }
     }
 
+    /// Reconstruct original BIP 352 k-order for outputs sharing a scan key even
+    /// after transaction outputs were shuffled.
+    static func match(inputs: [Input], outpoints: [String],
+                      expected: [(address: String, recipient: String)], curve: Curve) throws -> [(address: String, recipient: String)] {
+        guard !expected.isEmpty, !inputs.isEmpty, inputs.count <= outpoints.count else {
+            throw WalletError.invalidTransaction
+        }
+        let scalars = try inputs.map { try $0.taproot ? curve.evenSecret($0.secret) : $0.secret }
+        let sum = try curve.sumSecrets(scalars)
+        let hash = try inputHash(outpoints, sum: curve.publicKey(sum))
+        let factor = try curve.multipliedSecret(sum, by: hash)
+
+        struct Candidate {
+            let outputAddress: String
+            let xOnly: Data
+            let silent: SilentAddress
+        }
+        var grouped = [Data: [Candidate]]()
+        var scanOrder = [Data]()
+        for item in expected {
+            let script = try Address(address: item.address, network: .bitcoin).scriptPubkey().toBytes()
+            guard ScriptKind(script) == .p2tr else { throw WalletError.invalidTransaction }
+            let silent = try SilentAddress(item.recipient, curve: curve)
+            if grouped[silent.scan] == nil { scanOrder.append(silent.scan) }
+            grouped[silent.scan, default: []].append(
+                Candidate(outputAddress: item.address, xOnly: Data(script.dropFirst(2)), silent: silent)
+            )
+        }
+
+        var ordered = [(address: String, recipient: String)]()
+        for scan in scanOrder {
+            var remaining = grouped[scan] ?? []
+            guard remaining.count <= maxGroup else { throw WalletError.invalidAmount }
+            let shared = try curve.multiply(scan, by: factor)
+            for counter in 0..<UInt32(remaining.count) {
+                try Task.checkCancellation()
+                let tweak = try scalar(shared, counter)
+                guard let matchIndex = try remaining.firstIndex(where: { candidate in
+                    let derived = try curve.addPublicTweak(tweak, to: candidate.silent.spend)
+                    return Data(derived.dropFirst()) == candidate.xOnly
+                }) else { throw WalletError.invalidTransaction }
+                let matched = remaining.remove(at: matchIndex)
+                ordered.append((matched.outputAddress, matched.silent.value))
+            }
+        }
+        return ordered
+    }
+
     static func script(for key: Data, type: AddressType) throws -> Data {
         let descriptor = try Descriptor(descriptor: type.descriptor(key.hex), networkKind: .main)
         return try descriptor.deriveAddress(index: 0, network: .bitcoin).scriptPubkey().toBytes()

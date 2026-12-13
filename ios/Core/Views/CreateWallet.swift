@@ -78,7 +78,11 @@ struct GenerateView: View {
                     Field("Passphrase (optional)", $passphrase, secret: true)
                     Toggle(tr("Dice rolls"), isOn: $useDice).tint(Ibis.orange)
                     if useDice {
-                        Hint("Dice only. Roll a fair six-sided die at least \(count == 12 ? 50 : 100) times. No device randomness is mixed in.")
+                        if count == 12 {
+                            Hint("Dice only. Roll a fair six-sided die at least 50 times. No device randomness is mixed in.")
+                        } else {
+                            Hint("Dice only. Roll a fair six-sided die at least 100 times. No device randomness is mixed in.")
+                        }
                         Field("Dice rolls", $dice, secret: true, keyboard: .numberPad)
                         Hint("\(dice.removingWhitespace.count) / \(count == 12 ? 50 : 100)")
                     }

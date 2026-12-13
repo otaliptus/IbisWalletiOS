@@ -62,8 +62,18 @@ extension WalletModel {
               !writingArkBackup, !status.working, !committing else { throw WalletError.stale }
         spending = true
         defer { spending = false }
-        if case .rebuild = action {
+        guard record.arkBoardTransaction == nil, record.arkSignedClaim == nil else {
+            throw WalletError.accountBusy
+        }
+        switch action {
+        case .rebuild:
             try record.requireSettledExits()
+            if let ark {
+                try await ark.requireSettledExits()
+                guard ark === self.ark else { throw WalletError.stale }
+            }
+        case .restore, .rollback:
+            try record.requireActiveExitsSettled()
             if let ark {
                 try await ark.requireSettledExits()
                 guard ark === self.ark else { throw WalletError.stale }

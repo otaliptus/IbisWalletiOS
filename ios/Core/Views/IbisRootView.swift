@@ -61,6 +61,9 @@ public struct IbisRootView: View {
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.protectedDataWillBecomeUnavailableNotification)) { _ in
             if model.configuration?.lockSeconds == -2 { model.lock() }
         }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.protectedDataDidBecomeAvailableNotification)) { _ in
+            model.protectedDataAvailable()
+        }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.willTerminateNotification)) { _ in
             if model.configuration?.clipboardMode.clearsOnClose == true { IbisClipboard.clear() }
         }

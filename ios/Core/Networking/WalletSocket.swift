@@ -15,6 +15,10 @@ struct WalletSocket {
     }
 
     func run<Output>(limit: Int, timeout: Duration, _ exchange: () async throws -> Output) async throws -> Output {
+        defer {
+            task.cancel(with: .normalClosure, reason: nil)
+            session.invalidateAndCancel()
+        }
         try Task.checkCancellation()
         task.maximumMessageSize = limit
         task.resume()
@@ -22,11 +26,7 @@ struct WalletSocket {
             try await Task.sleep(for: timeout)
             task.cancel(with: .goingAway, reason: nil)
         }
-        defer {
-            deadline.cancel()
-            task.cancel(with: .normalClosure, reason: nil)
-            session.invalidateAndCancel()
-        }
+        defer { deadline.cancel() }
         return try await withTaskCancellationHandler(operation: exchange) {
             task.cancel(with: .goingAway, reason: nil)
         }

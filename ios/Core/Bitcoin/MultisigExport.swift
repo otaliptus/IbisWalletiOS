@@ -60,8 +60,12 @@ struct MultisigExport {
         let sorted = external.contains("sortedmulti(")
         descriptor = [external, internalBranch.description].joined(separator: "\n")
         let body = String(external.prefix { $0 != "#" })
+        let privatePrefixes = ["]xprv", "]yprv", "]zprv", "]Yprv", "]Zprv", "]tprv", ",xprv", ",yprv", ",zprv", ",tprv"]
         guard body.components(separatedBy: "/0/*").count == policy.accounts.count + 1,
-              !body.contains("prv") else { throw WalletError.invalidPolicy }
+              !privatePrefixes.contains(where: body.contains),
+              try policy.accounts.allSatisfy({ try !Base58Check.xpub($0.xpub).isEmpty }) else {
+            throw WalletError.invalidPolicy
+        }
         multipath = try DescriptorChecksum.checked(body.replacingOccurrences(of: "/0/*", with: "/<0;1>/*"))
         let template = try DescriptorChecksum.checked(body.replacingOccurrences(of: "/0/*", with: "/**"))
         receive = try (0..<3).map { try pair.external.deriveAddress(index: UInt32($0), network: .bitcoin).description }

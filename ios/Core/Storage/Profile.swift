@@ -196,6 +196,7 @@ struct WalletRecord: Identifiable, Codable {
     var nodeReceiveAddress: String?
     var pendingPSBT: String?
     var pendingReplacement: String?
+    var pendingPreviousFee: UInt64?
     var pendingFeePackage: FeePackage?
     var pendingRate: Double?
     var payjoins: [PayjoinSession]?

@@ -42,38 +42,45 @@ struct FeeEstimates: Equatable {
 actor BitcoinServer {
     let settings: ElectrumServer
     let route: Route
+    private let ownedRouter: OnionRouter?
     private var connection: ElectrumClient?
     private var tunnel: ElectrumTunnel?
     static let mainnetGenesis = "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f"
 
-    init(settings: ElectrumServer, route: Route) {
+    init(settings: ElectrumServer, route: Route, ownedRouter: OnionRouter? = nil) {
         self.settings = settings
         self.route = route
+        self.ownedRouter = ownedRouter
     }
 
     func connect() async throws -> UInt32 {
         guard route.proxy != nil || (!settings.useTor && !settings.onion) else { throw WalletError.network }
         try Task.checkCancellation()
-        let endpoint: String
-        if settings.useSsl {
-            let bridge = try ElectrumTunnel(server: settings, route: route)
-            tunnel = bridge
-            let port = try await bridge.start()
-            guard tunnel === bridge else { throw CancellationError() }
-            endpoint = "tcp://127.0.0.1:\(port)"
-        } else {
-            endpoint = try settings.endpoint()
+        do {
+            let endpoint: String
+            if settings.useSsl {
+                let bridge = try ElectrumTunnel(server: settings, route: route)
+                tunnel = bridge
+                let port = try await bridge.start()
+                guard tunnel === bridge else { throw CancellationError() }
+                endpoint = "tcp://127.0.0.1:\(port)"
+            } else {
+                endpoint = try settings.endpoint()
+            }
+            try Task.checkCancellation()
+            let server = try ElectrumClient(url: endpoint, socks5: settings.useSsl ? nil : route.proxy,
+                                            timeout: 20, retry: 1, validateDomain: true)
+            guard try server.serverFeatures().genesisHash.description == Self.mainnetGenesis else {
+                throw WalletError.network
+            }
+            let tip = try server.blockHeadersSubscribe()
+            try Task.checkCancellation()
+            connection = server
+            return UInt32(clamping: tip.height)
+        } catch {
+            await disconnect()
+            throw error
         }
-        try Task.checkCancellation()
-        let server = try ElectrumClient(url: endpoint, socks5: settings.useSsl ? nil : route.proxy,
-                                        timeout: 20, retry: 1, validateDomain: true)
-        guard try server.serverFeatures().genesisHash.description == Self.mainnetGenesis else {
-            throw WalletError.network
-        }
-        let tip = try server.blockHeadersSubscribe()
-        try Task.checkCancellation()
-        connection = server
-        return UInt32(clamping: tip.height)
     }
 
     func scan(_ request: FullScanRequest, gap: UInt32) throws -> Update {
@@ -176,9 +183,10 @@ actor BitcoinServer {
         return (transaction, time.map { Date(timeIntervalSince1970: TimeInterval($0)) })
     }
 
-    func disconnect() {
+    func disconnect() async {
         connection = nil
         tunnel?.close()
         tunnel = nil
+        await ownedRouter?.stop()
     }
 }

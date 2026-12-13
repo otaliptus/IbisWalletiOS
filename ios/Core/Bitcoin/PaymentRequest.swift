@@ -194,7 +194,19 @@ struct PaymentRequest: Equatable {
             if address.isEmpty, let invoice = offer ?? query["lightning"]?.nonempty {
                 guard !invoice.contains(where: \.isWhitespace), invoice.rangeOfCharacter(from: .controlCharacters) == nil,
                       !invoice.contains("?"), !invoice.contains("#") else { throw WalletError.invalidRequest }
-                return PaymentRequest(rail: .lightning, destination: invoice, amount: amount,
+                let fixed: UInt64?
+                if invoice.lowercased().hasPrefix("lno1") {
+                    let decoded = try Bolt12Offer(invoice)
+                    guard decoded.supportsBitcoin else { throw WalletError.invalidRequest }
+                    fixed = decoded.currency == nil ? decoded.amount : nil
+                } else {
+                    fixed = try Bolt11(invoice).amountMsat
+                }
+                if let amount, let fixed {
+                    guard amount <= AmountUnit.maxMoney, amount * 1000 == fixed else { throw WalletError.invalidAmount }
+                }
+                let sats = fixed.flatMap { $0.isMultiple(of: 1000) ? $0 / 1000 : nil }
+                return PaymentRequest(rail: .lightning, destination: invoice, amount: amount ?? sats,
                                       label: query["label"], message: query["message"])
             }
             guard (try? Address(address: address, network: .bitcoin)) != nil else { throw WalletError.invalidAddress }

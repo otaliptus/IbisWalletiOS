@@ -126,7 +126,8 @@ struct PayjoinView: View {
         Task {
             defer { working = false }
             do {
-                let value = amount.trimmed.isEmpty ? nil : try model.preferences.unit.parse(amount)
+                let normalized = amount.trimmed.replacingOccurrences(of: ",", with: ".")
+                let value = normalized.isEmpty ? nil : try model.preferences.unit.parse(normalized)
                 try await model.startPayjoinReceive(amount: value, label: label)
                 amount = ""
                 label = ""

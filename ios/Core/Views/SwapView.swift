@@ -178,7 +178,7 @@ struct SwapView: View {
         perform {
             let epoch = model.networkID
             let route = model.sideSwapRoute
-            let result = try await model.swapClient().terms(direction)
+            let result = try await model.withSwapClient { try await $0.terms(direction) }
             guard model.networkID == epoch, route == model.sideSwapRoute else { return }
             terms = result
             if rate.isEmpty { rate = String(result.suggestedFundingRate) }

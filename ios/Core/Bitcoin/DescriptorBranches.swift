@@ -47,6 +47,18 @@ extension DescriptorPair {
         return try DescriptorChecksum.checked(text)
     }
 
+    /// Fallback for valid signed single-sig descriptors whose branch or origin
+    /// layout cannot be flattened into a single Android extendedPrivateKey.
+    func portableSignedDescriptor() throws -> String {
+        let secret = external.toStringWithSecret()
+        guard change != nil else { return secret }
+        let body = String(secret.prefix { $0 != "#" })
+        let reversed = body.contains("/1/*")
+        let text = body.replacingOccurrences(of: reversed ? "/1/*" : "/0/*",
+                                             with: reversed ? "/<1;0>/*" : "/<0;1>/*")
+        return try DescriptorChecksum.checked(text)
+    }
+
     /// A signed ordinary descriptor can be exported using Android's explicit
     /// private-account field only if recreating it preserves both scripts.
     func portableAccount() throws -> ImportedAccount {

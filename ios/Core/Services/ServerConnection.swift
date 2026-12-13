@@ -9,9 +9,12 @@ extension WalletModel {
         let plan = preferences.plan(settings, liquid: false)
         attempt(plan, first: settings, skippingFirst: skippingFirst) { candidate, route, epoch in
             let backend = BitcoinServer(settings: candidate, route: route)
-            _ = try await backend.connect()
-            guard self.networkID == epoch else { throw CancellationError() }
             self.server = backend
+            _ = try await backend.connect()
+            guard self.networkID == epoch else {
+                await backend.disconnect()
+                throw CancellationError()
+            }
             try await self.refresh(epoch: epoch, full: true)
         }
     }
@@ -77,6 +80,8 @@ extension WalletModel {
                     await previousLiquid?.disconnect()
                 }
             }
+            guard epoch == networkID else { return }
+            await router.stop()
             guard epoch == networkID else { return }
             status = .failed
             report(WalletError.network)

@@ -19,6 +19,7 @@ extension WalletModel {
     /// Auxiliary requests inherit the current network's Tor choice, even with an HTTPS provider.
     var serviceUsesTor: Bool {
         if preferences.tor || current?.node?.needsTor == true { return true }
+        if rail == .ark, (try? ArkEsploraPlan(preferences).onion) == true { return true }
         let selected = rail == .liquid ? preferences.liquidServer : preferences.bitcoinServer
         if rail == .liquid && preferences.liquidTor { return true }
         return selected?.onion == true || selected?.useTor == true || server?.route.proxy != nil
@@ -67,9 +68,16 @@ extension WalletModel {
                     if options.source == .electrum {
                         rates = try await backend?.fees()
                     } else if let url = try options.source.service(custom: options.customFees) {
-                        let route = try await router.route(tor: tor || url.host?.hasSuffix(".onion") == true)
-                        try Task.checkCancellation()
-                        rates = try await FeeEstimates.fetch(from: url, route: route)
+                        let scoped = OnionRouter()
+                        do {
+                            let route = try await scoped.route(tor: tor || url.host?.lowercased().hasSuffix(".onion") == true)
+                            try Task.checkCancellation()
+                            rates = try await FeeEstimates.fetch(from: url, route: route)
+                            await scoped.stop()
+                        } catch {
+                            await scoped.stop()
+                            throw error
+                        }
                     } else { rates = nil }
                 } catch { rates = nil }
                 guard !Task.isCancelled, epoch == networkID, options == MarketOptions(preferences) else { return }
@@ -83,22 +91,28 @@ extension WalletModel {
         quoteTask?.cancel()
         quoteTask = Task {
             defer { if !Task.isCancelled { quoteTask = nil } }
+            let scoped = OnionRouter()
             do {
-                let route = try await router.route(tor: tor || market.source == .mempoolOnion)
+                let route = try await scoped.route(tor: tor || market.source == .mempoolOnion)
                 try Task.checkCancellation()
                 let result = try? await market.current(route: route)
-                guard !Task.isCancelled, epoch == networkID, options == MarketOptions(preferences) else { return }
+                guard !Task.isCancelled, epoch == networkID, options == MarketOptions(preferences) else {
+                    await scoped.stop()
+                    return
+                }
                 price = result
                 priceUpdated = result == nil ? nil : .now
                 priceUnavailable = result == nil
-                guard options.history else { return }
+                guard options.history else { await scoped.stop(); return }
                 if let previous = historyPrices, previous.market == market,
-                   Date().timeIntervalSince(previous.received) < 86400 { return }
+                   Date().timeIntervalSince(previous.received) < 86400 { await scoped.stop(); return }
                 let series = try? await market.series(route: route)
+                await scoped.stop()
                 guard !Task.isCancelled, epoch == networkID, options == MarketOptions(preferences) else { return }
                 historyPrices = series
                 historyUnavailable = series == nil
             } catch {
+                await scoped.stop()
                 guard !Task.isCancelled, epoch == networkID else { return }
                 price = nil
                 priceUpdated = nil
